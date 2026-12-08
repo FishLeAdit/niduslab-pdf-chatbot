@@ -6,7 +6,9 @@ module then:
 
 1. checks that every number it was given appears in the question or in an
    excerpt the LLM cited, so a guessed value or a sum the LLM worked out itself
-   is caught;
+   is caught. A value the LLM labels "input" (it describes the user's case, such
+   as a house's area) must be in the question itself, unless the question asks
+   about the book's own example; otherwise the user is asked for it;
 2. evaluates the expression with a small parser built on Python's `ast` module.
    It allows only numbers, the variable names, + - * / **, brackets and a few
    listed functions. Nothing is ever passed to eval();
@@ -235,6 +237,18 @@ def untraced_numbers(text: str, known: set[float], result: float | None) -> list
     return bad
 
 
+# "the book's example house", "In the book's worked example", "the medical-test example";
+# not "for example" or "give an example".
+EXAMPLE_REF_RE = re.compile(r"\b(?:the|book[’']s|worked)\s+(?:[\w’'-]+\s+){0,2}examples?\b",
+                            re.IGNORECASE)
+
+
+def refers_to_book_example(question: str) -> bool:
+    """Whether the question explicitly asks about the book's own example. Narrow on
+    purpose: when it is unclear, the user is asked for the value instead."""
+    return bool(EXAMPLE_REF_RE.search(re.sub(r"\bfor example\b", " ", question, flags=re.IGNORECASE)))
+
+
 # ---------------------------------------------------------------- the whole step
 
 COMPUTED, MISSING_INPUT, REJECTED = "computed", "missing_input", "rejected"
@@ -261,17 +275,26 @@ def run(calc: dict, question: str, cited_text: str) -> Outcome:
                        "so I give no number.", detail=str(exc))
     names = names_in(tree)  # e, pi and function names are never variables, even if given a value
     given = {v["name"]: v for v in calc["values"] if v["name"] in names}
-
-    missing = [n for n in names if n not in given or given[n]["value"] is None]
-    if missing:
-        needed = "; ".join(f"{given[n]['meaning'] or n}" if n in given else n for n in missing)
-        return Outcome(MISSING_INPUT, f"To calculate this with the book's formula I also need: "
-                       f"{needed}. Your question does not give "
-                       f"{'it' if len(missing) == 1 else 'them'}, and I will not guess. "
-                       "Please ask again with the value included.",
-                       detail=f"missing: {missing}")
-
     in_question, in_book = numbers_in(question), numbers_in(cited_text)
+
+    # An input describes the user's case, so it must come from the question, unless
+    # the question asks about the book's own example. If in doubt, ask for it.
+    about_example = refers_to_book_example(question)
+    missing = [n for n in names if n not in given or given[n]["value"] is None]
+    borrowed = [n for n in names if n not in missing and given[n].get("role", "input") != "constant"
+                and not about_example and not is_in(given[n]["value"], in_question)
+                and is_in(given[n]["value"], in_book)]  # in neither: refused below as untraced
+    if missing or borrowed:
+        needed = [given[n]["meaning"] or n if n in given else n for n in missing]
+        needed += [f"{given[n]['meaning'] or n} (the book's example uses {fmt(given[n]['value'])}, "
+                   "but that describes the book's case, not yours)" for n in borrowed]
+        count = len(needed)
+        return Outcome(MISSING_INPUT, f"To calculate this with the book's formula I also need: "
+                       f"{'; '.join(needed)}. Your question does not give "
+                       f"{'it' if count == 1 else 'them'}, and I will not guess. "
+                       "Please ask again with the value included.",
+                       detail=f"missing: {missing}" + (f", borrowed: {borrowed}" if borrowed else ""))
+
     unfound = [f"{n} = {fmt(given[n]['value'])}" for n in names
                if not is_in(given[n]["value"], in_question | in_book)]
     unfound += [fmt(x) for x in untraced_literals(tree, in_question | in_book)]
@@ -292,7 +315,8 @@ def run(calc: dict, question: str, cited_text: str) -> Outcome:
     rows = []
     for n in names:
         meaning = given[n]["meaning"].strip()
-        where = "your question" if is_in(values[n], in_question) else "the book"
+        where = ("your question" if is_in(values[n], in_question)
+                 else "the book" if given[n].get("role") == "constant" else "the book's example")
         rows.append(f"- {n} = {fmt(values[n])}" + (f" ({meaning}; from {where})" if meaning
                                                     else f" (from {where})"))
     text = "\n".join([f"Formula: {name} = {render(tree)}",

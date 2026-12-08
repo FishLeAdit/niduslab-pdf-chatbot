@@ -31,6 +31,7 @@ TOP_K = 15  # chunks sent to the LLM; usually about 1,700 tokens (notes/chunk-si
 
 ANSWERED, FALSE_PREMISE, NOT_IN_BOOK = "answered", "false_premise", "not_in_book"
 STATUSES = (ANSWERED, FALSE_PREMISE, NOT_IN_BOOK)
+ROLES = ("input", "constant")  # of a value in a calculation; see rule 7
 
 # Fixed text, so a refusal never carries the LLM's general knowledge with it.
 NOT_IN_BOOK_MESSAGE = "The book does not cover this, so I can't answer it from the book."
@@ -55,8 +56,9 @@ REPLY_SCHEMA = {
                     "type": "OBJECT",
                     "properties": {"name": {"type": "STRING"},
                                    "meaning": {"type": "STRING"},
+                                   "role": {"type": "STRING", "enum": list(ROLES)},
                                    "value": {"type": "NUMBER", "nullable": True}},
-                    "required": ["name", "meaning", "value"]}},
+                    "required": ["name", "meaning", "role", "value"]}},
             },
             "required": ["result_name", "unit", "expression", "values"],
         },
@@ -98,13 +100,18 @@ Rules:
      e.g. "intercept + weight * feature" or "1 / (1 + exp(-z))". Allowed:
      + - * / ** ( ), exp, log, sqrt, abs, e and pi. Put no other numbers in it.
    - "values": one entry per variable: "name", "meaning" (a few words, with the
-     unit) and "value", copied exactly from the question or from an excerpt.
-     A percentage may be written as a decimal (95% as 0.95). Never compute a value
-     from other values: write that step into the expression. If neither the
-     question nor the excerpts give a value, set it to null and keep status
-     "answered": the program will ask the user for it. A missing value is not a
-     reason for "not_in_book". Never guess a value, and never borrow a worked
-     example's input (such as its house size) for the case the question asks about.
+     unit), "role" and "value", copied exactly from the question or from an
+     excerpt. A percentage may be written as a decimal (95% as 0.95). Never
+     compute a value from other values: write that step into the expression.
+   - "role" is "input" if the value describes the case the question asks about
+     (such as the house's area and age, a score, a prevalence), or "constant" if
+     it belongs to the book's formula or model itself (such as an intercept, a
+     weight, or a test's detection rates).
+   - An input must come from the question. Take an input from a worked example
+     only when the question asks about that example itself. If the question does
+     not give an input, set its value to null and keep status "answered": the
+     program will ask the user for it. A missing value is not a reason for
+     "not_in_book". Never guess a value.
    - "result_name" (e.g. "predicted price") and "unit" (e.g. "thousand dollars",
      or "" if none).
    - In "answer", say in one or two sentences which formula or model from the
@@ -174,7 +181,9 @@ def parse_calculation(calc) -> dict | None:
         raise llm.LLMError(f"The LLM's calculation had the wrong shape: {str(calc)[:200]!r}")
     return {"expression": calc["expression"],
             "result_name": str(calc.get("result_name") or ""), "unit": str(calc.get("unit") or ""),
+            # A missing or unknown role counts as "input", the stricter of the two.
             "values": [{"name": v["name"].strip(), "meaning": str(v.get("meaning") or ""),
+                        "role": v.get("role") if v.get("role") in ROLES else "input",
                         "value": v.get("value")} for v in calc["values"]]}
 
 

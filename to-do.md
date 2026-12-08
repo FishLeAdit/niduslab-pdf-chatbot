@@ -92,7 +92,7 @@
 - [x] Numbers typed into the formula are traced too (only 0, 1, and 2 as a power, are exempt)
 - [x] **Me:** decided on the medical-test gap: a worked example now brings its section's numbered formulas
 - [x] LLM temperature 0 (Groq only; Gemini 3 stays at its default, as Google advises)
-- [ ] Borrowed example values: values describing the user's case must come from the question (proposal waiting for my OK)
+- [x] Borrowed example values: inputs must come from the question unless it names the book's example (built; live check below)
 - [ ] Rerun the last 4 Stage 4 questions (stopped by Groq's daily token limit on run 2)
 
 ### Stage 6: API

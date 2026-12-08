@@ -113,11 +113,11 @@ HOUSE_BOOK = ("A model for house prices (in thousands of dollars) is fitted on a
 def house(area=70, age=5, **extra):
     return {"expression": "intercept + area_weight * area + age_weight * age",
             "result_name": "predicted price", "unit": "thousand dollars",
-            "values": [{"name": "intercept", "meaning": "intercept", "value": 40},
-                       {"name": "area_weight", "meaning": "weight on area", "value": 2.1},
-                       {"name": "area", "meaning": "area in m^2", "value": area},
-                       {"name": "age_weight", "meaning": "weight on age", "value": -1.5},
-                       {"name": "age", "meaning": "age in years", "value": age}], **extra}
+            "values": [{"name": "intercept", "role": "constant", "meaning": "intercept", "value": 40},
+                       {"name": "area_weight", "role": "constant", "meaning": "weight on area", "value": 2.1},
+                       {"name": "area", "role": "input", "meaning": "area in m^2", "value": area},
+                       {"name": "age_weight", "role": "constant", "meaning": "weight on age", "value": -1.5},
+                       {"name": "age", "role": "input", "meaning": "age in years", "value": age}], **extra}
 
 
 def test_mr_x_house_price():
@@ -146,7 +146,7 @@ def test_a_number_from_nowhere_is_refused():
 def test_a_value_the_llm_worked_out_itself_is_refused():
     # 0.4 * 3 = 1.2 computed by the LLM instead of being written into the expression.
     calc = {"expression": "1 / (1 + exp(-z))", "result_name": "probability", "unit": "",
-            "values": [{"name": "z", "meaning": "score", "value": 1.2}]}
+            "values": [{"name": "z", "role": "input", "meaning": "score", "value": 1.2}]}
     out = C.run(calc, "Weight 0.4, 3 late payments: probability?", "sigmoid(z) = 1 / (1 + e^(−z))")
     assert out.status == C.REJECTED and "z = 1.2" in out.text
 
@@ -179,8 +179,8 @@ def test_structural_or_traced_literals_are_allowed(expression):
 
 def test_a_percentage_may_be_given_as_a_decimal():
     calc = {"expression": "sens * prior", "result_name": "p", "unit": "",
-            "values": [{"name": "sens", "meaning": "", "value": 0.95},
-                       {"name": "prior", "meaning": "", "value": 0.01}]}
+            "values": [{"name": "sens", "role": "constant", "meaning": "", "value": 0.95},
+                       {"name": "prior", "role": "constant", "meaning": "", "value": 0.01}]}
     out = C.run(calc, "q", "A disease affects 1% of a population. A test detects it in 95% ...")
     assert out.status == C.COMPUTED and out.result == pytest.approx(0.0095)
 
@@ -219,3 +219,25 @@ def test_a_rounded_result_or_a_percentage_counts_as_traced():
 
 def test_references_are_not_quantities():
     assert C.untraced_numbers("See Equation 3.1.1, Table A.1.1 and page 16.", set(), None) == []
+
+
+@pytest.mark.parametrize("question", [
+    "In the book's worked example, what price does the model predict?",
+    "What would the book's example house cost if it were 10 years old?",
+    "In the book's medical-test example, what if 10% are ill?",
+    "Using the example in the book, what is the price?",
+    "What does the worked example predict?",
+])
+def test_explicit_references_to_the_books_example(question):
+    assert C.refers_to_book_example(question)
+
+
+@pytest.mark.parametrize("question", [
+    "What would a large new house cost?",
+    "Using the book's house-price model, what is the price of a 20-year-old house?",
+    "Give an example of a house price from the model.",
+    "For example, what would a 70 m² house cost?",
+    "Using the model give an example price.",
+])
+def test_no_explicit_reference_means_inputs_must_come_from_the_question(question):
+    assert not C.refers_to_book_example(question)
