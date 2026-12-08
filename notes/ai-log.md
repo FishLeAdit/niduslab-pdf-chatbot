@@ -37,3 +37,38 @@ Owner's own work this stage:
 - Checked every table and figure crop against the PDF using `data/extraction_review.md`; found no problems.
 - Decided formula blocks keep the label "Equation N.N.N" rather than an empty label.
 - Wrote or changed no code this stage.
+
+## Stage 2: Figure descriptions, script (Claude Code, Sonnet 5.5)
+
+What Claude Code wrote:
+- `app/llm.py`: the only module that calls the LLM provider (Gemini over REST with `httpx`); retries rate limits and server errors; rejects cut-off or empty answers.
+- `ingest/describe_figures.py`: sends each crop with its caption and the figure's extracted words to the model; saves after each figure; never overwrites a saved description without `--only` or `--force`; writes `data/figure_review.md`.
+- `tests/test_describe_figures.py` (6 tests, fake model). All 24 tests pass.
+- `.gitignore`: `data/figure_descriptions.json` is committed; the review file is not.
+- Ran it: 18 of 18 figures described by `gemini-3-flash-preview` (one HTTP 503, succeeded on retry). Claude Code compared only Figure 7.1.1 with its crop; all four paths matched.
+- Not yet done: checking all 18 against the images.
+
+Mistakes Claude Code made, and how they were found:
+- A patch script turned `\n` inside a string into a real line break, leaving `describe_figures.py` with a syntax error. Found at once when the script and tests failed to run; fixed.
+
+## Stage 2: Figure descriptions, check (Wednesday, Claude Code, Opus 5.5)
+
+What Claude Code did:
+- Viewed all 18 crops and compared each with its `gemini-3-flash-preview` description. Listed the errors first; the owner agreed to fixing them by hand rather than rerunning the model (a rerun could add new mistakes).
+- 12 descriptions were correct. Errors found in the model's descriptions, all corrected by hand in `data/figure_descriptions.json`:
+  - Figure 5.5.1: said the gap between training and validation loss "narrows" before early stopping. It stays about 0.1, then widens. The most serious one, since it reverses the figure's point.
+  - Figure 3.3.1 (degree 12): said the curve passes "directly through almost every" point (it misses the highest one), and left out that it drops off the bottom of the plot twice. Degree 3 minimum added.
+  - Figure 9.3.1: individual bars near zero by about component 20, not 30; cumulative line reaches 1.0 by about 45 to 50, not 64.
+  - Figure 4.1.1: blue group centre about x1 = −1.3, not −2.
+  - Figure 5.3.1: said orange is above blue "across the entire range"; they overlap at 1.0 from FPR about 0.82.
+  - Figure 6.1.1: added that at k = 75 several red points at the tip of the red crescent fall in the blue region (what "oversmooth" means).
+- Fixed the "seventyfive" caption at its source: `ingest/text_utils.py` now always keeps the hyphen in number words twenty-one to ninety-nine (an English rule, not a book fact). Added `tests/test_text_utils.py` (3 tests). Reran extraction: only that caption changed in `book.json`, and all 18 crops are byte-identical, so the saved image hashes still match. 27 of 27 tests pass.
+- The `model` field still says `gemini-3-flash-preview`; the corrections are recorded here.
+
+Mistakes Claude Code made, and how they were found:
+- The first `book.json` diff command crashed on the Unicode minus `−` (Windows console cp1252 again, the same as in Stage 1). Found from the traceback; rerun with UTF-8 output.
+
+Owner's own work this stage:
+- Chose to correct the descriptions by hand instead of rerunning the vision model.
+- Reviewed the corrected descriptions against the crops in `data/figure_review.md`; found no further problems.
+- Asked why generated data (`book.json`, crops) is gitignored when the task does not forbid it. Decided to keep it ignored: it is rebuilt by one command, and in a public repo it would publish the book's full text and figures.

@@ -16,6 +16,9 @@ data/chroma/
 data/figures/
 data/*.json
 data/extraction_review.md
+data/figure_review.md
+# Exception: committed so the app runs without a vision model
+!data/figure_descriptions.json
 
 # Editor and OS files
 .vscode/

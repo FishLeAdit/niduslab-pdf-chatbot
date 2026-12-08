@@ -5,6 +5,8 @@ hyphens are real, though ("long- / term" is "long-term"). To decide, we use
 the book's own vocabulary: words seen elsewhere in the book, away from line
 ends.
 
+0. Number words from twenty-one to ninety-nine always keep the hyphen (an
+   English spelling rule, needed because a book may use such a word only once).
 1. If the joined word ("regression") appears in the book, join without a hyphen.
 2. Else if the hyphenated word ("high-dimensional") appears, keep the hyphen.
 3. Else if both halves are real words ("long", "term"), keep the hyphen.
@@ -18,6 +20,8 @@ import re
 _TOKEN = re.compile(r"[A-Za-z][A-Za-z'’-]*[A-Za-z]|[A-Za-z]")
 _HEAD_LETTERS = re.compile(r"^[A-Za-z]+")
 _TAIL_LETTERS = re.compile(r"[A-Za-z]+$")
+_TENS = {"twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"}
+_UNITS = {"one", "two", "three", "four", "five", "six", "seven", "eight", "nine"}
 
 
 def build_vocab(lines: list[list[str]]) -> set[str]:
@@ -44,6 +48,8 @@ def merge_hyphen(left: str, right: str, vocab: set[str]) -> str:
     if not tail or not head:
         return left + right
     tail_s, head_s = tail.group().lower(), head.group().lower()
+    if tail_s in _TENS and head_s in _UNITS:
+        return left + right
     if tail_s + head_s in vocab:
         return stem + right
     if f"{tail_s}-{head_s}" in vocab:

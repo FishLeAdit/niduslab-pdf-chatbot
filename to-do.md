@@ -50,10 +50,10 @@
 ### Stage 2: Figure descriptions
 **Model: Sonnet 5.5** for the script, **Opus 5.5** to check descriptions against the images
 
-- [ ] Script sends each crop to a vision model and saves the description with its caption
-- [ ] Include labels, values, arrows and relationships, not only a summary
-- [ ] **Me:** check all 18. For Figure 7.1.1, follow every branch to its leaf
-- [ ] Commit the saved descriptions and note which model made them
+- [x] Script sends each crop to a vision model and saves the description with its caption
+- [x] Include labels, values, arrows and relationships, not only a summary
+- [x] **Me:** check all 18. For Figure 7.1.1, follow every branch to its leaf
+- [x] Commit the saved descriptions and note which model made them
 
 ### Stage 3: Chunking and search
 **Model: Sonnet 5.5**
