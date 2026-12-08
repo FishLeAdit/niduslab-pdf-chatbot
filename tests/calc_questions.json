@@ -1,0 +1,9 @@
+[
+ {"from": "task.pdf (Mr. X)", "q": "House-price model: 70 m², 5 years old. Price?", "status": ["answered"], "pages": [16], "calc": "computed", "contains": ["179.5"]},
+ {"from": "Stage 5, formula chunk", "q": "Using the book's sigmoid function, what is the output for a score of 2?", "status": ["answered"], "pages": [20], "calc": "computed", "contains": ["0.880797"]},
+ {"from": "Stage 5, formula chunk", "q": "With the book's gradient descent rule, if a weight is 0.5, the learning rate is 0.1 and the gradient is 2, what is the new weight?", "status": ["answered"], "pages": [13], "calc": "computed", "contains": ["0.3"]},
+ {"from": "Stage 5, formula chunk", "q": "Using Bayes' theorem from the book: the likelihood of the evidence under the hypothesis is 0.9, the prior is 0.2 and the probability of the evidence is 0.3. What is the posterior?", "status": ["answered"], "pages": [11], "calc": "computed", "contains": ["0.6"]},
+ {"from": "Stage 5, worked example (text chunk)", "q": "In the book's medical-test example, what fraction of positive results are true cases if the disease affects 10% of people?", "status": ["answered"], "pages": [11], "calc": "computed", "contains": ["0.678571"]},
+ {"from": "Stage 5, missing input", "q": "Using the book's house-price model, what is the predicted price of a 20-year-old house?", "status": ["answered"], "pages": [16], "calc": "missing_input"},
+ {"from": "Stage 5, not in the book", "q": "Using the book's formula for the Adam optimizer, compute the update for a gradient of 0.5 and a learning rate of 0.001.", "status": ["not_in_book"]}
+]

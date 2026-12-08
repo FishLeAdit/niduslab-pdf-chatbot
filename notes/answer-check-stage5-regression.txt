@@ -1,0 +1,44 @@
+1. [PASS] How does SMOTE create synthetic minority examples?  (retrieval_questions.json)
+   status: not_in_book   used: -
+   answer: The book does not cover this, so I can't answer it from the book.
+   sources: []
+
+2. [PASS] How do I forecast sales with an ARIMA model?  (retrieval_questions.json)
+   status: not_in_book   used: -
+   answer: The book does not cover this, so I can't answer it from the book.
+   sources: []
+
+3. [PASS] Why does Naive Bayes give such well-calibrated probabilities?  (owner_questions.json #9)
+   status: false_premise   used: c170
+   answer: The premise is incorrect: the book states that Naïve Bayes is poorly calibrated, not well calibrated. Because it treats correlated clues as independent evidence, it tends to be overconfident in its probability estimates.
+   sources: [{"section": "6.2 Naïve Bayes", "page": 31, "type": "text", "label": ""}]
+
+4. [PASS] What dropout rate does the book recommend for hidden layers?  (owner_questions.json #10)
+   status: not_in_book   used: -
+   answer: The book does not cover this, so I can't answer it from the book.
+   sources: []
+
+5. [PASS] What is the update rule used in Q-learning?  (owner_questions.json #11)
+   status: not_in_book   used: -
+   answer: The book does not cover this, so I can't answer it from the book.
+   sources: []
+
+6. [PASS] Does ridge regression set weights to exactly zero?  (task.pdf (Mr. X))
+   status: answered   used: c086, c090
+   answer: No, ridge regression does not set any weights exactly to zero; it only shrinks them toward zero.
+   sources: [{"section": "3.5 Regularisation", "page": 17, "type": "text", "label": ""}, {"section": "3.5 Regularisation", "page": 18, "type": "table", "label": "Table 3.5.1"}]
+
+7. [PASS] Which algorithms are slow to scale to big data?  (task.pdf (Mr. X))
+   status: answered   used: c263
+   answer: According to the book, k‑nearest neighbours and Kernel SVM are the algorithms that scale slowly to big data.
+   sources: [{"section": "A.1 Algorithm Selection Guide", "page": 47, "type": "table", "label": "Table A.1.1"}]
+
+8. [PASS] Loan tree: income above 40k, debt ratio 0.5. Approve?  (task.pdf (Mr. X))
+   status: answered   used: c177
+   answer: According to the decision tree, an applicant with income above $40k and a debt‑ratio of 0.5 follows the “yes” branch at the income node and then the “yes” branch at the debt‑ratio node, which leads to the leaf “Reject”, so the loan would not be approved.
+   sources: [{"section": "7.1 Decision Trees", "page": 33, "type": "figure", "label": "Figure 7.1.1"}]
+
+8 of 8 passed
+
+Stage 4 questions rerun on 9 December 2026 after the Stage 5 prompt changes, with
+Groq openai/gpt-oss-120b, to check that refusals and corrections did not get worse.

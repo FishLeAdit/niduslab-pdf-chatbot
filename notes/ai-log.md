@@ -188,3 +188,26 @@ Not yet tested live: calculations (Stage 5 moves the arithmetic to Python), and 
 Owner's own work this stage:
 - Got a Groq key, chose to add Groq as a second provider, and edited `.env` themselves.
 
+## Stage 5: Calculations (Wednesday, 9 December, Claude Code, Opus 5.5)
+
+What Claude Code wrote:
+- `app/calc.py`: a safe evaluator built on Python's `ast` (numbers, variable names, + − × / powers, brackets, `exp`, `log`, `sqrt`, `abs`, `e`, `pi`; everything computed as floats so a huge power fails at once; nothing passed to `eval`). Also the working text (formula, values with where each came from, substitution, result) and the number check below.
+- `app/answer.py`: the reply JSON gains an optional `calculation`: an expression with named variables and a value for each (`null` if not given). Still one LLM call per question. Code, not the LLM, writes the working.
+- Number check: every value, and every number written into the expression except 0, 1, 2 and 100, must appear in the question or in a chunk the LLM cited ("95%" also counts as 0.95, "40k" as 40 000, "five" as 5). An untraced number gives no result and a message saying so. This catches a guessed value or a sum the LLM worked out itself.
+- A missing value gives a message naming what is needed, with the formula's sources kept.
+- Tests: `tests/test_calc.py` and new cases in `tests/test_answer.py`; 195 pass. `tests/answer_check.py` now also checks text in the answer and the calculation outcome. Live set: `tests/calc_questions.json` (7 questions).
+
+Live result (Groq `openai/gpt-oss-120b`), `notes/calc-check-stage5.txt`: 6 of 7. Mr. X's house price gives 40 + 2.1 × 70 + (−1.5) × 5 = 179.5 thousand dollars (page 16). Sigmoid, gradient descent and Bayes with given numbers are correct; a house price without the area asks for it; an Adam optimizer calculation is refused. The 8 Stage 4 questions still pass 8 of 8 (`notes/answer-check-stage5-regression.txt`).
+
+Mistakes found by the live check (recorded before fixing):
+- Q6 (house price, no area given) was refused as "not in the book". The model's reasoning showed it saw the area was missing, but rule 2 sends any unanswered question to "not_in_book". Fixed: rules 2 and 7 now say a missing value is not "not_in_book". The next run asked for the area. The same question had also once been answered correctly before the fix, so the model's choices vary between runs.
+- Q5 (medical test at 10% prevalence) was refused four times. First cause: rule 2 again ("the book does not give the fraction for 10%"). After the fix it still refused, saying there is no formula to recompute: search returns the worked example (c048) but not Bayes' theorem (c047). In a one-off experiment with c047 added, it was answered correctly (0.678571). Not fixed: it needs a search change, which is the owner's call.
+- Q4 (Bayes): the model wrote its own arithmetic into the answer, "(0.9 × 0.2) / 0.3 = 0.6", despite the rule. It was right, but a wrong number there would contradict Python's. Fixed in code: the same number check now applies to the model's sentence; if it holds a number that is not in the question, a cited chunk or (rounded) Python's result, the sentence is replaced with a fixed one. Tested with a fake LLM; not triggered in the last live run.
+
+Other mistake by Claude Code:
+- The first version of the number reader also counted each part of a grouped number ("10 000" as 10 as well), which would let some wrong numbers through. Noticed while writing the tests, before any run; fixed.
+
+Not done: temperature is not set, so the provider's default sampling is used (Groq's default). This is one reason answers vary between runs.
+
+Owner's own work this stage: (to be filled in by the owner)
+

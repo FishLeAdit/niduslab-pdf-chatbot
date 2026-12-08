@@ -83,11 +83,13 @@
 ### Stage 5: Calculations
 **Model: opusplan**
 
-- [ ] LLM picks the formula and values from the chunks; Python computes
-- [ ] Calculations must also work from worked-example chunks (type "text"), such as the house-price model, not only formula chunks
-- [ ] Safe `ast`-based evaluator (including what the sigmoid needs)
-- [ ] Answer shows formula, substitution and result
-- [ ] Missing input values produce a clear message, not a guess
+- [x] LLM picks the formula and values from the chunks; Python computes
+- [x] Calculations must also work from worked-example chunks (type "text"), such as the house-price model, not only formula chunks
+- [x] Safe `ast`-based evaluator (including what the sigmoid needs)
+- [x] Answer shows formula, substitution and result
+- [x] Missing input values produce a clear message, not a guess
+- [x] Every number the LLM supplies must appear in the question or a cited chunk
+- [ ] **Me:** decide on the medical-test gap: a worked example is found but its section's formula is not (search change, or leave as a known weakness)
 
 ### Stage 6: API
 **Model: Sonnet 5.5**

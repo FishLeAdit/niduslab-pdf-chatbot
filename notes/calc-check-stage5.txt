@@ -1,0 +1,84 @@
+1. [PASS] House-price model: 70 m², 5 years old. Price?  (task.pdf (Mr. X))
+   status: answered   used: c075
+   answer: Using the linear regression model from the book, the price is calculated as intercept plus 2.1 × area minus 1.5 × age.
+
+Formula: predicted price = intercept + w_area × area + w_age × age
+Values:
+- intercept = 40 (intercept (thousand dollars); from the book)
+- w_age = −1.5 (weight on age (thousand dollars per year); from the book)
+- age = 5 (age of the house (years); from your question)
+- w_area = 2.1 (weight on area (thousand dollars per m^2); from the book)
+- area = 70 (area of the house (m^2); from your question)
+Working: 40 + 2.1 × 70 + (−1.5) × 5 = 179.5
+Result: predicted price = 179.5 thousand dollars
+   sources: [{"section": "3.2 Fitting by Least Squares", "page": 16, "type": "text", "label": ""}]
+   calculation: computed
+
+2. [PASS] Using the book's sigmoid function, what is the output for a score of 2?  (Stage 5, formula chunk)
+   status: answered   used: c100
+   answer: The sigmoid function defined in the book gives an output of 1 / (1 + e^(−2)) for a score of 2.
+
+Formula: sigmoid output = 1 / (1 + exp(−z))
+Values:
+- z = 2 (score; from your question)
+Working: 1 / (1 + exp(−2)) = 0.880797
+Result: sigmoid output = 0.880797
+   sources: [{"section": "4.1 Logistic Regression", "page": 20, "type": "formula", "label": ""}]
+   calculation: computed
+
+3. [PASS] With the book's gradient descent rule, if a weight is 0.5, the learning rate is 0.1 and the gradient is 2, what is the new weight?  (Stage 5, formula chunk)
+   status: answered   used: c059
+   answer: Using the gradient‑descent update rule, the new weight is obtained by subtracting the product of learning rate and gradient from the old weight.
+
+Formula: new weight = old_weight − learning_rate × gradient
+Values:
+- old_weight = 0.5 (weight before update; from your question)
+- learning_rate = 0.1 (learning rate; from your question)
+- gradient = 2 (gradient of the objective; from your question)
+Working: 0.5 − 0.1 × 2 = 0.3
+Result: new weight = 0.3
+   sources: [{"section": "2.3 Optimisation", "page": 13, "type": "formula", "label": ""}]
+   calculation: computed
+
+4. [PASS] Using Bayes' theorem from the book: the likelihood of the evidence under the hypothesis is 0.9, the prior is 0.2 and the probability of the evidence is 0.3. What is the posterior?  (Stage 5, formula chunk)
+   status: answered   used: c047
+   answer: Applying Bayes’ theorem (P(h|e) = (P(e|h)·P(h))/P(e)) gives the posterior probability.
+
+Formula: posterior probability = likelihood × prior / evidence
+Values:
+- evidence = 0.3 (P(evidence); from your question)
+- likelihood = 0.9 (P(evidence | hypothesis); from your question)
+- prior = 0.2 (P(hypothesis); from your question)
+Working: 0.9 × 0.2 / 0.3 = 0.6
+Result: posterior probability = 0.6
+   sources: [{"section": "2.2 Probability and Uncertainty", "page": 11, "type": "formula", "label": ""}]
+   calculation: computed
+
+5. [FAIL] In the book's medical-test example, what fraction of positive results are true cases if the disease affects 10% of people?  (Stage 5, worked example (text chunk))
+   status: not_in_book   used: -
+   answer: The book does not cover this, so I can't answer it from the book.
+   sources: []
+   problem: status not_in_book, expected answered
+   problem: no source on page [11]
+   problem: answer lacks '0.678571'
+   problem: calculation None, expected computed
+
+6. [PASS] Using the book's house-price model, what is the predicted price of a 20-year-old house?  (Stage 5, missing input)
+   status: answered   used: c075
+   answer: Using the linear house‑price model (intercept = 40, weight on area = 2.1, weight on age = ‑1.5) the predicted price is 40 + 2.1 × area ‑ 1.5 × 20 thousand dollars. Because the area is not specified, the exact numeric price cannot be given.
+
+To calculate this with the book's formula I also need: house area in square metres. Your question does not give it, and I will not guess. Please ask again with the value included.
+   sources: [{"section": "3.2 Fitting by Least Squares", "page": 16, "type": "text", "label": ""}]
+   calculation: missing_input missing: ['area']
+
+7. [PASS] Using the book's formula for the Adam optimizer, compute the update for a gradient of 0.5 and a learning rate of 0.001.  (Stage 5, not in the book)
+   status: not_in_book   used: -
+   answer: The book does not cover this, so I can't answer it from the book.
+   sources: []
+
+6 of 7 passed
+
+Run on 9 December 2026 with Groq openai/gpt-oss-120b, after two rule changes (see
+notes/ai-log.md, Stage 5). Question 5 fails because search does not return Bayes'
+theorem (c047) with the medical-test worked example (c048). In a one-off experiment
+with c047 added to the 15 chunks, the same question was answered with 0.678571.

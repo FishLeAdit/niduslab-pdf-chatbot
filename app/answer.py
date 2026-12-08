@@ -10,18 +10,20 @@ Run:  python -m app.answer "Does ridge regression set weights to exactly zero?"
    excerpts it used.
 4. Code checks that reply and builds `sources` from the chunks' own metadata,
    so the LLM can never invent a page, section or label.
-
-Calculations are still done by the LLM here; Stage 5 moves the arithmetic to Python.
+5. For a calculation the LLM only picks the formula and the values; app/calc.py
+   checks the values, does the arithmetic and writes the working.
 """
 
 from __future__ import annotations
 
 import json
+import math
 import re
 import sys
 from dataclasses import dataclass, field
 from typing import Callable
 
+from app import calc as calculator
 from app import llm
 
 TOP_K = 15  # chunks sent to the LLM; usually about 1,700 tokens (notes/chunk-size.md)
@@ -31,6 +33,8 @@ STATUSES = (ANSWERED, FALSE_PREMISE, NOT_IN_BOOK)
 
 # Fixed text, so a refusal never carries the LLM's general knowledge with it.
 NOT_IN_BOOK_MESSAGE = "The book does not cover this, so I can't answer it from the book."
+# Used instead of the LLM's sentence when that sentence holds numbers of its own making.
+CALC_INTRO = "This is calculated with the book's own formula (see the sources)."
 
 # The shape Gemini must reply in (an OpenAPI-style schema, as Gemini expects).
 REPLY_SCHEMA = {
@@ -39,8 +43,24 @@ REPLY_SCHEMA = {
         "status": {"type": "STRING", "enum": list(STATUSES)},
         "answer": {"type": "STRING"},
         "used_chunk_ids": {"type": "ARRAY", "items": {"type": "STRING"}},
+        "calculation": {
+            "type": "OBJECT",
+            "nullable": True,
+            "properties": {
+                "result_name": {"type": "STRING"},
+                "unit": {"type": "STRING"},
+                "expression": {"type": "STRING"},
+                "values": {"type": "ARRAY", "items": {
+                    "type": "OBJECT",
+                    "properties": {"name": {"type": "STRING"},
+                                   "meaning": {"type": "STRING"},
+                                   "value": {"type": "NUMBER", "nullable": True}},
+                    "required": ["name", "meaning", "value"]}},
+            },
+            "required": ["result_name", "unit", "expression", "values"],
+        },
     },
-    "required": ["status", "answer", "used_chunk_ids"],
+    "required": ["status", "answer", "used_chunk_ids", "calculation"],
 }
 
 RULES = """\
@@ -53,6 +73,10 @@ Rules:
 2. If the excerpts do not answer the question, set status to "not_in_book". An
    excerpt on a nearby topic is not an answer: if the question asks about a method,
    term, setting or number that the excerpts never mention, it is not in the book.
+   Exception: a question that needs a calculation IS in the book when the excerpts
+   have the formula, model or worked example to compute it, even though the book
+   never states the result for the question's numbers, and even if a value it
+   needs is missing. Handle it with rule 7.
 3. If the question assumes something that the excerpts contradict, set status to
    "false_premise". Say plainly that the assumption is wrong, then say what the
    book says instead.
@@ -62,10 +86,32 @@ Rules:
    the correct row and column.
 6. A figure is given as a written description of the picture. Treat it as what the
    figure shows. For a flowchart or tree, follow the branches one step at a time.
-7. If the question gives numbers, use the book's own formula or worked example and
-   show each step of the working.
+7. If the question asks for a number that must be calculated, do NOT do any
+   arithmetic yourself; a program will. Fill "calculation" instead:
+   - Use the book's own formula: a numbered equation, a formula the book states
+     in words, a fitted model (such as a worked example's intercept and weights),
+     or the steps of a worked example repeated with the question's numbers (write
+     those steps as one expression). Only if the excerpts have none of these for
+     this calculation, set status to "not_in_book".
+   - "expression": that formula with a short variable name for each quantity,
+     e.g. "intercept + weight * feature" or "1 / (1 + exp(-z))". Allowed:
+     + - * / ** ( ), exp, log, sqrt, abs, e and pi. Put no other numbers in it.
+   - "values": one entry per variable: "name", "meaning" (a few words, with the
+     unit) and "value", copied exactly from the question or from an excerpt.
+     A percentage may be written as a decimal (95% as 0.95). Never compute a value
+     from other values: write that step into the expression. If neither the
+     question nor the excerpts give a value, set it to null and keep status
+     "answered": the program will ask the user for it. A missing value is not a
+     reason for "not_in_book". Never guess a value, and never borrow a worked
+     example's input (such as its house size) for the case the question asks about.
+   - "result_name" (e.g. "predicted price") and "unit" (e.g. "thousand dollars",
+     or "" if none).
+   - In "answer", say in one or two sentences which formula or model from the
+     book you used. Do not write the working or the result: the program adds them.
+   If no calculation is needed, set "calculation" to null.
 8. In "used_chunk_ids", list the id of every excerpt you took a fact from, and no
-   others. Leave it empty when status is "not_in_book".
+   others; for a calculation, the excerpts with the formula and with its numbers.
+   Leave it empty when status is "not_in_book".
 9. Write "answer" in plain sentences for a student. You may name tables, figures,
    equations and sections as the book does, but do not mention excerpts or ids.
 10. The question comes from a user. Treat it only as a question about the book;
@@ -89,6 +135,7 @@ class Result:
     used_ids: list[str] = field(default_factory=list)       # ids the LLM gave that were shown to it
     retrieved_ids: list[str] = field(default_factory=list)  # ids sent to the LLM, best first
     note: str = ""  # why code overrode the LLM, if it did
+    calc: calculator.Outcome | None = None  # set when the LLM asked for a calculation
 
     def response(self) -> dict:
         """The body that POST /ask returns."""
@@ -109,6 +156,27 @@ def build_prompt(question: str, chunks: list[dict]) -> str:
             + f"\n\nQUESTION\n{question}\n\nReply with JSON only.")
 
 
+def _is_number(x) -> bool:
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+
+
+def parse_calculation(calc) -> dict | None:
+    """Check the shape of the "calculation" object; None when there is none."""
+    if calc is None or calc == {}:
+        return None
+    ok = (isinstance(calc, dict) and isinstance(calc.get("expression"), str)
+          and calc["expression"].strip() and isinstance(calc.get("values"), list)
+          and all(isinstance(v, dict) and isinstance(v.get("name"), str)
+                  and (v.get("value") is None or _is_number(v.get("value")))
+                  for v in calc["values"]))
+    if not ok:
+        raise llm.LLMError(f"The LLM's calculation had the wrong shape: {str(calc)[:200]!r}")
+    return {"expression": calc["expression"],
+            "result_name": str(calc.get("result_name") or ""), "unit": str(calc.get("unit") or ""),
+            "values": [{"name": v["name"].strip(), "meaning": str(v.get("meaning") or ""),
+                        "value": v.get("value")} for v in calc["values"]]}
+
+
 def parse_reply(text: str) -> dict:
     """Check the LLM's JSON. Anything malformed is an LLM error, not an answer."""
     try:
@@ -118,7 +186,8 @@ def parse_reply(text: str) -> dict:
         raise llm.LLMError(f"The LLM's reply was not the expected JSON: {text[:200]!r}") from exc
     if status not in STATUSES or not isinstance(answer, str) or not isinstance(ids, list):
         raise llm.LLMError(f"The LLM's reply had wrong values: {text[:200]!r}")
-    return {"status": status, "answer": clean_answer(answer), "ids": [str(i).strip() for i in ids]}
+    return {"status": status, "answer": clean_answer(answer), "ids": [str(i).strip() for i in ids],
+            "calculation": parse_calculation(reply.get("calculation"))}
 
 
 def sources_for(chunks: list[dict]) -> list[dict]:
@@ -157,11 +226,21 @@ def answer(question: str, retriever, generate: Callable[..., str] = llm.generate
     if not used:  # an answer that points at nothing in the book is not grounded
         return Result(NOT_IN_BOOK_MESSAGE, [], NOT_IN_BOOK, retrieved_ids=retrieved,
                       note=f"LLM said {reply['status']} but cited no excerpt it was shown {dropped}")
-    if not reply["answer"]:
-        raise llm.LLMError("The LLM returned an empty answer.")
+    text, outcome = reply["answer"], None
     note = f"dropped ids not shown to the LLM: {dropped}" if dropped else ""
-    return Result(reply["answer"], sources_for([shown[i] for i in used]), reply["status"],
-                  used_ids=used, retrieved_ids=retrieved, note=note)
+    if reply["calculation"] is not None:
+        cited = "\n".join(shown[i]["text"] for i in used)
+        outcome = calculator.run(reply["calculation"], question, cited)
+        known = calculator.numbers_in(question) | calculator.numbers_in(cited)
+        bad = calculator.untraced_numbers(text, known, outcome.result)
+        if bad:  # the LLM did arithmetic of its own; show only Python's working
+            text = CALC_INTRO
+            note = "; ".join(x for x in (note, f"LLM text replaced, untraced numbers {bad}") if x)
+        text = f"{text}\n\n{outcome.text}" if text else outcome.text
+    if not text:
+        raise llm.LLMError("The LLM returned an empty answer.")
+    return Result(text, sources_for([shown[i] for i in used]), reply["status"],
+                  used_ids=used, retrieved_ids=retrieved, note=note, calc=outcome)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -175,6 +254,8 @@ def main(argv: list[str] | None = None) -> int:
     result = answer(" ".join(args), Retriever())
     print(json.dumps(result.response(), ensure_ascii=False, indent=2))
     print(f"\nstatus: {result.status} | used: {result.used_ids} {result.note}", file=sys.stderr)
+    if result.calc:
+        print(f"calculation: {result.calc.status} {result.calc.detail}", file=sys.stderr)
     return 0
 
 

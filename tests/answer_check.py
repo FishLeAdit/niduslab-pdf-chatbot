@@ -3,9 +3,13 @@
 Run:  python -m tests.answer_check                 (calls the real LLM, once per question)
       python -m tests.answer_check --out notes/answer-check.txt
 
+      python -m tests.answer_check --questions tests/calc_questions.json
+
 A questions file is a JSON list of {"q": "...", "status": [...], "pages": [...]}.
 "status" lists the acceptable statuses. "pages", if given, must share at least one
-page with the returned sources. This is the Stage 4 check, not the Stage 7 test set.
+page with the returned sources. Optional: "contains", strings the answer must
+include, and "calc", the expected calculation outcome (computed, missing_input,
+rejected). These are the Stage 4 and 5 checks, not the Stage 7 test set.
 """
 
 from __future__ import annotations
@@ -29,6 +33,10 @@ def check(item: dict, result) -> list[str]:
     wanted = set(item.get("pages", []))
     if wanted and not wanted & {s["page"] for s in result.sources}:
         problems.append(f"no source on page {sorted(wanted)}")
+    problems += [f"answer lacks {s!r}" for s in item.get("contains", []) if s not in result.answer]
+    calc = result.calc.status if result.calc else None
+    if "calc" in item and calc != item["calc"]:
+        problems.append(f"calculation {calc}, expected {item['calc']}")
     return problems
 
 
@@ -50,6 +58,8 @@ def main(argv: list[str] | None = None) -> int:
                       "sources: " + json.dumps(result.sources, ensure_ascii=False)]
             if result.note:
                 detail.append(f"note: {result.note}")
+            if result.calc:
+                detail.append(f"calculation: {result.calc.status} {result.calc.detail}".rstrip())
         except LLMError as exc:
             problems, detail = [f"LLM error: {exc}"], []
         passed += not problems
