@@ -62,7 +62,7 @@
 - [x] Metadata on every chunk: section, page, type, label
 - [x] Embed and store in ChromaDB
 - [x] Small retrieval check: is the right chunk in the top results?
-- [ ] If exact terms are missed, add keyword search (BM25) alongside embeddings
+- [x] If exact terms are missed, add keyword search (BM25) alongside embeddings
 - [ ] **Me:** write down why I chose this chunk size
 
 ### Stage 4: Answering and refusing
@@ -73,6 +73,8 @@
 - [ ] Formula chunks return `label: ""` in `sources` (the equation number stays inside the chunk)
 - [ ] Not in the book gives a clear message and `sources: []`
 - [ ] False premise gets corrected from the book, with sources
+- [ ] Refusal tests: use the SMOTE and ARIMA questions from `tests/retrieval_questions.json`, because the book discusses nearby topics (imbalanced data, time series)
+- [ ] Decide how many chunks to send to the LLM (after my new questions have been run once, with nothing changed first)
 
 ### Stage 5: Calculations
 **Model: opusplan**

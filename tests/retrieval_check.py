@@ -1,21 +1,34 @@
-"""Is the right chunk in the top results?  With and without the query prefix.
+"""Is the right chunk in the top results?
 
 Run:  python -m tests.retrieval_check      (after python -m ingest.index)
+      python -m tests.retrieval_check --questions my.json --show 15
 
-The questions are in retrieval_questions.json. They are reworded rather than
-copied from the book, and are only for tuning search; they are not the Stage 7
-test set. "rank" is the position of the first expected chunk in the top 8.
+Compares three versions: embeddings only, plus keyword search, plus fetching a
+named table/figure/equation/exercise. "rank" is the position of the first
+expected chunk among all chunks.
+
+A questions file is a JSON list of {"q": "...", "group": "...", "expect": [...]}.
+Only "q" is required. Each item of "expect" gives the start of a chunk's "label",
+"title", "kind" or "section"; leave "expect" empty for a question the book does
+not answer. The default questions are only for tuning search, not the Stage 7 set.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
+import statistics
 import sys
 from pathlib import Path
 
-from app.retrieval import QUERY_PREFIX, TOP_K, Retriever, embedding_function
+from app.retrieval import Retriever, embedding_function
+from ingest.chunk import token_counter
 
 QUESTIONS = Path(__file__).with_name("retrieval_questions.json")
+VERSIONS = {"embeddings": {"use_keywords": False, "use_names": False},
+            "+keywords": {"use_names": False},
+            "+names": {}}  # the last one is what the app uses
+DEPTHS = (1, 3, 8, 15)
 
 
 def matches(chunk: dict, wanted: dict) -> bool:
@@ -30,44 +43,59 @@ def name(chunk: dict) -> str:
     return (chunk["label"] or chunk["title"] or f"{chunk['kind']} in {chunk['section']}")[:44]
 
 
-def main() -> int:
-    questions = json.loads(QUESTIONS.read_text(encoding="utf-8"))
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Check what search returns for a set of questions.")
+    ap.add_argument("--questions", type=Path, default=QUESTIONS)
+    ap.add_argument("--show", type=int, default=0, help="list the top N chunks for every question")
+    args = ap.parse_args(argv)
+
+    questions = [{"group": "-", "expect": [], **q}
+                 for q in json.loads(args.questions.read_text(encoding="utf-8"))]
     embed = embedding_function()
-    variants = {"plain": Retriever(embed=embed, prefix=""),
-                "prefix": Retriever(embed=embed, prefix=QUERY_PREFIX)}
-    results = {v: [r.search(q["q"]) for q in questions] for v, r in variants.items()}
-
-    print(f"{'group':12} {'rank':>10} {'top score':>13}   question / top result with prefix")
-    print(f"{'':12} {'plain pref':>10} {'plain  pref':>13}")
-    for i, q in enumerate(questions):
-        found = {v: results[v][i] for v in variants}
-        ranks = {v: (rank_of(found[v], q["expect"]) or "-") if q["expect"] else "n/a" for v in variants}
-        print(f"{q['group']:12} {ranks['plain']!s:>5}{ranks['prefix']!s:>5} "
-              f"{found['plain'][0]['score']:7.3f}{found['prefix'][0]['score']:6.3f}   {q['q'][:70]}")
-        if q["expect"] and ranks["prefix"] != 1:
-            print(f"{'':40}   top was: {name(found['prefix'][0])}")
-        elif not q["expect"]:
-            print(f"{'':40}   closest: {name(found['prefix'][0])}")
-
+    retrievers = {v: Retriever(embed=embed, **options) for v, options in VERSIONS.items()}
+    everything = len(retrievers["+names"].chunks)
+    results = {v: [r.search(q["q"], k=everything) for q in questions] for v, r in retrievers.items()}
+    app = results["+names"]
     answerable = [i for i, q in enumerate(questions) if q["expect"]]
-    groups = dict.fromkeys(questions[i]["group"] for i in answerable)
-    print(f"\n{'group':12} {'n':>3} | {'top 1':>11} | {'top 3':>11} | {'top ' + str(TOP_K):>11}   (plain / prefix)")
-    for group in [*groups, "ALL"]:
-        ids = [i for i in answerable if group in ("ALL", questions[i]["group"])]
-        cells = []
-        for k in (1, 3, TOP_K):
-            hits = [sum((rank_of(results[v][i][:k], questions[i]["expect"]) is not None) for i in ids)
-                    for v in variants]
-            cells.append(f"{hits[0]:>4} / {hits[1]:<4}")
-        print(f"{group:12} {len(ids):>3} | " + " | ".join(cells))
+    outsiders = [i for i, q in enumerate(questions) if not q["expect"]]
+    ranks = {v: {i: rank_of(results[v][i], questions[i]["expect"]) or everything + 1 for i in answerable}
+             for v in VERSIONS}
 
-    print("\nTop-result similarity: answerable vs not in the book")
-    for v in variants:
-        inside = sorted(results[v][i][0]["score"] for i in answerable)
-        outside = sorted(results[v][i][0]["score"] for i in range(len(questions)) if i not in answerable)
-        overlap = sum(s <= outside[-1] for s in inside)
-        print(f"  {v:7} answerable {inside[0]:.3f} to {inside[-1]:.3f} | not in book {outside[0]:.3f} to "
-              f"{outside[-1]:.3f} | {overlap} of {len(inside)} answerable score no higher than the best outsider")
+    print("rank of the first expected chunk (" + " / ".join(VERSIONS) + ")")
+    for i, q in enumerate(questions):
+        cells = " ".join(f"{ranks[v][i]:>4}" for v in VERSIONS) if i in ranks["+names"] else f"{'not given':>14}"
+        print(f"  {q['group'][:11]:11} {cells}   {q['q'][:80]}")
+        for n, c in enumerate(app[i][:args.show], 1):
+            print(f"{'':8}{n:>2}. {c['id']} p{c['page']:<3} {name(c):44} similarity {c['similarity']:.3f}  "
+                  f"vector #{c['vector_rank']}  keyword #{c['keyword_rank']}{'  named' if c['named'] else ''}")
+
+    if answerable:
+        print(f"\nhits per group ({' / '.join(VERSIONS)})")
+        print(f"{'group':12} {'n':>3} " + "".join(f"| {'top ' + str(k):^14}" for k in DEPTHS))
+        groups = dict.fromkeys(questions[i]["group"] for i in answerable)
+        for group in [*groups, "ALL"]:
+            ids = [i for i in answerable if group in ("ALL", questions[i]["group"])]
+            cells = ["/".join(f"{sum(ranks[v][i] <= k for i in ids):>3} " for v in VERSIONS) for k in DEPTHS]
+            print(f"{group[:12]:12} {len(ids):>3} " + "".join(f"| {c:14}" for c in cells))
+
+        for k in (8, 15):
+            missed = [i for i in answerable if ranks["+names"][i] > k]
+            print(f"\nnot in the top {k} (app version): {len(missed)}")
+            for i in missed:
+                print(f"  rank {ranks['+names'][i]:>3}  {questions[i]['q']}")
+                print(f"{'':12}first instead: {name(app[i][0])}")
+
+    if outsiders:
+        print("\nno expected chunk given (e.g. not in the book): best similarity, and the first chunk returned")
+        for i in outsiders:
+            best = max(c["similarity"] for c in app[i])
+            print(f"  {best:.3f}  {questions[i]['q'][:60]:60}  {name(app[i][0])}")
+
+    count = token_counter()
+    print("\ntokens of chunk text sent for one question (embedding model's tokenizer)")
+    for k in (8, 15):
+        sizes = [sum(count(c["text"]) for c in found[:k]) for found in app]
+        print(f"  top {k:>2}: median {statistics.median(sizes):.0f}, from {min(sizes)} to {max(sizes)}")
     return 0
 
 

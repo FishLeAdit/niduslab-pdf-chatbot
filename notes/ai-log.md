@@ -119,3 +119,26 @@ Results (32 answerable questions):
 - A throwaway experiment fusing keyword (BM25) ranking with the embeddings put 30 of 32 in the top 8. Not added to the app; owner to decide.
 - Similarity scores overlap between book and non-book questions (22 of 32 answerable score no higher than the best non-book one), so a score threshold cannot be used to refuse.
 
+## Stage 3: Keyword search added (Wednesday, 9 December, Claude Code, Sonnet 5.5)
+
+The owner approved adding BM25, with instructions on merging, the tokeniser, fetching by number and what to report. The embeddings-only version was committed first as a baseline (`notes/retrieval-baseline.md`).
+
+What Claude Code wrote:
+- `app/bm25.py`: tokeniser (keeps single letters and digits, drops accents, British to American spelling) and BM25 with Lucene's defaults (k1 = 1.2, b = 0.75). No new library.
+- `app/retrieval.py`: reciprocal rank fusion (constant 60, equal weight); the exercise rule and piece merging on both searches; a table, figure, equation or exercise named by number goes first.
+- `tests/test_hybrid.py`; `tests/retrieval_check.py` now compares three versions, shows top 15 and token counts, and takes `--questions`. 95 tests pass.
+
+Results, same 40 questions, no settings tuned to them (`notes/retrieval-hybrid.md`):
+- Top 8: 25 to 30 of 32. Top 15: 28 to 32. Top 1: 19 to 21.
+- Still outside the top 8: the reworded overfitting question (rank 12) and the gradient step formula (rank 14). One got worse: "methods struggle on large data" went from rank 1 to 5.
+- Formula chunking left unchanged, as the owner asked.
+
+Mistakes by Claude Code, and how they were found:
+- The throwaway BM25 experiment shown to the owner gave keyword positions to chunks that shared no word with the question (in book order), so its fused ranking was partly arbitrary. Noticed while writing the real version, which leaves those chunks out. The real version also reached 30 of 32.
+- A script that edited several files stopped at its second edit, so the to-do list and this log were not updated at first. Found from the traceback; redone one file at a time.
+- Removing accents turned the symbol ŷ (predicted value, in Figure 3.2.1's description) into plain y. Found by the collision check the owner asked for before committing; a single accented letter now keeps its accent.
+
+Collision check before committing (owner's request):
+- Ran the tokeniser over the book's words, about 20,000 English words from the embedding model's vocabulary and a list of question words. The spelling rules merged only two spellings of one word ("four" stays "four"). The one real collision was ŷ = y, above. 106 tests pass and the retrieval results are unchanged.
+- The owner chose to leave plurals, stop words and the formula change alone until their own questions have been run (`notes/known-limitations.md`).
+

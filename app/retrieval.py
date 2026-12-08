@@ -1,9 +1,15 @@
 """Find the chunks of the book that best match a question.
 
-An *embedding* is a list of numbers (384 here) that stands for the meaning of
-a text; texts about the same thing get vectors pointing the same way. The
-index (built by ``python -m ingest.index``) holds one vector per search piece.
-A question is embedded the same way and compared by cosine similarity.
+Two searches run over the same search pieces:
+
+- *embeddings*: a list of numbers (384 here) stands for the meaning of a text;
+  texts about the same thing get vectors pointing the same way. The index
+  (built by ``python -m ingest.index``) holds one vector per piece, and a
+  question's vector is compared with each by cosine similarity;
+- *keywords* (BM25, see app/bm25.py): shared words.
+
+The two rankings are merged by position (reciprocal rank fusion). A table,
+figure, equation or exercise that the question names by number goes first.
 """
 
 from __future__ import annotations
@@ -17,6 +23,7 @@ from typing import Callable
 import chromadb
 from chromadb.config import Settings
 
+from app.bm25 import BM25
 from ingest.chunk import DEFAULT_OUT as DEFAULT_CHUNKS
 from ingest.chunk import EMBED_MODEL, ROOT
 
@@ -26,6 +33,14 @@ TOP_K = 8
 # Put in front of questions only, never in front of chunks (see the BGE model card).
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 EXERCISE_RE = re.compile(r"\bexercises?\b", re.IGNORECASE)
+RRF_K = 60  # the usual constant for reciprocal rank fusion
+
+# "Table A.1.1", "Fig. 7.1.1", "equation (4.1.1)", "exercises 3.1 and 3.2"
+NAMED_RE = re.compile(r"\b(table|figure|fig|equation|eqn|eq|exercise)s?\b\.?\s*"
+                      r"((?:\(?\b(?:\d+|A)(?:\.\d+)+\)?(?:\s*(?:,|&|and\b|or\b)\s*)?)+)", re.IGNORECASE)
+NUMBER_RE = re.compile(r"(?:\d+|A)(?:\.\d+)+", re.IGNORECASE)
+LABEL_WORD = {"table": "Table", "figure": "Figure", "fig": "Figure",
+              "equation": "Equation", "eqn": "Equation", "eq": "Equation"}
 
 Embed = Callable[[list[str]], list[list[float]]]
 
@@ -71,9 +86,39 @@ def best_per_chunk(hits: list[tuple[str, float]]) -> list[tuple[str, float]]:
     return sorted(best.items(), key=lambda item: -item[1])
 
 
+def merge_rankings(*rankings: list[str]) -> list[str]:
+    """Reciprocal rank fusion: each ranking gives an id 1 / (60 + its position).
+
+    Only positions are used, so scores on different scales need no weighting.
+    An id near the top of either list, or fairly high in both, comes out high.
+    """
+    score: dict[str, float] = {}
+    for ranking in rankings:
+        for position, chunk_id in enumerate(ranking, 1):
+            score[chunk_id] = score.get(chunk_id, 0.0) + 1.0 / (RRF_K + position)
+    return sorted(score, key=lambda i: -score[i])
+
+
+def named_chunks(question: str, chunks: list[dict]) -> list[str]:
+    """Ids of the chunks that the question names by number, in the order named."""
+    found: list[str] = []
+    for word, numbers in NAMED_RE.findall(question):
+        for number in NUMBER_RE.findall(numbers):
+            number = number.upper()
+            if word.lower() == "exercise":  # an exercise starts a line in its chapter's set
+                line = re.compile(rf"^{re.escape(number)}\s", re.MULTILINE)
+                matches = [c for c in chunks if c["kind"] == "exercises" and line.search(c["text"])]
+            else:
+                label = f"{LABEL_WORD[word.lower()]} {number}"
+                matches = [c for c in chunks if c["label"] == label]
+            found += [c["id"] for c in matches if c["id"] not in found]
+    return found
+
+
 class Retriever:
     def __init__(self, chunks_path: Path = DEFAULT_CHUNKS, chroma_dir: Path = CHROMA_DIR,
-                 embed: Embed | None = None, prefix: str = QUERY_PREFIX):
+                 embed: Embed | None = None, prefix: str = QUERY_PREFIX,
+                 use_keywords: bool = True, use_names: bool = True):
         chunks = load_chunks(chunks_path)
         rebuild = "Run python -m ingest.index."
         if not Path(chroma_dir).is_dir():
@@ -85,20 +130,43 @@ class Retriever:
         if (self.collection.metadata or {}).get("fingerprint") != fingerprint(chunks):
             raise IndexNotReady(f"The index does not match the chunks. {rebuild}")
         self.chunks = {c["id"]: c for c in chunks}
-        self.extra_pieces = sum(len(c["pieces"]) - 1 for c in chunks)
+        self.piece_owner = [c["id"] for c in chunks for _ in c["pieces"]]
+        self.keywords = BM25([piece for c in chunks for piece in c["pieces"]])
         self.embed = embed or embedding_function()
         self.prefix = prefix
+        self.use_keywords, self.use_names = use_keywords, use_names
+
+    def _searchable(self, chunk_id: str, question: str) -> bool:
+        # Exercises are questions without answers; keep them out unless one is asked about.
+        return self.chunks[chunk_id]["kind"] != "exercises" or bool(EXERCISE_RE.search(question))
+
+    def vector_ranking(self, question: str) -> list[tuple[str, float]]:
+        """Every searchable chunk with its cosine similarity, best first."""
+        result = self.collection.query(
+            query_embeddings=self.embed([self.prefix + question]),
+            n_results=len(self.piece_owner), include=["metadatas", "distances"])
+        hits = [(m["chunk_id"], 1.0 - d) for m, d in zip(result["metadatas"][0], result["distances"][0])]
+        return best_per_chunk([h for h in hits if self._searchable(h[0], question)])
+
+    def keyword_ranking(self, question: str) -> list[tuple[str, float]]:
+        """The chunks sharing at least one word with the question (without the prefix)."""
+        hits = zip(self.piece_owner, self.keywords.scores(question))
+        return best_per_chunk([(i, s) for i, s in hits if s > 0 and self._searchable(i, question)])
 
     def search(self, question: str, k: int = TOP_K) -> list[dict]:
-        """The k best chunks, each with a "score" (cosine similarity, higher is closer)."""
+        """The k best chunks. Each also carries "similarity" (cosine, higher is closer),
+        "vector_rank", "keyword_rank" (None if no shared word) and "named"."""
         question = question.strip()
         if not question:
             raise ValueError("The question is empty.")
-        # Exercises are questions without answers; keep them out unless one is asked about.
-        where = None if EXERCISE_RE.search(question) else {"kind": {"$ne": "exercises"}}
-        result = self.collection.query(
-            query_embeddings=self.embed([self.prefix + question]),
-            # Ask for enough pieces that k different chunks remain after merging.
-            n_results=k + self.extra_pieces, where=where, include=["metadatas", "distances"])
-        hits = [(m["chunk_id"], 1.0 - d) for m, d in zip(result["metadatas"][0], result["distances"][0])]
-        return [{**self.chunks[i], "score": score} for i, score in best_per_chunk(hits)[:k]]
+        vector = self.vector_ranking(question)
+        keyword = self.keyword_ranking(question) if self.use_keywords else []
+        merged = merge_rankings([i for i, _ in vector], [i for i, _ in keyword])
+        named = named_chunks(question, list(self.chunks.values())) if self.use_names else []
+        order = named + [i for i in merged if i not in named]
+
+        similarity = dict(vector)
+        vector_rank = {i: n for n, (i, _) in enumerate(vector, 1)}
+        keyword_rank = {i: n for n, (i, _) in enumerate(keyword, 1)}
+        return [{**self.chunks[i], "similarity": similarity.get(i), "vector_rank": vector_rank.get(i),
+                 "keyword_rank": keyword_rank.get(i), "named": i in named} for i in order[:k]]

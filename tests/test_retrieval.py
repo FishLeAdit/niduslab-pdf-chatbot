@@ -29,7 +29,7 @@ def fake_embed(texts):
 
 
 def chunk(id_, *pieces, kind="paragraph"):
-    return {"id": id_, "kind": kind, "text": " ".join(pieces), "pieces": list(pieces)}
+    return {"id": id_, "kind": kind, "label": "", "text": " ".join(pieces), "pieces": list(pieces)}
 
 
 CHUNKS = [chunk("c1", "apples apples apples", "apples apples pears", kind="figure"),
@@ -57,7 +57,7 @@ def test_best_per_chunk_keeps_the_best_score_once():
 def test_a_two_piece_chunk_appears_once_and_does_not_take_two_places(retriever):
     found = retriever.search("apples", k=2)
     assert [c["id"] for c in found] == ["c1", "c2"]  # not c1 twice
-    assert found[0]["score"] == pytest.approx(1.0, abs=1e-5)  # its better piece
+    assert found[0]["similarity"] == pytest.approx(1.0, abs=1e-5)  # its better piece
 
 
 def test_exercises_are_searched_only_when_asked_for(retriever):
