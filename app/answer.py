@@ -26,7 +26,8 @@ from typing import Callable
 from app import calc as calculator
 from app import llm
 
-TOP_K = 15  # chunks sent to the LLM; usually about 1,700 tokens (notes/chunk-size.md)
+TOP_K = 15  # chunks sent to the LLM; usually about 1,700 tokens (notes/chunk-size.md).
+# Search may add a worked example's section formula after these (app/retrieval.py).
 
 ANSWERED, FALSE_PREMISE, NOT_IN_BOOK = "answered", "false_premise", "not_in_book"
 STATUSES = (ANSWERED, FALSE_PREMISE, NOT_IN_BOOK)
@@ -34,7 +35,7 @@ STATUSES = (ANSWERED, FALSE_PREMISE, NOT_IN_BOOK)
 # Fixed text, so a refusal never carries the LLM's general knowledge with it.
 NOT_IN_BOOK_MESSAGE = "The book does not cover this, so I can't answer it from the book."
 # Used instead of the LLM's sentence when that sentence holds numbers of its own making.
-CALC_INTRO = "This is calculated with the book's own formula (see the sources)."
+CALC_INTRO = "This uses the book's own formula (see the sources)."
 
 # The shape Gemini must reply in (an OpenAPI-style schema, as Gemini expects).
 REPLY_SCHEMA = {
@@ -234,8 +235,9 @@ def answer(question: str, retriever, generate: Callable[..., str] = llm.generate
         known = calculator.numbers_in(question) | calculator.numbers_in(cited)
         bad = calculator.untraced_numbers(text, known, outcome.result)
         if bad:  # the LLM did arithmetic of its own; show only Python's working
+            replaced = f"LLM text replaced, untraced numbers {bad}: {text!r}"
             text = CALC_INTRO
-            note = "; ".join(x for x in (note, f"LLM text replaced, untraced numbers {bad}") if x)
+            note = "; ".join(x for x in (note, replaced) if x)
         text = f"{text}\n\n{outcome.text}" if text else outcome.text
     if not text:
         raise llm.LLMError("The LLM returned an empty answer.")

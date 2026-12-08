@@ -151,12 +151,30 @@ def test_a_value_the_llm_worked_out_itself_is_refused():
     assert out.status == C.REJECTED and "z = 1.2" in out.text
 
 
-def test_a_hidden_literal_is_refused_but_structural_ones_are_allowed():
-    calc = {"expression": "1 / (1 + exp(-1.2))", "result_name": "p", "unit": "", "values": []}
-    assert C.run(calc, "q", "sigmoid(z) = 1 / (1 + e^(−z))").status == C.REJECTED
-    calc["expression"] = "2 * p * r / (p + r)"
-    calc["values"] = [{"name": "p", "meaning": "", "value": 0.5}, {"name": "r", "meaning": "", "value": 0.8}]
-    assert C.run(calc, "precision 0.5 and recall 0.8", "").status == C.COMPUTED
+def literal_calc(expression):
+    return {"expression": expression, "result_name": "p", "unit": "",
+            "values": [{"name": "x", "meaning": "", "value": 3}]}
+
+
+@pytest.mark.parametrize("expression, untraced", [
+    ("1 / (1 + exp(-1.2))", "1.2"),           # a score the LLM worked out itself
+    ("1 / (1 + exp(-2))", "2"),               # a 2 that is not a power is traced too
+    ("40 + 2.1 * 100 - 1.5 * x", "100"),      # 100 is not exempt: it is the example's area
+    ("2 * x", "2"),
+])
+def test_numbers_typed_into_the_formula_are_traced(expression, untraced):
+    out = C.run(literal_calc(expression), "x is 3", "intercept of 40, weight of 2.1, weight of −1.5")
+    assert out.status == C.REJECTED and untraced in out.text
+
+
+@pytest.mark.parametrize("expression", [
+    "1 / (1 + exp(-x))",                       # the 1s in the sigmoid
+    "1 - x", "x ** 2", "x ^ 2",                # 1 − p, a square
+    "40 + 2.1 * x - 1.5 * x",                  # book numbers typed in, found in the cited text
+])
+def test_structural_or_traced_literals_are_allowed(expression):
+    out = C.run(literal_calc(expression), "x is 3", "intercept of 40, weight of 2.1, weight of −1.5")
+    assert out.status == C.COMPUTED
 
 
 def test_a_percentage_may_be_given_as_a_decimal():

@@ -109,3 +109,39 @@ def test_the_real_model_reads_as_many_tokens_as_the_chunker_assumes():
     inside = "word " * (MAX_TOKENS - 10) + "zebra"
     assert embed([long_text])[0] == pytest.approx(embed([long_text + " zebra"])[0], abs=1e-6)
     assert embed([inside])[0] != pytest.approx(embed(["word " * (MAX_TOKENS - 9)])[0], abs=1e-6)
+
+
+def book_chunk(id_, text, kind, section, type_="text"):
+    return {"id": id_, "kind": kind, "label": "", "text": text, "pieces": [text],
+            "section": section, "type": type_}
+
+
+SECTION_BOOK = [book_chunk("f1", "rule for updating beliefs", "definition", "2.2", "formula"),
+                book_chunk("w1", "apples test example", "worked_example", "2.2"),
+                book_chunk("f2", "another rule", "definition", "3.1", "formula"),
+                book_chunk("p1", "apples paragraph", "paragraph", "3.1")]
+
+
+@pytest.fixture
+def section_retriever(tmp_path):
+    build_index(SECTION_BOOK, tmp_path / "chroma", fake_embed)
+    return lambda **kw: Retriever(save(tmp_path, SECTION_BOOK), tmp_path / "chroma",
+                                  embed=fake_embed, prefix="", **kw)
+
+
+def test_a_worked_example_brings_its_sections_formula_after_the_k_best(section_retriever):
+    found = section_retriever().search("apples", k=2)
+    assert [c["id"] for c in found[:2]] in (["w1", "p1"], ["p1", "w1"])  # the k best, unchanged
+    assert [c["id"] for c in found[2:]] == ["f1"]                          # 2.2's formula, not 3.1's
+    assert found[2]["added"] and not found[0]["added"]
+
+
+def test_no_section_formula_without_a_worked_example_or_when_turned_off(section_retriever):
+    assert "f1" not in [c["id"] for c in section_retriever().search("apples paragraph", k=1)]
+    found = section_retriever(use_section_formulas=False).search("apples", k=2)
+    assert len(found) == 2
+
+
+def test_a_formula_already_found_is_not_added_twice(section_retriever):
+    ids = [c["id"] for c in section_retriever().search("apples rule updating beliefs", k=4)]
+    assert ids.count("f1") == 1

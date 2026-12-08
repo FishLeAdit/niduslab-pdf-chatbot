@@ -28,6 +28,10 @@ RETRY_STATUSES = {429, 500, 502, 503, 504}  # rate limit or a temporary server p
 MAX_ATTEMPTS = 4
 MAX_WAIT = 60.0  # seconds; a provider asking for longer (a daily limit) is not waited for
 MAX_TOKENS = 8192  # also covers the model's hidden "thinking", so keep it generous
+# Groq: 0 makes answers repeatable between runs (Groq turns 0 into 1e-8, so nearly
+# but not exactly). Gemini is left at its default of 1.0: Google's Gemini 3 guide
+# warns that a lower temperature can cause looping or worse reasoning.
+GROQ_TEMPERATURE = 0
 
 
 class LLMError(Exception):
@@ -86,7 +90,8 @@ def _groq_request(settings: Settings, prompt: str, image_png: bytes | None,
                   json_schema: dict | None) -> tuple[str, dict, dict]:
     if image_png is not None:
         raise LLMError("Images are only sent to Gemini. Set LLM_PROVIDER=gemini to describe figures.")
-    body: dict = {"model": settings.model, "max_completion_tokens": MAX_TOKENS}
+    body: dict = {"model": settings.model, "max_completion_tokens": MAX_TOKENS,
+                  "temperature": GROQ_TEMPERATURE}
     if json_schema is not None:
         # JSON mode works on every Groq model (the stricter schema mode only on some),
         # so the shape is stated in the prompt and the caller checks the reply.

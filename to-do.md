@@ -89,13 +89,20 @@
 - [x] Answer shows formula, substitution and result
 - [x] Missing input values produce a clear message, not a guess
 - [x] Every number the LLM supplies must appear in the question or a cited chunk
-- [ ] **Me:** decide on the medical-test gap: a worked example is found but its section's formula is not (search change, or leave as a known weakness)
+- [x] Numbers typed into the formula are traced too (only 0, 1, and 2 as a power, are exempt)
+- [x] **Me:** decided on the medical-test gap: a worked example now brings its section's numbered formulas
+- [x] LLM temperature 0 (Groq only; Gemini 3 stays at its default, as Google advises)
+- [ ] Borrowed example values: values describing the user's case must come from the question (proposal waiting for my OK)
+- [ ] Rerun the last 4 Stage 4 questions (stopped by Groq's daily token limit on run 2)
 
 ### Stage 6: API
 **Model: Sonnet 5.5**
 
 - [ ] `POST /ask` in the exact format
 - [ ] Handle empty or oversized question, LLM error or rate limit, unreadable file
+- [ ] Groq rate limit: wait and retry when the wait is short, then return a clear error (not a crash, not a "not in the book" answer). `app/llm.py` already retries per-minute limits and gives up at once on waits over 60 s; the API must turn that into a clear message and HTTP status
+- [ ] Note for README: Groq's free `gpt-oss-120b` allows 200,000 tokens a day (not shown in the rate-limit headers). One question uses about 4,000, so roughly 50 questions a day. Seen on 9 December, when a check run hit it
+- [ ] Test with 10 questions in a row and record what happens
 - [ ] API tests with the LLM mocked
 
 ## Thursday

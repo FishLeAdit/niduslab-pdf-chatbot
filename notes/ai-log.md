@@ -211,3 +211,25 @@ Not done: temperature is not set, so the provider's default sampling is used (Gr
 
 Owner's own work this stage: (to be filled in by the owner)
 
+## Stage 5: follow-up changes (Wednesday, 9 December, Claude Code, Opus 5.5)
+
+The owner asked to commit Stage 5 first (`9b7bd5d`), so each change below can be undone on its own.
+
+Owner's requests and what was done:
+- Borrowed example values: checked, not yet enforced. With a fake LLM reply, a house-price question with no area was computed with the worked example's 100 m^2 (220), and one with no age with its 20 years (262). The number check passes them because 100 and 20 are in the cited chunk. The live LLM did not do this in any run (it asked for the missing value each time), but only the prompt prevents it. Claude Code proposed a fix; waiting for the owner's OK.
+- Numbers typed into the formula: already traced, but the exempt list {0, 1, 2, 100} was too wide. 100 is also the example's house area, and a 2 anywhere would let `exp(-2)` through as a hidden sum. Now only 0 and 1 are exempt, and 2 only as a power.
+- Temperature 0 for Groq. Not for Gemini: Google's Gemini 3 guide strongly advises keeping its default 1.0 (lower can cause looping or worse reasoning). Groq turns 0 into 1e-8, so runs are close to repeatable but not exactly.
+- Section formulas: after the medical-test question failed (search found the worked example but not Bayes' theorem in the same section), the owner decided that a retrieved worked example also brings the numbered formulas of its section. They come after the 15 best chunks and do not change their order. In this book it affects one pair only: the medical test (c048) brings Equation 2.2.1 (c047).
+- Stage 6 note added to `to-do.md`: rate limits, and a test with 10 questions in a row.
+
+Reruns (two of each set, `notes/stage5-reruns/`): calculation questions 8 of 8 both times, including the medical test (0.678571) and a new no-age question (asks for the age). Stage 4 questions 8 of 8, then 4 of 8: run 2 hit Groq's daily token limit. For the 12 questions that ran twice, statuses, calculation outcomes, results and source pages were the same; the LLM's wording, variable names and the order of two cited chunks changed.
+
+Seen in the runs: the code replaced the LLM's sentence for the no-area question both times. Run 2 kept the original: "price = 40 + 2.1 × area – 1.5 × 20 = 10 + 2.1 × area". The LLM did arithmetic (40 − 30 = 10) despite the rule; the number check caught it as designed.
+
+Mistakes by Claude Code:
+- Before the reruns it checked Groq's rate-limit headers (968 of 1,000 requests left) and judged 32 requests safe. The headers do not show the daily token limit (200,000 tokens a day), which run 2 reached after about 110,000 tokens of reruns on top of the day's earlier runs. 4 questions were not run. Found from the 429 error text.
+- The first version of the replaced-text note did not keep the LLM's original sentence, so run 1 showed an untraced "10" with no way to see where it came from. Fixed between the runs (log note only; answers unaffected).
+- The fixed sentence that replaces the LLM's text said "This is calculated with…", even when nothing was calculated (a missing value). Now "This uses the book's own formula (see the sources)." Not yet seen live.
+
+Owner's own work: decided all six requests above (commit first, borrowing check, literal check, temperature, section formulas, Stage 6 note).
+

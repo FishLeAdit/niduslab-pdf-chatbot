@@ -1,0 +1,36 @@
+1. [PASS] How does SMOTE create synthetic minority examples?  (retrieval_questions.json)
+   status: not_in_book   used: -
+   answer: The book does not cover this, so I can't answer it from the book.
+   sources: []
+
+2. [PASS] How do I forecast sales with an ARIMA model?  (retrieval_questions.json)
+   status: not_in_book   used: -
+   answer: The book does not cover this, so I can't answer it from the book.
+   sources: []
+
+3. [PASS] Why does Naive Bayes give such well-calibrated probabilities?  (owner_questions.json #9)
+   status: false_premise   used: c170
+   answer: The assumption is incorrect: the book states that Naïve Bayes is poorly calibrated and tends to be overconfident because it treats correlated clues as independent evidence.
+   sources: [{"section": "6.2 Naïve Bayes", "page": 31, "type": "text", "label": ""}]
+
+4. [PASS] What dropout rate does the book recommend for hidden layers?  (owner_questions.json #10)
+   status: not_in_book   used: -
+   answer: The book does not cover this, so I can't answer it from the book.
+   sources: []
+
+5. [FAIL] What is the update rule used in Q-learning?  (owner_questions.json #11)
+   problem: LLM error: groq openai/gpt-oss-120b: HTTP 429: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m2g273rmesgrgav3g2sw6dx4` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196677, Requested 4124. Please try again in 5m46.032s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/sett (the provider asks to wait 0.1 hours: probably a daily limit)
+
+6. [FAIL] Does ridge regression set weights to exactly zero?  (task.pdf (Mr. X))
+   problem: LLM error: groq openai/gpt-oss-120b: HTTP 429: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m2g273rmesgrgav3g2sw6dx4` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196676, Requested 4007. Please try again in 4m55.056s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/sett (the provider asks to wait 0.1 hours: probably a daily limit)
+
+7. [FAIL] Which algorithms are slow to scale to big data?  (task.pdf (Mr. X))
+   problem: LLM error: groq openai/gpt-oss-120b: HTTP 429: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m2g273rmesgrgav3g2sw6dx4` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196675, Requested 3830. Please try again in 3m38.16s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/setti (the provider asks to wait 0.1 hours: probably a daily limit)
+
+8. [FAIL] Loan tree: income above 40k, debt ratio 0.5. Approve?  (task.pdf (Mr. X))
+   problem: LLM error: groq openai/gpt-oss-120b: HTTP 429: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m2g273rmesgrgav3g2sw6dx4` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196674, Requested 5974. Please try again in 19m3.936s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/sett (the provider asks to wait 0.3 hours: probably a daily limit)
+
+4 of 8 passed
+
+Questions 5 to 8 were not answered: Groq's daily token limit for openai/gpt-oss-120b
+(200,000 tokens a day) was reached during this run. They are LLM errors, not wrong answers.

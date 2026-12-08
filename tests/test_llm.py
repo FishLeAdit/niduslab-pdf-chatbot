@@ -93,3 +93,12 @@ def test_settings_pick_the_key_of_the_chosen_provider(monkeypatch):
     monkeypatch.setenv("LLM_PROVIDER", "openai")
     with pytest.raises(LLMError, match="not supported"):
         llm.load_settings()
+
+
+def test_groq_is_sent_temperature_zero_but_gemini_keeps_its_default():
+    _, sent, _ = run(GROQ, [groq_reply("x")])
+    assert json.loads(sent[0].content)["temperature"] == 0
+    gemini_ok = httpx.Response(200, json={"candidates": [{"finishReason": "STOP",
+                                                          "content": {"parts": [{"text": "x"}]}}]})
+    _, sent, _ = run(GEMINI, [gemini_ok])
+    assert "temperature" not in json.loads(sent[0].content)["generationConfig"]

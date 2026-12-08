@@ -10,6 +10,11 @@ Two searches run over the same search pieces:
 
 The two rankings are merged by position (reciprocal rank fusion). A table,
 figure, equation or exercise that the question names by number goes first.
+
+After the k best, each worked example found brings the numbered formulas of its
+own section, if search missed them: an example often explains a method in words
+while the formula that computes it sits just before it (the medical test and
+Bayes' theorem). These extras come after the k best and do not change their order.
 """
 
 from __future__ import annotations
@@ -118,7 +123,8 @@ def named_chunks(question: str, chunks: list[dict]) -> list[str]:
 class Retriever:
     def __init__(self, chunks_path: Path = DEFAULT_CHUNKS, chroma_dir: Path = CHROMA_DIR,
                  embed: Embed | None = None, prefix: str = QUERY_PREFIX,
-                 use_keywords: bool = True, use_names: bool = True):
+                 use_keywords: bool = True, use_names: bool = True,
+                 use_section_formulas: bool = True):
         chunks = load_chunks(chunks_path)
         rebuild = "Run python -m ingest.index."
         if not Path(chroma_dir).is_dir():
@@ -135,6 +141,15 @@ class Retriever:
         self.embed = embed or embedding_function()
         self.prefix = prefix
         self.use_keywords, self.use_names = use_keywords, use_names
+        self.use_section_formulas = use_section_formulas
+
+    def section_formulas(self, chunk_ids: list[str]) -> list[str]:
+        """Numbered formulas from the sections of the worked examples among `chunk_ids`,
+        in book order, leaving out any already there."""
+        sections = {self.chunks[i].get("section") for i in chunk_ids
+                    if self.chunks[i]["kind"] == "worked_example"}
+        return [i for i, c in self.chunks.items() if c.get("type") == "formula"
+                and c.get("section") in sections and i not in chunk_ids]
 
     def _searchable(self, chunk_id: str, question: str) -> bool:
         # Exercises are questions without answers; keep them out unless one is asked about.
@@ -154,8 +169,10 @@ class Retriever:
         return best_per_chunk([(i, s) for i, s in hits if s > 0 and self._searchable(i, question)])
 
     def search(self, question: str, k: int = TOP_K) -> list[dict]:
-        """The k best chunks. Each also carries "similarity" (cosine, higher is closer),
-        "vector_rank", "keyword_rank" (None if no shared word) and "named"."""
+        """The k best chunks, then any section formulas of worked examples among them
+        (see the module notes). Each also carries "similarity" (cosine, higher is
+        closer), "vector_rank", "keyword_rank" (None if no shared word), "named" and
+        "added" (True for a section formula added after the k best)."""
         question = question.strip()
         if not question:
             raise ValueError("The question is empty.")
@@ -164,9 +181,12 @@ class Retriever:
         merged = merge_rankings([i for i, _ in vector], [i for i, _ in keyword])
         named = named_chunks(question, list(self.chunks.values())) if self.use_names else []
         order = named + [i for i in merged if i not in named]
+        top = order[:k]
+        added = self.section_formulas(top) if self.use_section_formulas else []
 
         similarity = dict(vector)
         vector_rank = {i: n for n, (i, _) in enumerate(vector, 1)}
         keyword_rank = {i: n for n, (i, _) in enumerate(keyword, 1)}
         return [{**self.chunks[i], "similarity": similarity.get(i), "vector_rank": vector_rank.get(i),
-                 "keyword_rank": keyword_rank.get(i), "named": i in named} for i in order[:k]]
+                 "keyword_rank": keyword_rank.get(i), "named": i in named, "added": i in added}
+                for i in top + added]

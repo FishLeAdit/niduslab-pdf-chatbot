@@ -31,9 +31,28 @@ BINARY = {ast.Add: (lambda a, b: a + b, "+", 1), ast.Sub: (lambda a, b: a - b, "
 UNARY = {ast.USub: (lambda a: -a, "−"), ast.UAdd: (lambda a: a, "+")}
 UNARY_RANK, ATOM_RANK = 3, 5
 
-# 0, 1 and 2 are part of a formula's shape (1 − p, a square), and 100 turns a
-# fraction into a percentage, so they may appear without being in the text.
-STRUCTURAL = {0.0, 1.0, 2.0, 100.0}
+# Numbers that are part of a formula's shape, like the 1s in 1 / (1 + e^(−z)) or
+# 1 − p, may be typed into the expression without appearing in the text. So may a
+# 2 used as a power (a square). Any other number typed into the expression must be
+# traced like a value: a 2 elsewhere could be a sum the LLM did itself (exp(−2)),
+# and 100 is also the worked example's house area.
+STRUCTURAL = {0.0, 1.0}
+STRUCTURAL_POWERS = {2.0}
+
+
+def untraced_literals(tree: ast.expr, known: set[float]) -> list[float]:
+    """Numbers typed into the expression that are neither structural nor in `known`."""
+    powers = {id(n.right) for n in ast.walk(tree) if isinstance(n, ast.BinOp)
+              and isinstance(n.op, ast.Pow) and isinstance(n.right, ast.Constant)}
+    bad = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Constant):
+            x = float(node.value)
+            if x in STRUCTURAL or (id(node) in powers and x in STRUCTURAL_POWERS):
+                continue
+            if not is_in(x, known):
+                bad.append(x)
+    return sorted(set(bad))
 
 # What the LLM may write instead of Python's operators.
 SYMBOLS = {"−": "-", "×": "*", "·": "*", "÷": "/", "^": "**"}
@@ -253,11 +272,9 @@ def run(calc: dict, question: str, cited_text: str) -> Outcome:
                        detail=f"missing: {missing}")
 
     in_question, in_book = numbers_in(question), numbers_in(cited_text)
-    literals = {float(n.value) for n in ast.walk(tree) if isinstance(n, ast.Constant)}
     unfound = [f"{n} = {fmt(given[n]['value'])}" for n in names
                if not is_in(given[n]["value"], in_question | in_book)]
-    unfound += [fmt(x) for x in sorted(literals)
-                if x not in STRUCTURAL and not is_in(x, in_question | in_book)]
+    unfound += [fmt(x) for x in untraced_literals(tree, in_question | in_book)]
     if unfound:
         return Outcome(REJECTED, "I found the formula in the book, but these numbers are neither in "
                        f"your question nor in the book: {', '.join(unfound)}. I will not "
