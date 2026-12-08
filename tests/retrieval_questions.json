@@ -1,0 +1,49 @@
+[
+ {"group": "text", "q": "Why might a model do brilliantly on examples it has already seen but badly on fresh ones?", "expect": [{"title": "Definition 3.3.1"}]},
+ {"group": "text", "q": "How do I stop a value that never showed up during training from forcing a class probability to zero?", "expect": [{"title": "Definition 6.2.2"}]},
+ {"group": "text", "q": "What is it called when knowledge that should be unavailable sneaks into model building and flatters the scores?", "expect": [{"title": "Definition 5.1.2"}, {"title": "Avoid data leakage"}]},
+ {"group": "text", "q": "How can I decide how many groups to ask a clustering algorithm for?", "expect": [{"title": "Elbow method"}]},
+ {"group": "text", "q": "Which trick randomly switches off units while a network is learning?", "expect": [{"title": "Definition 8.4.1"}]},
+
+ {"group": "term", "q": "What does AUC mean?", "expect": [{"title": "AUC"}]},
+ {"group": "term", "q": "Explain RMSE.", "expect": [{"title": "RMSE and MAE"}]},
+ {"group": "term", "q": "What is hinge loss?", "expect": [{"title": "Hinge loss"}]},
+ {"group": "term", "q": "What are t-SNE and UMAP used for?", "expect": [{"title": "Nonlinear embedding"}]},
+ {"group": "term", "q": "What is an XOR problem?", "expect": [{"title": "XOR problem"}]},
+
+ {"group": "table", "q": "Which of the listed methods struggle once the dataset gets very large?", "expect": [{"label": "Table A.1.1"}]},
+ {"group": "table", "q": "What floor area and price does the fourth home in the small sample dataset have?", "expect": [{"label": "Table 1.2.1"}]},
+ {"group": "table", "q": "My model does well in training but poorly on held-out data. What remedies are listed?", "expect": [{"label": "Table 5.5.1"}]},
+ {"group": "table", "q": "Which similarity function needs nothing tuned apart from C?", "expect": [{"label": "Table 7.3.1"}]},
+ {"group": "table", "q": "Side by side, are the learners in bagging and in boosting built at the same time or one by one?", "expect": [{"label": "Table 7.2.1"}]},
+
+ {"group": "figure", "q": "In the lending flowchart, what happens to a low earner who has someone to vouch for them?", "expect": [{"label": "Figure 7.1.1"}]},
+ {"group": "figure", "q": "In the plot comparing two classifiers' true and false positive rates, which one does better?", "expect": [{"label": "Figure 5.3.1"}]},
+ {"group": "figure", "q": "How many hidden layers does the network diagram show, and how wide are they?", "expect": [{"label": "Figure 8.1.1"}]},
+ {"group": "figure", "q": "At roughly which point in training does the error on unseen data start climbing again?", "expect": [{"label": "Figure 5.5.1"}]},
+ {"group": "figure", "q": "From the scree chart, how many components keep ninety percent of the spread?", "expect": [{"label": "Figure 9.3.1"}]},
+ {"group": "figure", "q": "Where do the blue dots sit in the two-class probability map?", "expect": [{"label": "Figure 4.1.1"}]},
+
+ {"group": "formula", "q": "How is my belief in a hypothesis updated once I observe something?", "expect": [{"label": "Equation 2.2.1"}]},
+ {"group": "formula", "q": "What function squashes any score into the range zero to one?", "expect": [{"label": "Equation 4.1.1"}]},
+ {"group": "formula", "q": "How are the parameters changed at each step downhill?", "expect": [{"label": "Equation 2.3.1"}]},
+ {"group": "formula", "q": "Write down the model for predicting a number from a single input.", "expect": [{"label": "Equation 3.1.1"}]},
+
+ {"group": "calculation", "q": "A home is 70 square metres and 5 years old. What price does the fitted model give?", "expect": [{"title": "Worked Example: Reading a fitted model"}]},
+ {"group": "calculation", "q": "If the weighted score z equals 1.5, what probability comes out of logistic regression?", "expect": [{"label": "Equation 4.1.1"}]},
+ {"group": "calculation", "q": "A detector raised 50 alarms, 30 of them genuine, and missed 10 real cases. Work out precision and recall.", "expect": [{"label": "Table 5.3.2"}, {"title": "Definition 5.3.2"}, {"title": "Definition 5.3.3"}]},
+ {"group": "calculation", "q": "A weight is 5, its gradient is 4 and the step size is 0.1. What is the updated weight?", "expect": [{"label": "Equation 2.3.1"}]},
+ {"group": "calculation", "q": "An illness affects 2% of people; a test catches 90% of cases and wrongly flags 8% of the healthy. How likely is a positive person to be ill?", "expect": [{"label": "Equation 2.2.1"}, {"title": "Worked Example: A medical test"}]},
+ {"group": "calculation", "q": "Find the city-block distance between the points (1, 2) and (4, 6).", "expect": [{"label": "Table 6.1.1"}, {"title": "Euclidean, Manhattan"}]},
+
+ {"group": "exercise", "q": "What does exercise 3.1 ask me to do?", "expect": [{"kind": "exercises", "section": "Chapter 3 Exercises"}]},
+
+ {"group": "not in book", "q": "What is the capital of France?", "expect": []},
+ {"group": "not in book", "q": "How do I make a simple tomato sauce?", "expect": []},
+ {"group": "not in book", "q": "How do generative adversarial networks work?", "expect": []},
+ {"group": "not in book", "q": "How does SMOTE create synthetic minority examples?", "expect": []},
+ {"group": "not in book", "q": "What is transfer learning?", "expect": []},
+ {"group": "not in book", "q": "How do I forecast sales with an ARIMA model?", "expect": []},
+ {"group": "not in book", "q": "Which command installs TensorFlow?", "expect": []},
+ {"group": "not in book", "q": "Explain the Apriori algorithm for association rules.", "expect": []}
+]

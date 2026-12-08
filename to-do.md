@@ -60,8 +60,8 @@
 
 - [x] Chunk by section; each table, figure, formula and worked example stays whole
 - [x] Metadata on every chunk: section, page, type, label
-- [ ] Embed and store in ChromaDB
-- [ ] Small retrieval check: is the right chunk in the top results?
+- [x] Embed and store in ChromaDB
+- [x] Small retrieval check: is the right chunk in the top results?
 - [ ] If exact terms are missed, add keyword search (BM25) alongside embeddings
 - [ ] **Me:** write down why I chose this chunk size
 

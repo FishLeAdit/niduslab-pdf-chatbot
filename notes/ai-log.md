@@ -105,3 +105,17 @@ Stage 3, review of the chunks (before indexing):
 - Owner's change: chapter summaries now take the chapter heading as their section, not the chapter's last section (9 blocks).
 - Checked every PDF line against the chunks. Left out: the Contents pages, running headers, page numbers, raw words inside figures (replaced by descriptions) and the appendix title, which heads no text.
 - Owner's own work this stage: wrote and changed nothing.
+
+## Stage 3: Index and retrieval check (Wednesday, 9 December, Claude Code, Sonnet 5.5)
+
+What Claude Code wrote:
+- `ingest/index.py` and `app/retrieval.py`: local `bge-small-en-v1.5` vectors in ChromaDB (274 vectors, 268 chunks), query prefix on questions only, hits on one chunk's pieces merged before taking the top 8, exercises searched only when asked for, a clear error for a missing or out-of-date index.
+- `tests/test_retrieval.py` (8 tests; 59 in total pass), `tests/retrieval_check.py` and `tests/retrieval_questions.json` (40 questions, written by Claude Code, separate from the Stage 7 set).
+
+Results (32 answerable questions):
+- Right chunk in the top 8: 25 with and 25 without the prefix. Top 1: 19 with, 17 without. Too small a difference to prove much.
+- ChromaDB's top 8 equalled exact search on all 40 questions.
+- Misses: overfitting, Laplace smoothing and the elbow method (all reworded), Table 7.3.1, Equations 2.3.1 and 3.1.1, and an exercise asked for by number.
+- A throwaway experiment fusing keyword (BM25) ranking with the embeddings put 30 of 32 in the top 8. Not added to the app; owner to decide.
+- Similarity scores overlap between book and non-book questions (22 of 32 answerable score no higher than the best non-book one), so a score threshold cannot be used to refuse.
+
