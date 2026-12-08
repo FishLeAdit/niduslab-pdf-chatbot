@@ -1,0 +1,126 @@
+# To-do: NidusLab PDF chatbot
+
+**Deadline: 11 December 2026 (Friday). Aim to submit Thursday night.**
+
+## Which model when
+
+| Command | Model | Use it for |
+|---|---|---|
+| `/model haiku` | Haiku 5.5 | Small, mechanical jobs |
+| `/model sonnet` | Sonnet 5.5 | Most of the coding |
+| `/model opus` | Opus 5.5 | Hard design and debugging |
+| `/model opusplan` | Opus in plan mode, then Sonnet | Stages where the design matters |
+
+- In VS Code you can also click the model name under the prompt box. Type `/plan` for plan mode.
+- Switch at the start of a stage and `/clear` first. Progress is kept in this file.
+- Effort defaults to medium. Try `/effort high` for stages 1 and 7.
+- Fable 5.2 isn't needed here and may bill to usage credits.
+- If you hit an Opus limit, carry on with Sonnet.
+
+## First prompt to paste
+
+> Read CLAUDE.md, to-do.md and docs/task.pdf. Do Stage 0 only. Explain your choices briefly, then stop.
+
+---
+
+## Tuesday night
+
+### Stage 0: Setup
+**Model: Haiku 5.5** (boilerplate)
+
+- [x] `git init`, virtual environment, `requirements.txt` with pinned versions
+- [x] Folders: `app/`, `ingest/`, `tests/`, `data/`, `docs/`, `notes/`
+- [x] `.gitignore` (`.env`, `.venv`, the two PDFs, vector store) and `.env.example`
+- [x] Start `notes/ai-log.md`. First entry: Claude chat read the task, inspected the book and drafted `CLAUDE.md` and `to-do.md`
+- [x] **Me:** get a free LLM API key and put it in `.env`
+- [x] **Me:** decide whether to commit the book (default: no, and the README says where to put it)
+
+### Stage 1: Extraction (the most important stage)
+**Model: opusplan, high effort** (unusual table layout, vector figures)
+
+- [x] Text per page with section headings, headers and footers removed
+- [x] All 15 tables, rows and columns intact, with number, caption, section, page
+- [x] All 18 figures cropped to PNG, with number, caption, section, page
+- [x] Formulas, definitions and worked examples kept whole
+- [x] Save as readable JSON; test that counts and pages match the inventory in `CLAUDE.md`
+- [x] **Me:** compare every table and crop with the PDF by eye
+
+## Wednesday
+
+### Stage 2: Figure descriptions
+**Model: Sonnet 5.5** for the script, **Opus 5.5** to check descriptions against the images
+
+- [ ] Script sends each crop to a vision model and saves the description with its caption
+- [ ] Include labels, values, arrows and relationships, not only a summary
+- [ ] **Me:** check all 18. For Figure 7.1.1, follow every branch to its leaf
+- [ ] Commit the saved descriptions and note which model made them
+
+### Stage 3: Chunking and search
+**Model: Sonnet 5.5**
+
+- [ ] Chunk by section; each table, figure, formula and worked example stays whole
+- [ ] Metadata on every chunk: section, page, type, label
+- [ ] Embed and store in ChromaDB
+- [ ] Small retrieval check: is the right chunk in the top results?
+- [ ] If exact terms are missed, add keyword search (BM25) alongside embeddings
+- [ ] **Me:** write down why I chose this chunk size
+
+### Stage 4: Answering and refusing
+**Model: opusplan** (grounding rules are subtle)
+
+- [ ] Prompt that answers only from the retrieved chunks
+- [ ] Structured output: answer, used chunk IDs, found or not found
+- [ ] Not in the book gives a clear message and `sources: []`
+- [ ] False premise gets corrected from the book, with sources
+
+### Stage 5: Calculations
+**Model: opusplan**
+
+- [ ] LLM picks the formula and values from the chunks; Python computes
+- [ ] Safe `ast`-based evaluator (including what the sigmoid needs)
+- [ ] Answer shows formula, substitution and result
+- [ ] Missing input values produce a clear message, not a guess
+
+### Stage 6: API
+**Model: Sonnet 5.5**
+
+- [ ] `POST /ask` in the exact format
+- [ ] Handle empty or oversized question, LLM error or rate limit, unreadable file
+- [ ] API tests with the LLM mocked
+
+## Thursday
+
+### Stage 7: Testing and fixing
+**Model: Opus 5.5, high effort** to find and diagnose failures; **Sonnet 5.5** for the test runner
+
+- [ ] At least 20 questions with correct answers, at least 4 each: text, tables, figures, calculations, not in the book
+- [ ] Add some false-premise and reworded questions
+- [ ] **Me:** verify every expected answer in the PDF
+- [ ] Run Mr. X's four questions (page 1 of the task)
+- [ ] Script that records answers, sources and pass or fail
+- [ ] Record at least 3 real mistakes and why each happened (note them before fixing)
+
+### Stage 8: Documents
+**Model: Sonnet 5.5**
+
+- [ ] `ARCHITECTURE.md`: PDF to chunks, question to answer
+- [ ] **Me:** write `README.md` in my own words (run steps, tables, figures, maths, weak points)
+- [ ] **Me:** write `TEST_REPORT.md` in my own words
+- [ ] **Me:** write `AI_USAGE.md` from the log: tools and uses, who wrote what, one rejected AI idea, one AI mistake
+
+### Stage 9: Final check and submit
+**Model: Sonnet 5.5**
+
+- [ ] Fresh clone, follow only the README, confirm it runs
+- [ ] No keys in any file or in git history
+- [ ] **Me:** record a 3 to 5 minute video: run it, explain choices, show one table, one figure, one calculation question
+- [ ] **Me:** make the repo public; open both links in a private window
+- [ ] **Me:** email info@nidusjob.com, subject `AI_Intern_Assessment_Jawad Adit Chowdhury`, with both links
+
+---
+
+## Bonus, only if everything above passes
+**Model: Sonnet 5.5**
+
+- [ ] Docker
+- [ ] Simple web page that shows the matching table or figure beside the answer

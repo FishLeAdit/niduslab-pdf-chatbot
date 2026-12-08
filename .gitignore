@@ -1,0 +1,24 @@
+# Secrets
+.env
+
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# The book and task brief are not committed unless the owner decides otherwise
+data/Machine_Learning_Essentials.pdf
+docs/task.pdf
+
+# Generated data: vector store, figure crops and extraction output
+data/chroma/
+data/figures/
+data/*.json
+data/extraction_review.md
+
+# Editor and OS files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
