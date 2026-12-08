@@ -74,7 +74,9 @@
 - [ ] Not in the book gives a clear message and `sources: []`
 - [ ] False premise gets corrected from the book, with sources
 - [ ] Refusal tests: use the SMOTE and ARIMA questions from `tests/retrieval_questions.json`, because the book discusses nearby topics (imbalanced data, time series)
-- [ ] Decide how many chunks to send to the LLM (after my new questions have been run once, with nothing changed first)
+- [ ] Send 15 chunks to the LLM
+- [ ] When a used chunk crosses a page break, return one `sources` entry for each page (formula chunks keep the formula's page)
+- [ ] Use questions 9, 10 and 11 in `tests/owner_questions.json` as false-premise (9) and refusal (10, 11) tests
 
 ### Stage 5: Calculations
 **Model: opusplan**

@@ -142,3 +142,23 @@ Collision check before committing (owner's request):
 - Ran the tokeniser over the book's words, about 20,000 English words from the embedding model's vocabulary and a list of question words. The spelling rules merged only two spellings of one word ("four" stays "four"). The one real collision was ŷ = y, above. 106 tests pass and the retrieval results are unchanged.
 - The owner chose to leave plurals, stop words and the formula change alone until their own questions have been run (`notes/known-limitations.md`).
 
+## Stage 3: Owner's own questions (Wednesday, 9 December)
+
+Owner's own work: wrote 11 new questions with the expected page and chunk for each (9 answerable, one of them with a false premise, and 2 not in the book).
+
+Claude Code put them in `tests/owner_questions.json` with the wording unchanged, checked the expected pages against the chunks, and ran them once on commit `867aee3` with no code changes. Raw output: `notes/owner-questions-run.txt`.
+
+Results (9 answerable):
+- Right chunk in the top 8: 7 with embeddings alone, 7 with keywords added. Top 15: 8 and 8. Keyword search gave no net gain on these, unlike on Claude Code's own questions (25 to 30 of 32).
+- Keywords helped the binary-codes table (rank 40 to 8) and hurt the data drift question (2 to 19) and the dropout question (10 to 15).
+- Outside the top 8: data drift (rank 19) and dropout (rank 15).
+- Noticed while reading the results: the Project Checklist chunk cites page 47, but its line about drift is on page 48.
+
+Any later change to search is informed by these questions, so they no longer count as unseen.
+
+Owner's decisions after these results:
+- Keep keyword search; no more search changes for now.
+- Send 15 chunks to the LLM (Claude Code's recommendation, accepted).
+- When a used chunk crosses a page break, return one source entry for each page, because of the page 47 and 48 case above; formula chunks keep the formula's page. To be built in Stage 4.
+- Use the owner's questions 9, 10 and 11 as false-premise and refusal tests.
+

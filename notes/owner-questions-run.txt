@@ -1,0 +1,204 @@
+rank of the first expected chunk (embeddings / +keywords / +names)
+  text           2   19   19   Why might a model that worked well at launch slowly get worse months later?
+         1. c264 p47  Baseline                                     similarity 0.543  vector #9  keyword #3
+         2. c112 p22  Worked Example: From scores to probabilities similarity 0.510  vector #29  keyword #1
+         3. c080 p16  Definition 3.3.1 (Overfitting)               similarity 0.512  vector #28  keyword #2
+         4. c002 p2   paragraph in Preface                         similarity 0.523  vector #21  keyword #7
+         5. c147 p27  Early stopping                               similarity 0.582  vector #1  keyword #33
+         6. c224 p40  Vanishing and exploding gradients            similarity 0.562  vector #4  keyword #28
+         7. c148 p27  Figure 5.5.1                                 similarity 0.563  vector #3  keyword #32
+         8. c108 p21  Worked Example: Interpreting a credit model  similarity 0.540  vector #12  keyword #23
+         9. c023 p7   Loss function                                similarity 0.507  vector #34  keyword #6
+        10. c139 p26  Worked Example: Why accuracy can mislead     similarity 0.504  vector #42  keyword #4
+        11. c081 p17  Figure 3.3.1                                 similarity 0.539  vector #13  keyword #35
+        12. c087 p18  Figure 3.4.1                                 similarity 0.529  vector #15  keyword #34
+        13. c075 p16  Worked Example: Reading a fitted model       similarity 0.501  vector #46  keyword #10
+        14. c061 p13  Figure 2.3.1                                 similarity 0.547  vector #6  keyword #62
+        15. c119 p24  paragraph in 5 Model Evaluation and Selectio similarity 0.551  vector #5  keyword #69
+  text           1    1    1   When there are a huge number of features, why does a "closest neighbor" stop mea
+         1. c162 p30  Definition 6.1.2 (Curse of dimensionality)   similarity 0.715  vector #1  keyword #1
+         2. c163 p30  Approximate nearest-neighbour search         similarity 0.692  vector #3  keyword #10
+         3. c160 p30  Feature scaling                              similarity 0.700  vector #2  keyword #13
+         4. c189 p35  Feature importance                           similarity 0.617  vector #11  keyword #4
+         5. c157 p29  Figure 6.1.1                                 similarity 0.610  vector #13  keyword #5
+         6. c238 p43  Definition 9.1.2 (k-means clustering)        similarity 0.569  vector #29  keyword #6
+         7. c154 p29  Instance-based (lazy) learning               similarity 0.579  vector #22  keyword #11
+         8. c156 p29  Number of neighbours                         similarity 0.688  vector #4  keyword #42
+         9. c086 p17  Ridge regression                             similarity 0.563  vector #34  keyword #16
+        10. c002 p2   paragraph in Preface                         similarity 0.550  vector #55  keyword #7
+        11. c244 p44  Hierarchical clustering                      similarity 0.562  vector #41  keyword #15
+        12. c159 p30  Table 6.1.1                                  similarity 0.631  vector #9  keyword #55
+        13. c039 p10  Dimension                                    similarity 0.548  vector #60  keyword #9
+        14. c040 p10  Distance and similarity                      similarity 0.602  vector #15  keyword #46
+        15. c010 p5   Feature                                      similarity 0.562  vector #35  keyword #23
+  text          10   15   15   Why would we deliberately silence some neurons at random while a network is lear
+         1. c210 p38  Definition 8.1.2 (Multi-layer perceptron)    similarity 0.627  vector #11  keyword #3
+         2. c207 p38  Perceptron                                   similarity 0.634  vector #7  keyword #12
+         3. c211 p38  Deep learning                                similarity 0.615  vector #15  keyword #6
+         4. c222 p40  Worked Example: One training step in words   similarity 0.616  vector #14  keyword #8
+         5. c212 p39  Figure 8.1.1                                 similarity 0.622  vector #12  keyword #11
+         6. c206 p38  Definition 8.1.1 (Artificial neuron)         similarity 0.639  vector #6  keyword #20
+         7. c233 p41  Chapter Summary                              similarity 0.675  vector #2  keyword #28
+         8. c223 p40  Weight initialisation                        similarity 0.591  vector #23  keyword #5
+         9. c230 p41  Recurrent neural network                     similarity 0.583  vector #29  keyword #2
+        10. c209 p38  Layer                                        similarity 0.627  vector #9  keyword #21
+        11. c208 p38  XOR problem                                  similarity 0.648  vector #4  keyword #35
+        12. c192 p35  Table 7.2.1                                  similarity 0.590  vector #24  keyword #17
+        13. c205 p38  paragraph in 8 Neural Networks               similarity 0.640  vector #5  keyword #53
+        14. c218 p40  Forward pass                                 similarity 0.630  vector #8  keyword #46
+        15. c227 p41  Definition 8.4.1 (Dropout)                   similarity 0.627  vector #10  keyword #44
+  table         40    8    8   What should I use to compare two binary codes?
+         1. c111 p22  One-versus-rest                              similarity 0.669  vector #1  keyword #2
+         2. c003 p2   How to read this book                        similarity 0.584  vector #10  keyword #3
+         3. c132 p25  Table 5.3.1                                  similarity 0.663  vector #3  keyword #16
+         4. c131 p25  True/false positives and negatives           similarity 0.666  vector #2  keyword #21
+         5. c268 p48  paragraph in A.4 Further Reading             similarity 0.584  vector #9  keyword #14
+         6. c208 p38  XOR problem                                  similarity 0.563  vector #26  keyword #4
+         7. c138 p26  Table 5.3.2                                  similarity 0.571  vector #15  keyword #15
+         8. c159 p30  Table 6.1.1                                  similarity 0.553  vector #40  keyword #1
+         9. c064 p13  Table 2.3.1                                  similarity 0.559  vector #35  keyword #5
+        10. c014 p6   One-hot encoding                             similarity 0.564  vector #23  keyword #13
+        11. c144 p27  Figure 5.3.1                                 similarity 0.629  vector #4  keyword #40
+        12. c150 p28  Chapter Summary                              similarity 0.556  vector #37  keyword #6
+        13. c177 p33  Figure 7.1.1                                 similarity 0.573  vector #14  keyword #28
+        14. c112 p22  Worked Example: From scores to probabilities similarity 0.569  vector #17  keyword #35
+        15. c017 p6   Regression and classification                similarity 0.539  vector #59  keyword #8
+  table          2    2    2   Which kind of ensemble usually relies on deep trees?
+         1. c188 p34  Definition 7.2.1 (Random forest)             similarity 0.687  vector #3  keyword #1
+         2. c192 p35  Table 7.2.1                                  similarity 0.691  vector #2  keyword #2
+         3. c185 p34  Ensemble                                     similarity 0.659  vector #5  keyword #3
+         4. c191 p35  Definition 7.2.2 (Gradient boosting)         similarity 0.663  vector #4  keyword #9
+         5. c190 p35  Boosting                                     similarity 0.613  vector #7  keyword #6
+         6. c176 p33  Root, internal node and leaf                 similarity 0.586  vector #11  keyword #7
+         7. c174 p33  paragraph in 7 Trees, Ensembles and Support  similarity 0.712  vector #1  keyword #23
+         8. c187 p34  Bagging                                      similarity 0.597  vector #9  keyword #12
+         9. c203 p37  Chapter Summary                              similarity 0.644  vector #6  keyword #22
+        10. c178 p33  Split                                        similarity 0.585  vector #12  keyword #15
+        11. c189 p35  Feature importance                           similarity 0.565  vector #19  keyword #10
+        12. c211 p38  Deep learning                                similarity 0.603  vector #8  keyword #24
+        13. c215 p39  Sigmoid and tanh                             similarity 0.563  vector #21  keyword #14
+        14. c036 p10  paragraph in 2 Foundations: Data, Probabilit similarity 0.543  vector #38  keyword #8
+        15. c092 p18  Key Idea                                     similarity 0.563  vector #22  keyword #20
+  figure         1    1    1   What AUC does the k-NN model reach in the ROC plot?
+         1. c144 p27  Figure 5.3.1                                 similarity 0.722  vector #1  keyword #1
+         2. c141 p26  AUC                                          similarity 0.706  vector #2  keyword #2
+         3. c157 p29  Figure 6.1.1                                 similarity 0.683  vector #4  keyword #3
+         4. c153 p29  Definition 6.1.1 (k-nearest neighbours)      similarity 0.694  vector #3  keyword #8
+         5. c171 p31  Table 6.2.1                                  similarity 0.631  vector #6  keyword #5
+         6. c172 p31  Chapter Summary                              similarity 0.671  vector #5  keyword #10
+         7. c154 p29  Instance-based (lazy) learning               similarity 0.600  vector #17  keyword #4
+         8. c140 p26  Definition 5.3.4 (ROC curve)                 similarity 0.619  vector #10  keyword #11
+         9. c061 p13  Figure 2.3.1                                 similarity 0.629  vector #8  keyword #16
+        10. c156 p29  Number of neighbours                         similarity 0.588  vector #27  keyword #7
+        11. c240 p43  Figure 9.1.1                                 similarity 0.596  vector #20  keyword #13
+        12. c081 p17  Figure 3.3.1                                 similarity 0.605  vector #13  keyword #22
+        13. c002 p2   paragraph in Preface                         similarity 0.594  vector #22  keyword #15
+        14. c254 p45  Figure 9.3.1                                 similarity 0.631  vector #7  keyword #35
+        15. c198 p36  Figure 7.3.1                                 similarity 0.600  vector #16  keyword #24
+  figure         2    1    1   At roughly which point in training does the loss plot suggest we should quit?
+         1. c148 p27  Figure 5.5.1                                 similarity 0.645  vector #2  keyword #1
+         2. c023 p7   Loss function                                similarity 0.667  vector #1  keyword #11
+         3. c147 p27  Early stopping                               similarity 0.596  vector #5  keyword #8
+         4. c061 p13  Figure 2.3.1                                 similarity 0.561  vector #10  keyword #6
+         5. c105 p21  Definition 4.2.1 (Cross-entropy loss)        similarity 0.562  vector #9  keyword #12
+         6. c104 p21  Figure 4.1.1                                 similarity 0.546  vector #12  keyword #9
+         7. c222 p40  Worked Example: One training step in words   similarity 0.534  vector #22  keyword #2
+         8. c026 p7   Key Idea                                     similarity 0.543  vector #14  keyword #13
+         9. c157 p29  Figure 6.1.1                                 similarity 0.542  vector #15  keyword #14
+        10. c081 p17  Figure 3.3.1                                 similarity 0.521  vector #32  keyword #4
+        11. c254 p45  Figure 9.3.1                                 similarity 0.538  vector #19  keyword #17
+        12. c199 p36  Hinge loss                                   similarity 0.530  vector #25  keyword #18
+        13. c240 p43  Figure 9.1.1                                 similarity 0.517  vector #37  keyword #15
+        14. c198 p36  Figure 7.3.1                                 similarity 0.509  vector #50  keyword #10
+        15. c169 p31  Worked Example: Filtering a message          similarity 0.494  vector #82  keyword #3
+  calculation    5    4    4   A spam filter flags 50 emails and 40 really are spam. There are 60 spam emails i
+         1. c139 p26  Worked Example: Why accuracy can mislead     similarity 0.604  vector #3  keyword #1
+         2. c169 p31  Worked Example: Filtering a message          similarity 0.741  vector #1  keyword #4
+         3. c005 p5   paragraph in 1 What Is Machine Learning?     similarity 0.642  vector #2  keyword #7
+         4. c138 p26  Table 5.3.2                                  similarity 0.537  vector #10  keyword #2
+         5. c143 p26  Random search                                similarity 0.540  vector #8  keyword #12
+         6. c135 p26  Definition 5.3.3 (Recall)                    similarity 0.549  vector #5  keyword #21
+         7. c137 p26  F1 score                                     similarity 0.518  vector #24  keyword #5
+         8. c017 p6   Regression and classification                similarity 0.529  vector #12  keyword #17
+         9. c134 p26  Definition 5.3.2 (Precision)                 similarity 0.504  vector #45  keyword #3
+        10. c148 p27  Figure 5.5.1                                 similarity 0.523  vector #19  keyword #23
+        11. c166 p31  Prior and posterior probability              similarity 0.518  vector #23  keyword #19
+        12. c247 p44  Definition 9.2.1 (Gaussian mixture model)    similarity 0.553  vector #4  keyword #52
+        13. c011 p5   Target                                       similarity 0.516  vector #32  keyword #14
+        14. c028 p8   Figure 1.5.1                                 similarity 0.522  vector #20  keyword #28
+        15. c075 p16  Worked Example: Reading a fitted model       similarity 0.500  vector #56  keyword #11
+  false premi    1    1    1   Why does Naive Bayes give such well-calibrated probabilities?
+         1. c170 p31  Probability calibration                      similarity 0.853  vector #1  keyword #1
+         2. c106 p21  Calibration                                  similarity 0.767  vector #2  keyword #2
+         3. c171 p31  Table 6.2.1                                  similarity 0.729  vector #5  keyword #3
+         4. c164 p30  Definition 6.2.1 (Naïve Bayes classifier)    similarity 0.733  vector #3  keyword #6
+         5. c152 p29  paragraph in 6 Nearest Neighbours and Naïve  similarity 0.730  vector #4  keyword #7
+         6. c167 p31  Gaussian, Bernoulli and multinomial Naïve Ba similarity 0.713  vector #8  keyword #4
+         7. c172 p31  Chapter Summary                              similarity 0.729  vector #6  keyword #8
+         8. c168 p31  Definition 6.2.2 (Laplace smoothing)         similarity 0.694  vector #11  keyword #5
+         9. c165 p30  Naïve independence assumption                similarity 0.728  vector #7  keyword #10
+        10. c166 p31  Prior and posterior probability              similarity 0.699  vector #10  keyword #14
+        11. c169 p31  Worked Example: Filtering a message          similarity 0.662  vector #14  keyword #17
+        12. c003 p2   How to read this book                        similarity 0.664  vector #13  keyword #19
+        13. c114 p22  Generative model                             similarity 0.624  vector #26  keyword #11
+        14. c203 p37  Chapter Summary                              similarity 0.644  vector #19  keyword #24
+        15. c002 p2   paragraph in Preface                         similarity 0.660  vector #15  keyword #30
+  not in book      not given   What dropout rate does the book recommend for hidden layers?
+         1. c227 p41  Definition 8.4.1 (Dropout)                   similarity 0.620  vector #1  keyword #4
+         2. c003 p2   How to read this book                        similarity 0.573  vector #4  keyword #9
+         3. c208 p38  XOR problem                                  similarity 0.539  vector #10  keyword #5
+         4. c214 p39  ReLU                                         similarity 0.526  vector #17  keyword #1
+         5. c209 p38  Layer                                        similarity 0.533  vector #13  keyword #6
+         6. c224 p40  Vanishing and exploding gradients            similarity 0.593  vector #2  keyword #22
+         7. c060 p13  Learning rate                                similarity 0.544  vector #8  keyword #16
+         8. c002 p2   paragraph in Preface                         similarity 0.531  vector #14  keyword #12
+         9. c233 p41  Chapter Summary                              similarity 0.513  vector #32  keyword #2
+        10. c226 p41  Residual connection                          similarity 0.582  vector #3  keyword #36
+        11. c211 p38  Deep learning                                similarity 0.505  vector #42  keyword #3
+        12. c210 p38  Definition 8.1.2 (Multi-layer perceptron)    similarity 0.509  vector #34  keyword #8
+        13. c061 p13  Figure 2.3.1                                 similarity 0.553  vector #5  keyword #43
+        14. c212 p39  Figure 8.1.1                                 similarity 0.507  vector #41  keyword #7
+        15. c036 p10  paragraph in 2 Foundations: Data, Probabilit similarity 0.510  vector #33  keyword #13
+  not in book      not given   What is the update rule used in Q-learning?
+         1. c221 p40  Batch size                                   similarity 0.652  vector #7  keyword #1
+         2. c023 p7   Loss function                                similarity 0.684  vector #1  keyword #8
+         3. c021 p7   Table 1.3.1                                  similarity 0.655  vector #6  keyword #3
+         4. c007 p5   Model                                        similarity 0.636  vector #18  keyword #4
+         5. c047 p11  Equation 2.2.1                               similarity 0.647  vector #10  keyword #15
+         6. c019 p6   Definition 1.3.3 (Reinforcement learning)    similarity 0.652  vector #8  keyword #20
+         7. c002 p2   paragraph in Preface                         similarity 0.607  vector #52  keyword #2
+         8. c191 p35  Definition 7.2.2 (Gradient boosting)         similarity 0.627  vector #25  keyword #17
+         9. c028 p8   Figure 1.5.1                                 similarity 0.628  vector #24  keyword #18
+        10. c219 p40  Definition 8.3.1 (Back-propagation)          similarity 0.618  vector #35  keyword #12
+        11. c024 p7   Hypothesis space                             similarity 0.610  vector #49  keyword #6
+        12. c060 p13  Learning rate                                similarity 0.659  vector #4  keyword #55
+        13. c003 p2   How to read this book                        similarity 0.630  vector #22  keyword #24
+        14. c268 p48  paragraph in A.4 Further Reading             similarity 0.645  vector #14  keyword #36
+        15. c120 p24  Training set                                 similarity 0.618  vector #33  keyword #16
+
+hits per group (embeddings / +keywords / +names)
+group          n |     top 1     |     top 3     |     top 8     |     top 15    
+text           3 |   1 /  1 /  1 |   2 /  1 /  1 |   2 /  1 /  1 |   3 /  2 /  2 
+table          2 |   0 /  0 /  0 |   1 /  1 /  1 |   1 /  2 /  2 |   1 /  2 /  2 
+figure         2 |   1 /  2 /  2 |   2 /  2 /  2 |   2 /  2 /  2 |   2 /  2 /  2 
+calculation    1 |   0 /  0 /  0 |   0 /  0 /  0 |   1 /  1 /  1 |   1 /  1 /  1 
+false premis   1 |   1 /  1 /  1 |   1 /  1 /  1 |   1 /  1 /  1 |   1 /  1 /  1 
+ALL            9 |   3 /  4 /  4 |   6 /  5 /  5 |   7 /  7 /  7 |   8 /  8 /  8 
+
+not in the top 8 (app version): 2
+  rank  19  Why might a model that worked well at launch slowly get worse months later?
+            first instead: Baseline
+  rank  15  Why would we deliberately silence some neurons at random while a network is learning?
+            first instead: Definition 8.1.2 (Multi-layer perceptron)
+
+not in the top 15 (app version): 1
+  rank  19  Why might a model that worked well at launch slowly get worse months later?
+            first instead: Baseline
+
+no expected chunk given (e.g. not in the book): best similarity, and the first chunk returned
+  0.620  What dropout rate does the book recommend for hidden layers?  Definition 8.4.1 (Dropout)
+  0.684  What is the update rule used in Q-learning?                   Batch size
+
+tokens of chunk text sent for one question (embedding model's tokenizer)
+  top  8: median 774, from 582 to 1936
+  top 15: median 1751, from 974 to 4684

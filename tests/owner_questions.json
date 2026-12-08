@@ -1,0 +1,13 @@
+[
+ {"group": "text", "q": "Why might a model that worked well at launch slowly get worse months later?", "expect": [{"title": "Data drift"}]},
+ {"group": "text", "q": "When there are a huge number of features, why does a \"closest neighbor\" stop meaning much?", "expect": [{"title": "Definition 6.1.2"}]},
+ {"group": "text", "q": "Why would we deliberately silence some neurons at random while a network is learning?", "expect": [{"title": "Definition 8.4.1"}]},
+ {"group": "table", "q": "What should I use to compare two binary codes?", "expect": [{"label": "Table 6.1.1"}]},
+ {"group": "table", "q": "Which kind of ensemble usually relies on deep trees?", "expect": [{"label": "Table 7.2.1"}]},
+ {"group": "figure", "q": "What AUC does the k-NN model reach in the ROC plot?", "expect": [{"label": "Figure 5.3.1"}]},
+ {"group": "figure", "q": "At roughly which point in training does the loss plot suggest we should quit?", "expect": [{"label": "Figure 5.5.1"}]},
+ {"group": "calculation", "q": "A spam filter flags 50 emails and 40 really are spam. There are 60 spam emails in total. What are its precision and recall?", "expect": [{"title": "Definition 5.3.2"}, {"title": "Definition 5.3.3"}, {"label": "Table 5.3.2"}]},
+ {"group": "false premise", "q": "Why does Naive Bayes give such well-calibrated probabilities?", "expect": [{"title": "Probability calibration"}]},
+ {"group": "not in book", "q": "What dropout rate does the book recommend for hidden layers?", "expect": []},
+ {"group": "not in book", "q": "What is the update rule used in Q-learning?", "expect": []}
+]
