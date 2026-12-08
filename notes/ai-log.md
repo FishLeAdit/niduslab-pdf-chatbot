@@ -72,3 +72,36 @@ Owner's own work this stage:
 - Chose to correct the descriptions by hand instead of rerunning the vision model.
 - Reviewed the corrected descriptions against the crops in `data/figure_review.md`; found no further problems.
 - Asked why generated data (`book.json`, crops) is gitignored when the task does not forbid it. Decided to keep it ignored: it is rebuilt by one command, and in a public repo it would publish the book's full text and figures.
+
+## Stage 3: Chunking (Wednesday, 9 December, Claude Code, Sonnet 5.5)
+
+Plan:
+- Claude Code measured the blocks and proposed a chunking plan before writing code (one concept per chunk, search top 8). The owner approved it with nine changes.
+
+Where the nine changes came from:
+- The owner got them from a separate Claude chat that had not seen the code or `book.json`, and asked Claude Code to object to any that were wrong. None was rejected.
+- Accepted and done: (1) table rows written with column names; (2) Contents pages kept out, front matter sections stated; (5) page check on chunks that cross a page break; (6) report of figure words missing from descriptions; (8) coverage tests; (9) this record.
+- Accepted, to be done with the index: (3) compare retrieval with and without the query prefix; (4) merge hits from one figure's pieces before taking the top 8 (the 512-token test is done); (7) retrieval check with reworded, calculation and not-in-book questions.
+- Adjusted: (1) the "row name: column = value" form would mislead for Table 1.2.1 (first column is a number) and Table 5.5.1 (it repeats), so those write every cell as column = value. (2) The Contents pages were already left out by the Stage 1 extractor, so only a test was added.
+
+What Claude Code wrote:
+- `ingest/chunk.py`: blocks to chunks (268: 231 text, 15 table, 18 figure, 4 formula) and search pieces (274, six figures in two pieces, largest 510 tokens). Writes `data/chunks.json`.
+- `ingest/check_figure_words.py`: reported only Greek letters (written as "mu", "sigma", "rho" in the description) and axis tick numbers covered by a stated range. No descriptions changed.
+- `ingest/layout.py`: smaller word-gap limit for display-size text, fixing "MachineLearning". Only that one block changed; figure crops are byte-identical.
+- Tests: `tests/test_chunk.py`, `tests/test_layout.py`, and two in `tests/test_extraction.py` that compare section names with the Contents pages (all match). 51 tests pass after the review changes below.
+
+Mistakes Claude Code made, and how they were found:
+- Stage 1 extracted the cover title as "MachineLearning". Neither the Stage 1 tests nor the review file covered it; found while reading the block list for the Stage 3 plan.
+- The first table-row format dropped the first column's heading ("Paradigm", "Algorithm", "Kernel"). Found by `test_no_text_is_lost`; fixed with a "Row names:" line.
+
+Owner's decisions:
+- Formula chunks keep the equation number, but `sources` returns an empty label.
+- Fix the cause of the title bug, not the one string.
+- Review four finished chunks before embeddings and the index are built.
+
+Stage 3, review of the chunks (before indexing):
+- The owner approved the four sample chunks and asked to see both stacked-fraction formulas. Numerator, denominator and the exponent −z matched the page images.
+- Mistake by Claude Code: the two formulas inside boxes carried their number twice, "(Equation 2.2.1) (2.2.1)". The made-up test box did not contain the printed number that real boxes have, so it passed. Found when printing the Bayes chunk at the owner's request; fixed and tested on the book.
+- Owner's change: chapter summaries now take the chapter heading as their section, not the chapter's last section (9 blocks).
+- Checked every PDF line against the chunks. Left out: the Contents pages, running headers, page numbers, raw words inside figures (replaced by descriptions) and the appendix title, which heads no text.
+- Owner's own work this stage: wrote and changed nothing.

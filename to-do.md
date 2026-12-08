@@ -58,8 +58,8 @@
 ### Stage 3: Chunking and search
 **Model: Sonnet 5.5**
 
-- [ ] Chunk by section; each table, figure, formula and worked example stays whole
-- [ ] Metadata on every chunk: section, page, type, label
+- [x] Chunk by section; each table, figure, formula and worked example stays whole
+- [x] Metadata on every chunk: section, page, type, label
 - [ ] Embed and store in ChromaDB
 - [ ] Small retrieval check: is the right chunk in the top results?
 - [ ] If exact terms are missed, add keyword search (BM25) alongside embeddings
@@ -70,6 +70,7 @@
 
 - [ ] Prompt that answers only from the retrieved chunks
 - [ ] Structured output: answer, used chunk IDs, found or not found
+- [ ] Formula chunks return `label: ""` in `sources` (the equation number stays inside the chunk)
 - [ ] Not in the book gives a clear message and `sources: []`
 - [ ] False premise gets corrected from the book, with sources
 
@@ -77,6 +78,7 @@
 **Model: opusplan**
 
 - [ ] LLM picks the formula and values from the chunks; Python computes
+- [ ] Calculations must also work from worked-example chunks (type "text"), such as the house-price model, not only formula chunks
 - [ ] Safe `ast`-based evaluator (including what the sigmoid needs)
 - [ ] Answer shows formula, substitution and result
 - [ ] Missing input values produce a clear message, not a guess

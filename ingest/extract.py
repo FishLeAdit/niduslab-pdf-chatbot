@@ -206,6 +206,7 @@ class BlockBuilder:
         self.lines_of: dict[str, list[Line]] = {}  # block id -> its lines (text is built at the end)
         self.section = "Title page"
         self.chapter: str | None = None
+        self.chapter_heading = ""  # e.g. "1 What Is Machine Learning?"
         self.mode = "normal"  # "normal", "exercises" or "contents"
         self.para: dict | None = None  # the paragraph (or exercises/list block) still open
         self.float_since_line = False  # a table/figure came between the open paragraph and now
@@ -237,6 +238,7 @@ class BlockBuilder:
         num, title = self.pending["num"], " ".join(self.pending["titles"])
         if num:
             self.section, self.chapter, self.mode = f"{num} {title}", num, "normal"
+            self.chapter_heading = self.section
         else:
             self.section = title
             self.mode = "contents" if title == "Contents" else "normal"
@@ -325,6 +327,8 @@ class BlockBuilder:
             block = self.last_box
         else:
             block = self.new_block("text", kind, page, rect, title=title)
+            if kind == "summary":  # it covers the whole chapter, not just the section it follows
+                block["section"] = self.chapter_heading
             self.last_box = block
         for line in lines:
             self.add_line(block, line)
