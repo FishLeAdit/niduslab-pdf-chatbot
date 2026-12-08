@@ -1,6 +1,6 @@
 """Check which Gemini models your API key can call, and which return an answer.
 
-Run from the project root after putting LLM_API_KEY in .env:
+Run from the project root after putting GEMINI_API_KEY in .env:
     .venv\\Scripts\\python.exe -m app.check_models
 
 It lists the text models your key can see, sends each one a one-word test
@@ -60,9 +60,9 @@ def main() -> None:
     args = parser.parse_args()
 
     load_dotenv()
-    key = os.getenv("LLM_API_KEY", "").strip()
+    key = os.getenv("GEMINI_API_KEY", "").strip()
     if not key or key == "your-key-here":
-        raise SystemExit("LLM_API_KEY is missing or still the placeholder. Put your key in .env first.")
+        raise SystemExit("GEMINI_API_KEY is missing or still the placeholder. Put your key in .env first.")
 
     with httpx.Client(timeout=30) as client:
         try:

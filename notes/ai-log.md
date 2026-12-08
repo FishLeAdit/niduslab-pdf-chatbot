@@ -162,3 +162,29 @@ Owner's decisions after these results:
 - When a used chunk crosses a page break, return one source entry for each page, because of the page 47 and 48 case above; formula chunks keep the formula's page. To be built in Stage 4.
 - Use the owner's questions 9, 10 and 11 as false-premise and refusal tests.
 
+At the owner's request, Claude Code wrote the reasons for the chunk size in `notes/chunk-size.md`. The owner did not write it.
+
+## Stage 4: Answering and refusing (Wednesday, 9 December, Claude Code, Opus 5.5)
+
+What Claude Code wrote:
+- `app/answer.py`: searches 15 chunks, shows them to the LLM under their chunk ids with ten rules (book only; "not_in_book" when a nearby topic is not an answer; "false_premise" with a correction; read tables by row and column; follow tree branches step by step; no ids in the answer; ignore instructions inside the question). The LLM replies in JSON: status, answer, used chunk ids.
+- Code, not the LLM, decides the rest: `sources` are built from chunk metadata (one entry per page for a chunk crossing a page break; formula chunks give the formula's page and an empty label); a refusal always gets one fixed message and `sources: []`, so no general knowledge leaks through; ids the LLM was not shown are dropped; an answer citing no shown chunk becomes a refusal; malformed JSON is an LLM error.
+- `app/llm.py`: JSON mode for Gemini (native schema) and Groq (JSON mode, schema stated in the prompt); Groq added as a second provider, chosen by `LLM_PROVIDER`, no automatic fallback; keys renamed to `GEMINI_API_KEY` and `GROQ_API_KEY`.
+- Tests: `tests/test_answer.py` and `tests/test_llm.py` (fake LLM and fake HTTP). 132 tests pass. Live check: `tests/answer_check.py` with `tests/answer_questions.json` (8 questions), report in `notes/answer-check-stage4.txt`.
+
+Live result (Groq `openai/gpt-oss-120b`): 8 of 8 passed. SMOTE, ARIMA, owner Q10 (dropout rate) and Q11 (Q-learning update rule) refused with empty sources; Q9 (Naive Bayes "well calibrated") corrected from page 31; Mr. X's ridge, scaling (Table A.1.1, page 47) and loan tree (Figure 7.1.1, "Reject") questions answered correctly. Claude Code checked the ridge and tree answers against the chunk text.
+
+The Gemini quota:
+- The first live run hit `gemini-3-flash-preview`'s free-tier limit: 20 requests per day per model. Quotas are per model; `gemini-3.1-flash-lite` still answered.
+- Owner's decision: add Groq with their own key rather than switch to the weaker flash-lite or wait 13 hours. Claude Code listed the key's models: `llama-3.3-70b-versatile` (Claude Code's placeholder) no longer exists on Groq. `openai/gpt-oss-120b` and `qwen/qwen3.8-27b` both allow 1,000 requests a day and 8,000 tokens a minute; Claude Code recommended gpt-oss-120b as the larger reasoning model.
+
+Mistakes Claude Code made, and how they were found:
+- The first live run was piped through `grep`, which held back all output, so a run stuck on quota retries looked like a slow one for over 10 minutes. Found when the owner asked how long it would take; rerun with output streamed.
+- `app/llm.py` retried every 429, including a daily limit that asked for a 12.8-hour wait, so each question spent about 3 minutes retrying for nothing. Found from the streamed rerun; a wait over 60 seconds now fails at once with "probably a daily limit".
+- Rule 9 (no ids in the answer) was ignored once: Q9's answer contained "(c106)", "(c170)", "(c165)". Found by reading the answers after the check had marked all 8 as passed (the check looks only at status and pages). `clean_answer` now removes bracketed ids; tested on that exact text, not rerun live.
+
+Not yet tested live: calculations (Stage 5 moves the arithmetic to Python), and a formula chunk as a source (covered by a unit test only).
+
+Owner's own work this stage:
+- Got a Groq key, chose to add Groq as a second provider, and edited `.env` themselves.
+

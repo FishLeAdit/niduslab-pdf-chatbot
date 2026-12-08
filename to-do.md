@@ -63,20 +63,22 @@
 - [x] Embed and store in ChromaDB
 - [x] Small retrieval check: is the right chunk in the top results?
 - [x] If exact terms are missed, add keyword search (BM25) alongside embeddings
-- [ ] **Me:** write down why I chose this chunk size
+- [x] **Me:** write down why I chose this chunk size
 
 ### Stage 4: Answering and refusing
 **Model: opusplan** (grounding rules are subtle)
 
-- [ ] Prompt that answers only from the retrieved chunks
-- [ ] Structured output: answer, used chunk IDs, found or not found
-- [ ] Formula chunks return `label: ""` in `sources` (the equation number stays inside the chunk)
-- [ ] Not in the book gives a clear message and `sources: []`
-- [ ] False premise gets corrected from the book, with sources
-- [ ] Refusal tests: use the SMOTE and ARIMA questions from `tests/retrieval_questions.json`, because the book discusses nearby topics (imbalanced data, time series)
-- [ ] Send 15 chunks to the LLM
-- [ ] When a used chunk crosses a page break, return one `sources` entry for each page (formula chunks keep the formula's page)
-- [ ] Use questions 9, 10 and 11 in `tests/owner_questions.json` as false-premise (9) and refusal (10, 11) tests
+- [x] Prompt that answers only from the retrieved chunks
+- [x] Structured output: answer, used chunk IDs, found or not found
+- [x] Formula chunks return `label: ""` in `sources` (the equation number stays inside the chunk)
+- [x] Not in the book gives a clear message and `sources: []`
+- [x] False premise gets corrected from the book, with sources
+- [x] Refusal tests: use the SMOTE and ARIMA questions from `tests/retrieval_questions.json`, because the book discusses nearby topics (imbalanced data, time series)
+- [x] Send 15 chunks to the LLM
+- [x] When a used chunk crosses a page break, return one `sources` entry for each page (formula chunks keep the formula's page)
+- [x] Use questions 9, 10 and 11 in `tests/owner_questions.json` as false-premise (9) and refusal (10, 11) tests
+- [x] Groq added as a second LLM provider (Gemini free tier allows only 20 requests a day)
+- [ ] **Me:** set `LLM_MODEL=openai/gpt-oss-120b` in `.env`
 
 ### Stage 5: Calculations
 **Model: opusplan**

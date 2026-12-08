@@ -1,0 +1,95 @@
+"""Checks for app/llm.py with a fake HTTP transport. No real LLM calls."""
+
+import json
+
+import httpx
+import pytest
+
+from app import llm
+from app.llm import LLMError, Settings, generate
+
+GEMINI = Settings("g-key", "g-model", "gemini")
+GROQ = Settings("q-key", "q-model", "groq")
+SCHEMA = {"type": "OBJECT", "properties": {"status": {"type": "STRING", "enum": ["a", "b"]}},
+          "required": ["status"]}
+
+
+def run(settings, responses, **kw):
+    """Call generate() against canned responses; return (text, requests sent, waits)."""
+    queue, sent, waits = iter(responses), [], []
+
+    def handler(request):
+        sent.append(request)
+        return next(queue)
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    text = generate("hi", settings=settings, client=client, sleep=waits.append, **kw)
+    return text, sent, waits
+
+
+def groq_reply(text, reason="stop"):
+    return httpx.Response(200, json={"choices": [{"finish_reason": reason,
+                                                  "message": {"content": text}}]})
+
+
+def test_groq_request_uses_json_mode_and_states_the_schema():
+    text, sent, _ = run(GROQ, [groq_reply('{"status": "a"}')], json_schema=SCHEMA)
+    assert text == '{"status": "a"}'
+    request = sent[0]
+    body = json.loads(request.content)
+    assert str(request.url) == llm.GROQ_URL
+    assert request.headers["authorization"] == "Bearer q-key"
+    assert body["model"] == "q-model"
+    assert body["response_format"] == {"type": "json_object"}
+    prompt = body["messages"][0]["content"]
+    assert prompt.startswith("hi") and '"type": "object"' in prompt and '"enum": ["a", "b"]' in prompt
+
+
+def test_groq_without_a_schema_sends_the_prompt_unchanged():
+    _, sent, _ = run(GROQ, [groq_reply("plain")])
+    body = json.loads(sent[0].content)
+    assert body["messages"] == [{"role": "user", "content": "hi"}]
+    assert "response_format" not in body
+
+
+def test_groq_cut_off_or_empty_answers_are_errors():
+    with pytest.raises(LLMError, match="cut off"):
+        run(GROQ, [groq_reply("half", reason="length")])
+    with pytest.raises(LLMError, match="empty"):
+        run(GROQ, [groq_reply("  ")])
+
+
+def test_groq_refuses_images():
+    with pytest.raises(LLMError, match="Images"):
+        generate("hi", b"png", settings=GROQ)
+
+
+def test_groq_retry_after_header_is_respected():
+    limited = httpx.Response(429, headers={"retry-after": "7"}, json={"error": {"message": "slow"}})
+    text, _, waits = run(GROQ, [limited, groq_reply("ok")])
+    assert text == "ok" and waits == [8.0]
+
+
+@pytest.mark.parametrize("settings, limited", [
+    (GEMINI, httpx.Response(429, json={"error": {"message": "quota", "details": [
+        {"retryDelay": "46029s"}]}})),
+    (GROQ, httpx.Response(429, headers={"retry-after": "3600"}, json={"error": {"message": "quota"}})),
+])
+def test_a_daily_limit_fails_at_once_instead_of_retrying(settings, limited):
+    with pytest.raises(LLMError, match="daily limit") as err:
+        run(settings, [limited])
+    assert "HTTP 429" in str(err.value)
+
+
+def test_settings_pick_the_key_of_the_chosen_provider(monkeypatch):
+    monkeypatch.setattr(llm, "load_dotenv", lambda: None)
+    monkeypatch.setenv("LLM_PROVIDER", "Groq")
+    monkeypatch.setenv("LLM_MODEL", "m")
+    monkeypatch.setenv("GROQ_API_KEY", "q")
+    monkeypatch.setenv("GEMINI_API_KEY", "g")
+    assert llm.load_settings() == Settings("q", "m", "groq")
+    monkeypatch.setenv("GROQ_API_KEY", "")
+    with pytest.raises(LLMError, match="GROQ_API_KEY"):
+        llm.load_settings()
+    monkeypatch.setenv("LLM_PROVIDER", "openai")
+    with pytest.raises(LLMError, match="not supported"):
+        llm.load_settings()

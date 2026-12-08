@@ -1,0 +1,10 @@
+[
+ {"from": "retrieval_questions.json", "q": "How does SMOTE create synthetic minority examples?", "status": ["not_in_book"]},
+ {"from": "retrieval_questions.json", "q": "How do I forecast sales with an ARIMA model?", "status": ["not_in_book"]},
+ {"from": "owner_questions.json #9", "q": "Why does Naive Bayes give such well-calibrated probabilities?", "status": ["false_premise"], "pages": [31]},
+ {"from": "owner_questions.json #10", "q": "What dropout rate does the book recommend for hidden layers?", "status": ["not_in_book"]},
+ {"from": "owner_questions.json #11", "q": "What is the update rule used in Q-learning?", "status": ["not_in_book"]},
+ {"from": "task.pdf (Mr. X)", "q": "Does ridge regression set weights to exactly zero?", "status": ["answered", "false_premise"], "pages": [18]},
+ {"from": "task.pdf (Mr. X)", "q": "Which algorithms are slow to scale to big data?", "status": ["answered"], "pages": [47]},
+ {"from": "task.pdf (Mr. X)", "q": "Loan tree: income above 40k, debt ratio 0.5. Approve?", "status": ["answered"], "pages": [33]}
+]
