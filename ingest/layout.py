@@ -23,6 +23,13 @@ HEADER_BOTTOM = 40.0  # running header and its rule sit above this line
 FOOTER_TOP = 675.0  # the page number at the bottom sits below this line
 BODY_SIZE_MIN = 9.5  # body text is ~10pt; figure labels and captions are 9pt or less
 
+# LaTeX often leaves a gap instead of writing a space character. A gap wider than this
+# fraction of the font size ends a word. Large titles are set tighter than body text
+# (the cover's word gap is under 0.1), so they need their own, smaller limit.
+WORD_GAP = 0.18
+DISPLAY_SIZE_MIN = 20.0  # chapter titles and the cover
+DISPLAY_WORD_GAP = 0.08
+
 
 @dataclass
 class Word:
@@ -140,6 +147,7 @@ def _words_from_raw_line(raw_line: dict) -> tuple[list[Word], float]:
         counts[round(s["size"], 1)] += sum(1 for c in s["chars"] if not c["c"].isspace())
     main_size = counts.most_common(1)[0][0] if counts else spans[0]["size"]
     main_oy = next(s["origin"][1] for s in spans if round(s["size"], 1) == main_size)
+    word_gap = main_size * (DISPLAY_WORD_GAP if main_size >= DISPLAY_SIZE_MIN else WORD_GAP)
 
     words: list[Word] = []
     parts: list[tuple[str, str]] = []
@@ -161,7 +169,7 @@ def _words_from_raw_line(raw_line: dict) -> tuple[list[Word], float]:
                 flush()
                 continue
             # A visible gap with no space character (common around maths symbols) also ends a word.
-            if parts and x0 - box[2] > 0.18 * main_size:
+            if parts and x0 - box[2] > word_gap:
                 flush()
             if not parts:
                 box = [x0, y0, x1, y1]

@@ -12,6 +12,7 @@ import pymupdf
 import pytest
 
 from ingest.extract import DEFAULT_PDF, extract, main
+from ingest.layout import read_page
 
 TABLE_PAGES = {
     "1.2.1": 6, "1.3.1": 7, "2.3.1": 13, "3.5.1": 18, "4.4.1": 22, "5.3.1": 25, "5.3.2": 26,
@@ -83,6 +84,38 @@ def test_running_headers_page_numbers_and_contents_removed(blocks):
         assert "CHAPTER" not in b["text"], b["id"]  # running header, e.g. "CHAPTER 1 WHAT IS ..."
         assert ". . . ." not in b["text"], b["id"]  # dot leaders of the contents pages
     assert not any(b["section"] == "Contents" for b in blocks)
+
+
+# ---------------------------------------------------------------- section names
+
+@pytest.fixture(scope="module")
+def contents_entries():
+    """Entry names on the book's own Contents pages (PDF pages 3 and 4), in order."""
+    if not DEFAULT_PDF.is_file():
+        pytest.skip("book PDF not in data/")
+    with pymupdf.open(DEFAULT_PDF) as doc:
+        lines = [l.text for n in (2, 3) for l in read_page(doc[n]).lines]
+    # strip the dot leaders and the page number at the end of each line
+    return [re.sub(r"(\s*\.)*\s+\d+$", "", t) for t in lines if re.search(r"\s\d+$", t)]
+
+
+def test_section_names_match_the_contents_pages(blocks, contents_entries):
+    numbered = [e for e in contents_entries if e != "Exercises"]
+    # The appendix title heads no text of its own: A.1 starts straight after it.
+    numbered.remove("A Practical Guide and Further Reading")
+    found = []
+    for b in blocks:
+        name = b["section"]
+        if re.match(r"(\d+|A)(\.\d+)? ", name) and name not in found:
+            found.append(name)
+    assert sorted(found) == sorted(numbered)
+
+
+def test_only_front_matter_and_exercises_are_outside_the_contents(blocks, contents_entries):
+    others = {b["section"] for b in blocks} - set(contents_entries)
+    exercises = {f"Chapter {n} Exercises" for n in range(1, 10)}
+    assert contents_entries.count("Exercises") == len(exercises)
+    assert others == {"Title page", "Preface"} | exercises
 
 
 # ---------------------------------------------------------------- tables
