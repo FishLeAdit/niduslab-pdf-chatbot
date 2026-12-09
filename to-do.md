@@ -78,7 +78,7 @@
 - [x] When a used chunk crosses a page break, return one `sources` entry for each page (formula chunks keep the formula's page)
 - [x] Use questions 9, 10 and 11 in `tests/owner_questions.json` as false-premise (9) and refusal (10, 11) tests
 - [x] Groq added as a second LLM provider (Gemini free tier allows only 20 requests a day)
-- [ ] **Me:** set `LLM_MODEL=openai/gpt-oss-120b` in `.env`
+- [x] **Me:** set `LLM_MODEL=openai/gpt-oss-120b` in `.env`
 
 ### Stage 5: Calculations
 **Model: opusplan**
@@ -96,7 +96,7 @@
 - [x] Live check of the input rule: the medical test failed once; one sentence added to rule 7 fixed it, so `cd6f311` stays
 - [x] House-price questions, the rest of the calculation set and all 8 Stage 4 questions rerun: all pass (`notes/stage5-reruns/README.md`)
 - [x] Budget: Groq allows 200,000 tokens a day and refills about 139 a minute; one question uses about 4,100
-- [ ] Owner's own work this stage: add to `notes/ai-log.md` (placeholder in the first Stage 5 entry)
+- [x] Owner's own work this stage: added to `notes/ai-log.md`
 
 ### Stage 6: API
 **Model: Sonnet 5.5**

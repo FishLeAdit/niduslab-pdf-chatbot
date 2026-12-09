@@ -209,7 +209,21 @@ Other mistake by Claude Code:
 
 Not done: temperature is not set, so the provider's default sampling is used (Groq's default). This is one reason answers vary between runs.
 
-Owner's own work this stage: (to be filled in by the owner)
+Owner's own work this stage (covers the whole of Stage 5, including the follow-ups below):
+- Ran Stage 5 in Claude Code on Opus 5.5, the model `to-do.md` plans for stages where the design matters.
+- Wrote all instructions to Claude Code this stage themselves (no other AI chat was used to draft them).
+- Added test questions for the input rule: "What would a large new house cost?", a question about the book's worked example, "the book's example house, but 10 years old", and the medical test. Wrote or changed no code.
+- The wording of the LLM prompt rules (rule 7, and the calculation exception in rule 2) was written and reworded by Claude Code. The owner decided what they had to enforce.
+- Reviewed each result and set the next step:
+  - had Stage 5 committed before any follow-up change, so each change could be undone on its own;
+  - asked whether a worked example's values could be borrowed for a new case, and asked for a proposal before anything was built;
+  - rejected Claude Code's proposed exception ("the question has no numbers") and set the rule instead: book values may be used as inputs only when the question explicitly refers to the book's example, and when in doubt the user is asked;
+  - asked to check that numbers typed into the formula are traced too;
+  - asked for temperature 0, then kept Gemini at its default after Claude Code reported Google's advice against lowering it;
+  - decided to add a worked example's section formulas after the medical-test failure;
+  - set the condition for keeping the input rule: revert it if a small fix did not repair a calculation it broke;
+  - asked for two reruns with run-to-run differences reported, a stop before Groq's limits, a breakdown of where each question's tokens go, and a check that Gemini works as a backup;
+  - asked for the Stage 6 notes on Groq's rate limit and a test with 10 questions in a row.
 
 ## Stage 5: follow-up changes (Wednesday, 9 December, Claude Code, Opus 5.5)
 
