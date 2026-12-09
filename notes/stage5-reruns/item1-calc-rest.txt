@@ -1,0 +1,46 @@
+1. [PASS] Using the book's sigmoid function, what is the output for a score of 2?  (Stage 5, formula chunk)
+   status: answered   used: c100
+   answer: Using the sigmoid formula σ(z)=1/(1+e^(−z)) with z = 2 gives the sigmoid output for a score of 2.
+
+Formula: sigmoid output = 1 / (1 + exp(−z))
+Values:
+- z = 2 (score; from your question)
+Working: 1 / (1 + exp(−2)) = 0.880797
+Result: sigmoid output = 0.880797
+   sources: [{"section": "4.1 Logistic Regression", "page": 20, "type": "formula", "label": ""}]
+   calculation: computed
+
+2. [PASS] With the book's gradient descent rule, if a weight is 0.5, the learning rate is 0.1 and the gradient is 2, what is the new weight?  (Stage 5, formula chunk)
+   status: answered   used: c059
+   answer: Using the gradient descent update rule, the new weight is the old weight minus the learning rate times the gradient.
+
+Formula: new weight = old_weight − learning_rate × gradient
+Values:
+- old_weight = 0.5 (current weight; from your question)
+- learning_rate = 0.1 (learning rate; from your question)
+- gradient = 2 (gradient of the objective; from your question)
+Working: 0.5 − 0.1 × 2 = 0.3
+Result: new weight = 0.3
+   sources: [{"section": "2.3 Optimisation", "page": 13, "type": "formula", "label": ""}]
+   calculation: computed
+
+3. [PASS] Using Bayes' theorem from the book: the likelihood of the evidence under the hypothesis is 0.9, the prior is 0.2 and the probability of the evidence is 0.3. What is the posterior?  (Stage 5, formula chunk)
+   status: answered   used: c047
+   answer: Using Bayes’ theorem, the posterior probability is calculated as (likelihood × prior) ÷ evidence probability.
+
+Formula: posterior probability = likelihood × prior / evidence
+Values:
+- evidence = 0.3 (P(evidence); from your question)
+- likelihood = 0.9 (P(evidence | hypothesis); from your question)
+- prior = 0.2 (P(hypothesis); from your question)
+Working: 0.9 × 0.2 / 0.3 = 0.6
+Result: posterior probability = 0.6
+   sources: [{"section": "2.2 Probability and Uncertainty", "page": 11, "type": "formula", "label": ""}]
+   calculation: computed
+
+4. [PASS] Using the book's formula for the Adam optimizer, compute the update for a gradient of 0.5 and a learning rate of 0.001.  (Stage 5, not in the book)
+   status: not_in_book   used: -
+   answer: The book does not cover this, so I can't answer it from the book.
+   sources: []
+
+4 of 4 passed

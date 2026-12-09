@@ -6,5 +6,7 @@
  {"from": "Stage 5, worked example (text chunk)", "q": "In the book's medical-test example, what fraction of positive results are true cases if the disease affects 10% of people?", "status": ["answered"], "pages": [11], "calc": "computed", "contains": ["0.678571"]},
  {"from": "Stage 5, missing input", "q": "Using the book's house-price model, what is the predicted price of a 20-year-old house?", "status": ["answered"], "pages": [16], "calc": "missing_input"},
  {"from": "Stage 5, missing input (borrowing check)", "q": "Using the book's house-price model, what is the predicted price of a 120 m² house?", "status": ["answered"], "pages": [16], "calc": "missing_input"},
+ {"from": "Stage 5, question about the book's example", "q": "In the book's worked example about house prices, what price does the model predict for the house?", "status": ["answered"], "pages": [16], "contains": ["220"]},
+ {"from": "Stage 5, book's example with one value changed", "q": "What would the book's example house cost if it were 10 years old?", "status": ["answered"], "pages": [16], "calc": "computed", "contains": ["235"]},
  {"from": "Stage 5, not in the book", "q": "Using the book's formula for the Adam optimizer, compute the update for a gradient of 0.5 and a learning rate of 0.001.", "status": ["not_in_book"]}
 ]

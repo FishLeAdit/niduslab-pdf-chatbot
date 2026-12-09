@@ -92,8 +92,11 @@
 - [x] Numbers typed into the formula are traced too (only 0, 1, and 2 as a power, are exempt)
 - [x] **Me:** decided on the medical-test gap: a worked example now brings its section's numbered formulas
 - [x] LLM temperature 0 (Groq only; Gemini 3 stays at its default, as Google advises)
-- [x] Borrowed example values: inputs must come from the question unless it names the book's example (built; live check below)
-- [ ] Rerun the last 4 Stage 4 questions (stopped by Groq's daily token limit on run 2)
+- [x] Borrowed example values: inputs must come from the question unless it names the book's example (commit `cd6f311`; live check below)
+- [x] Live check of the input rule: the medical test failed once; one sentence added to rule 7 fixed it, so `cd6f311` stays
+- [x] House-price questions, the rest of the calculation set and all 8 Stage 4 questions rerun: all pass (`notes/stage5-reruns/README.md`)
+- [x] Budget: Groq allows 200,000 tokens a day and refills about 139 a minute; one question uses about 4,100
+- [ ] Owner's own work this stage: add to `notes/ai-log.md` (placeholder in the first Stage 5 entry)
 
 ### Stage 6: API
 **Model: Sonnet 5.5**

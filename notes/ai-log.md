@@ -233,3 +233,32 @@ Mistakes by Claude Code:
 
 Owner's own work: decided all six requests above (commit first, borrowing check, literal check, temperature, section formulas, Stage 6 note).
 
+## Stage 5: inputs versus the book's example (Wednesday, 9 December, Claude Code, Opus 5.5)
+
+Commits: items 2, 3, 4 and 6 of the previous entry in `264d954`; this change alone in `cd6f311`, so it can be reverted.
+
+Owner's change to Claude Code's proposal: Claude Code proposed letting inputs come from the book when the question contains no numbers. The owner rejected that: inputs may come from the book only when the question explicitly refers to the book's example, and when in doubt the user is asked.
+
+What Claude Code wrote:
+- Each calculation value now has a `role` from the LLM: "input" (describes the user's case) or "constant" (part of the book's formula or model). A missing or unknown role counts as "input".
+- `app/calc.py`: an input that appears in a cited chunk but not in the question is treated as missing ("the book's example uses 100, but that describes the book's case, not yours"), unless the question refers to the book's example. That is decided by code, not the LLM: "the", "book's" or "worked", then at most two words, then "example" ("for example" and "give an example" do not count).
+- Made-up LLM replies, no tokens (`tests/test_answer.py`): "What would a large new house cost?" (asks for area and age), a question about the worked example (220), "the book's example house, but 10 years old" (235), and the medical test with the rates labelled either way (0.678571). 227 tests pass.
+- `notes/known-limitations-calc.md`: an input wrongly labelled "constant" is not caught; nor is an input typed straight into the formula (checked: 227.5 for "a 15-year-old house" using the example's 100 m^2); a question about a table row is asked for values the table gives.
+
+Mistake by Claude Code, found by the made-up replies: the first version called an input the "book's example" value even when that number was in neither the question nor the book. Such a number is now refused as untraced, as before.
+
+Token use per question (one real request, the medical-test question with 16 chunks; split between parts by character share): instructions about 1,015 tokens, chunks about 2,155, question about 30, the schema Groq needs in the prompt about 215, hidden reasoning 391, the reply 32. Total 3,840. Nothing was changed.
+
+Gemini as a backup: `gemini-3-flash-preview` had used its 20 requests for the day. `gemini-3.1-flash-lite` answered Mr. X's house-price question correctly (179.5, page 16), and accepted the new reply schema.
+
+Live check, not finished: with this change the medical-test question came back "not in the book" once (Groq, temperature 0); it passed in both reruns before the change. Getting the model's reasoning was stopped by Groq's daily token limit (198,083 of 200,000 used). The owner stopped for the night; the diagnosis, and a revert if a small fix does not work, are first in `to-do.md` for the next session (Wednesday afternoon).
+Mistake by Claude Code: the background job waiting for the quota was again piped through `grep`, which held back its progress lines (the same mistake as in Stage 4). Found when the owner asked how long it would take.
+
+Live check finished (Wednesday afternoon, 9 December):
+- The model's reasoning for the failed medical-test question did not mention inputs or constants. It refused because "the book does not provide the formula explicitly", the same cause as before the section-formula change, although Bayes' theorem (c047) was in the prompt. The changed prompt wording was enough, at temperature 0, to send it down that path again.
+- Small fix: rule 7 now says "A worked example that computes a number IS the book's method, even if the book never writes it as an equation." The medical test then passed (0.678571). `cd6f311` was kept, as the owner had set out (revert only if a small fix failed).
+- Then: 5 house-price questions (4 of 5), the other 4 calculation questions (4 of 4), the 8 Stage 4 questions (8 of 8). Runs are in `notes/stage5-reruns/`.
+- Mistake by Claude Code: the new question about the book's worked example expected a calculation, but the book states the answer (220), so the LLM correctly just quoted it. The test was wrong, not the app; it now checks only for 220 and page 16.
+- Groq's daily limit refills continuously (about 139 tokens a minute), not at midnight. The wait times in the 429 messages matched that exactly. About 79,000 tokens were used this afternoon.
+- Token use averaged over 18 requests: about 4,100 per question (3,200 to 5,800). Chunks 57%, instructions 25%, hidden reasoning 9%, schema 5%, reply 3%, question under 1%.
+

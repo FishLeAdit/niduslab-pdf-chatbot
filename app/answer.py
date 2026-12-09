@@ -94,8 +94,10 @@ Rules:
    - Use the book's own formula: a numbered equation, a formula the book states
      in words, a fitted model (such as a worked example's intercept and weights),
      or the steps of a worked example repeated with the question's numbers (write
-     those steps as one expression). Only if the excerpts have none of these for
-     this calculation, set status to "not_in_book".
+     those steps as one expression). A worked example that computes a number IS
+     the book's method, even if the book never writes it as an equation. Only if
+     the excerpts have none of these for this calculation, set status to
+     "not_in_book".
    - "expression": that formula with a short variable name for each quantity,
      e.g. "intercept + weight * feature" or "1 / (1 + exp(-z))". Allowed:
      + - * / ** ( ), exp, log, sqrt, abs, e and pi. Put no other numbers in it.

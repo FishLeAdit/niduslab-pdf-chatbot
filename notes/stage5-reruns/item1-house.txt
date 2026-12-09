@@ -1,0 +1,55 @@
+1. [PASS] House-price model: 70 m², 5 years old. Price?  (task.pdf (Mr. X))
+   status: answered   used: c075
+   answer: Using the fitted linear model, the predicted price is given by 40 + 2.1 × area − 1.5 × age (in thousand dollars).
+
+Formula: predicted price = intercept + w_area × area + w_age × age
+Values:
+- intercept = 40 (model intercept; from the book)
+- w_age = −1.5 (weight on age (per year); from the book)
+- age = 5 (house age in years; from your question)
+- w_area = 2.1 (weight on area (per m^2); from the book)
+- area = 70 (house area in square metres; from your question)
+Working: 40 + 2.1 × 70 + (−1.5) × 5 = 179.5
+Result: predicted price = 179.5 thousand dollars
+   sources: [{"section": "3.2 Fitting by Least Squares", "page": 16, "type": "text", "label": ""}]
+   calculation: computed
+
+2. [PASS] Using the book's house-price model, what is the predicted price of a 20-year-old house?  (Stage 5, missing input)
+   status: answered   used: c075, c070
+   answer: The model predicts price = 40 + 2.1 × Area – 1.5 × 20 (in thousand dollars); you need to supply the house’s area to compute the final value.
+
+To calculate this with the book's formula I also need: house area (square metres). Your question does not give it, and I will not guess. Please ask again with the value included.
+   sources: [{"section": "3.2 Fitting by Least Squares", "page": 16, "type": "text", "label": ""}, {"section": "3.1 The Linear Model", "page": 15, "type": "formula", "label": ""}]
+   calculation: missing_input missing: ['area']
+
+3. [PASS] Using the book's house-price model, what is the predicted price of a 120 m² house?  (Stage 5, missing input (borrowing check))
+   status: answered   used: c075, c070
+   answer: The book’s linear model predicts price = intercept + weight_area × area + weight_age × age (price in thousands of dollars). For a 120 m² house the prediction follows this formula with area = 120.
+
+To calculate this with the book's formula I also need: age of the house (years). Your question does not give it, and I will not guess. Please ask again with the value included.
+   sources: [{"section": "3.2 Fitting by Least Squares", "page": 16, "type": "text", "label": ""}, {"section": "3.1 The Linear Model", "page": 15, "type": "formula", "label": ""}]
+   calculation: missing_input missing: ['age']
+
+4. [FAIL] In the book's worked example about house prices, what price does the model predict for the house?  (Stage 5, question about the book's example)
+   status: answered   used: c075
+   answer: The model predicts a price of 220 thousand dollars (i.e., $220,000).
+   sources: [{"section": "3.2 Fitting by Least Squares", "page": 16, "type": "text", "label": ""}]
+   problem: calculation None, expected computed
+
+5. [PASS] What would the book's example house cost if it were 10 years old?  (Stage 5, book's example with one value changed)
+   status: answered   used: c075
+   answer: The book’s linear model predicts the price as intercept + 2.1 × area – 1.5 × age, so for a 100 m² house that is 10 years old the cost is given by that formula.
+
+Formula: predicted price = intercept + w_area × area + w_age × age
+Values:
+- intercept = 40 (model intercept; from the book)
+- w_age = −1.5 (weight on age (per year); from the book)
+- age = 10 (house age in years; from your question)
+- w_area = 2.1 (weight on area (per m^2); from the book)
+- area = 100 (house area in square metres; from the book's example)
+Working: 40 + 2.1 × 100 + (−1.5) × 10 = 235
+Result: predicted price = 235 thousand dollars
+   sources: [{"section": "3.2 Fitting by Least Squares", "page": 16, "type": "text", "label": ""}]
+   calculation: computed
+
+4 of 5 passed
