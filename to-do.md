@@ -101,12 +101,13 @@
 ### Stage 6: API
 **Model: Sonnet 5.5**
 
-- [ ] `POST /ask` in the exact format
-- [ ] Handle empty or oversized question, LLM error or rate limit, unreadable file
-- [ ] Groq rate limit: wait and retry when the wait is short, then return a clear error (not a crash, not a "not in the book" answer). `app/llm.py` already retries per-minute limits and gives up at once on waits over 60 s; the API must turn that into a clear message and HTTP status
-- [ ] Note for README: Groq's free `gpt-oss-120b` allows 200,000 tokens a day (not shown in the rate-limit headers). One question uses about 4,000, so roughly 50 questions a day. Seen on 9 December, when a check run hit it
-- [ ] Test with 10 questions in a row and record what happens
-- [ ] API tests with the LLM mocked
+- [x] `POST /ask` in the exact format
+- [x] Handle empty or oversized question, LLM error or rate limit, unreadable file
+- [x] Groq rate limit: wait and retry when the wait is short, then return a clear error (not a crash, not a "not in the book" answer). `app/llm.py` already retries per-minute limits and gives up at once on waits over 60 s; the API must turn that into a clear message and HTTP status
+- [x] Note for README: Groq's free `gpt-oss-120b` allows 200,000 tokens a day (not shown in the rate-limit headers). One question uses about 4,000, so roughly 50 questions a day. Seen on 9 December, when a check run hit it (in `notes/api-facts.md`)
+- [x] Test with 10 questions in a row and record what happens (10 of 10, `notes/api-check-stage6.txt`)
+- [x] API tests with the LLM mocked
+- [x] Owner's own work this stage: add to `notes/ai-log.md`
 
 ## Thursday
 

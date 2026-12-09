@@ -38,6 +38,15 @@ class LLMError(Exception):
     """The LLM could not be configured or did not return a usable answer."""
 
 
+class RateLimited(LLMError):
+    """The provider kept saying "too many requests" (HTTP 429), or asked for a wait
+    longer than MAX_WAIT. `retry_after` is the wait it asked for, in seconds, if any."""
+
+    def __init__(self, message: str, retry_after: float | None = None):
+        super().__init__(message)
+        self.retry_after = retry_after
+
+
 @dataclass
 class Settings:
     api_key: str
@@ -173,6 +182,7 @@ def generate(prompt: str, image_png: bytes | None = None, *, json_schema: dict |
     own_client = client is None
     client = client or httpx.Client(timeout=120)
     try:
+        asked = None
         for attempt in range(MAX_ATTEMPTS):
             resp, failure = None, ""
             try:
@@ -193,7 +203,10 @@ def generate(prompt: str, image_png: bytes | None = None, *, json_schema: dict |
                 wait = min(asked + 1 if asked is not None else 5.0 * 2 ** attempt, MAX_WAIT)
                 print(f"  {failure[:100]} ... retrying in {wait:.0f}s", flush=True)
                 sleep(wait)
-        raise LLMError(f"{settings.provider} {settings.model}: {failure}")
+        message = f"{settings.provider} {settings.model}: {failure}"
+        if resp is not None and resp.status_code == 429:
+            raise RateLimited(message, asked)
+        raise LLMError(message)
     finally:
         if own_client:
             client.close()

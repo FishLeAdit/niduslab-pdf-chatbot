@@ -102,3 +102,24 @@ def test_groq_is_sent_temperature_zero_but_gemini_keeps_its_default():
                                                           "content": {"parts": [{"text": "x"}]}}]})
     _, sent, _ = run(GEMINI, [gemini_ok])
     assert "temperature" not in json.loads(sent[0].content)["generationConfig"]
+
+
+def test_a_daily_limit_is_a_rate_limit_with_the_asked_wait():
+    limited = httpx.Response(429, headers={"retry-after": "3600"}, json={"error": {"message": "quota"}})
+    with pytest.raises(llm.RateLimited) as err:
+        run(GROQ, [limited])
+    assert err.value.retry_after == 3600
+
+
+def test_per_minute_limits_that_never_clear_end_as_a_rate_limit():
+    limited = httpx.Response(429, headers={"retry-after": "7"}, json={"error": {"message": "slow"}})
+    with pytest.raises(llm.RateLimited) as err:
+        run(GROQ, [limited] * llm.MAX_ATTEMPTS)
+    assert err.value.retry_after == 7
+
+
+def test_other_failures_are_not_called_rate_limits():
+    broken = httpx.Response(500, json={"error": {"message": "oops"}})
+    with pytest.raises(LLMError) as err:
+        run(GROQ, [broken] * llm.MAX_ATTEMPTS)
+    assert not isinstance(err.value, llm.RateLimited)

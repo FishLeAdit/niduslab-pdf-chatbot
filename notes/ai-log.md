@@ -276,3 +276,19 @@ Live check finished (Wednesday afternoon, 9 December):
 - Groq's daily limit refills continuously (about 139 tokens a minute), not at midnight. The wait times in the 429 messages matched that exactly. About 79,000 tokens were used this afternoon.
 - Token use averaged over 18 requests: about 4,100 per question (3,200 to 5,800). Chunks 57%, instructions 25%, hidden reasoning 9%, schema 5%, reply 3%, question under 1%.
 
+
+## Stage 6: API (Wednesday, 9 December, Claude Code, Opus 5.5)
+
+What Claude Code wrote:
+- `app/main.py`: `POST /ask` with FastAPI. Pydantic checks the request (question must be text, not empty after trimming, at most 1,000 characters) and the response (page 1 to 48, type one of the four, exact keys). Errors: 422 bad input, 429 rate limit (with `Retry-After`), 502 LLM failure or malformed reply, 503 index missing or unreadable. The server still starts with a broken index so `/ask` can explain it. Provider error text goes only to the server log, since Groq's messages include the organisation id.
+- `app/llm.py`: a new `RateLimited` error (a kind of `LLMError`) for a 429 that retrying did not clear, carrying the wait the provider asked for. Nothing else in `llm.py` changed.
+- `tests/test_api.py`: 20 tests with a fake search and fake LLM (format, 7 kinds of bad input, LLM error, malformed reply, rate limit with and without a wait, unreadable chunks file, missing index folder, index built once). 3 new tests in `tests/test_llm.py`. 250 tests pass.
+- `tests/api_check.py` and `notes/api-facts.md` (facts for the README).
+
+Live run (Groq `openai/gpt-oss-120b`, `notes/api-check-stage6.txt`): 10 questions in a row, 10 of 10 passed in 138 s. Groq's per-minute limit was hit before 7 of them; each time the server waited 5 to 22 s and then answered. The 429 reply to the user was not triggered live; only the mocked tests cover it. Seven bad requests sent with curl gave the expected 422 messages (and 405 for GET).
+
+Design choices explained to the owner: 429 rather than 503 for a rate limit (it tells the caller that waiting will help); start with a broken index rather than crash (the user gets a reason, not a dead port); a plain `def` endpoint, so FastAPI runs each question in a worker thread and a 20-second rate-limit wait does not block other requests.
+
+Mistakes by Claude Code: none found this stage.
+
+Owner's own work this stage: asked Claude Code to implement Stage 6 as laid out in `to-do.md`. Otherwise not involved: made no design decisions and wrote or changed no code.
