@@ -292,3 +292,19 @@ Design choices explained to the owner: 429 rather than 503 for a rate limit (it 
 Mistakes by Claude Code: none found this stage.
 
 Owner's own work this stage: asked Claude Code to implement Stage 6 as laid out in `to-do.md`. Otherwise not involved: made no design decisions and wrote or changed no code.
+
+## Stage 7: testing (Wednesday, 9 December, Claude Code, Opus 5.5) — in progress
+
+What Claude Code wrote:
+- `tests/test_set.json`: 31 new questions, none taken from the sets used to tune search or prompts. Text 5, tables 5, figures 6, calculations 6 (one with a missing input), not in the book 5, false premise 4. Mr. X's four are included and tagged; 5 are tagged "reworded" (they avoid the book's terms). Each has the expected answer and where it is in the PDF, for the owner to verify. Facts that appear only in a table or figure require that table or figure as a source.
+- `tests/run_test_set.py`: asks each question through `app.answer.answer()` (what `POST /ask` calls), checks the reply against the API response model, checks status, pages, labels, text and calculation outcome, and records where search ranked the expected chunk (to tell search misses from answering mistakes). Saves after every question to `notes/test-runs/<name>.json` and writes `<name>.md`. Options: `--only`, `--recheck` (no tokens), `--wait` (waits out Groq's daily limit).
+- `tests/test_run_test_set.py`: 11 tests of the checks and of the set's shape. 261 tests pass.
+
+Run 1 (Groq `openai/gpt-oss-120b`, commit `c086623`): Groq's daily token limit stopped it after 10 of 31 questions (all text and table questions). 10 of 10 correct after the runner fix below.
+
+Mistake by Claude Code: the runner failed table-5, a correct answer, because the LLM wrote "Q‑learning" with a non-breaking hyphen (U+2011) and the check compared characters exactly. Found by reading the failing answer. The check now treats non-breaking hyphens and spaces as plain ones; `--recheck` was added so saved answers can be checked again without tokens.
+
+Possible overreach, for the owner to judge: table-4 says tanh is used in recurrent nets "because it is centred on zero". Table 8.2.1 lists the two facts side by side but does not link them.
+
+Owner's own work (Wednesday evening): checked the 31 expected answers in `tests/test_set.json` against the PDF and changed none. This keeps the borderline expectations as Claude Code wrote them: calc-4 (F1 from "harmonic mean") and calc-5 (Bayes with the medical example's steps) must be computed; none-2 (AdaBoost) and none-4 (GRU gates) must be refused; premise-1 (ridge) may be "answered" or "false premise".
+The owner decided table-4 counts as a mistake (now mistake 1 in `notes/test-runs/mistakes.md`, written before any fix), and chose to run the remaining 21 questions on Thursday morning rather than overnight.

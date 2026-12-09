@@ -114,12 +114,13 @@
 ### Stage 7: Testing and fixing
 **Model: Opus 5.5, high effort** to find and diagnose failures; **Sonnet 5.5** for the test runner
 
-- [ ] At least 20 questions with correct answers, at least 4 each: text, tables, figures, calculations, not in the book
-- [ ] Add some false-premise and reworded questions
-- [ ] **Me:** verify every expected answer in the PDF
-- [ ] Run Mr. X's four questions (page 1 of the task)
-- [ ] Script that records answers, sources and pass or fail
-- [ ] Record at least 3 real mistakes and why each happened (note them before fixing)
+- [x] At least 20 questions with correct answers, at least 4 each: text, tables, figures, calculations, not in the book
+- [x] Add some false-premise and reworded questions
+- [x] **Me:** verify every expected answer in the PDF
+- [ ] **Thursday morning, first:** finish run 1 with `python -m tests.run_test_set --name run1` (21 of 31 questions left, about 86,000 Groq tokens; add `--wait` to wait out the limit)
+- [ ] Run Mr. X's four questions (page 1 of the task) (1 of 4 done: the table question)
+- [x] Script that records answers, sources and pass or fail (`tests/run_test_set.py`)
+- [ ] Record at least 3 real mistakes and why each happened (note them before fixing): 1 so far, in `notes/test-runs/mistakes.md`
 
 ### Stage 8: Documents
 **Model: Sonnet 5.5**

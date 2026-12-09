@@ -1,0 +1,436 @@
+{
+ "name": "run1",
+ "model": "groq openai/gpt-oss-120b",
+ "commit": "c086623",
+ "results": {
+  "text-1": {
+   "id": "text-1",
+   "asked": "2026-12-09T16:02:16",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "Out-of-bag examples are the original data points that do not appear in a bootstrap sample; roughly one‑third of the examples are left out and are called out‑of‑bag examples.",
+   "sources": [
+    {
+     "section": "7.2 Ensemble Methods",
+     "page": 34,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "used_ids": [
+    "c186"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "a chunk on page [34] at rank 1 of 15",
+   "retrieved": [
+    "c186 p34 text",
+    "c128 p25 text",
+    "c179 p33 text",
+    "c115 p22 Table 4.4.1",
+    "c154 p29 text",
+    "c199 p36 text",
+    "c196 p35 text",
+    "c261 p46 text",
+    "c003 p2 text",
+    "c002 p2 text",
+    "c034 p8 text",
+    "c125 p24 text",
+    "c040 p10 text",
+    "c202 p36 text",
+    "c222 p40 text"
+   ],
+   "seconds": 1.0
+  },
+  "text-2": {
+   "id": "text-2",
+   "asked": "2026-12-09T16:02:17",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "The early layers can learn very little because the learning signal (gradient) shrinks as it is back‑propagated through many layers – a problem called vanishing gradients. Using careful weight initialisation, ReLU activations, normalisation techniques such as batch normalisation, and adding residual (skip) connections all help keep the gradients strong enough for the first layers to learn.",
+   "sources": [
+    {
+     "section": "8.4 Training Networks Well",
+     "page": 40,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "8.4 Training Networks Well",
+     "page": 41,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "used_ids": [
+    "c224",
+    "c223",
+    "c225",
+    "c226"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "a chunk on page [40] at rank 2 of 15",
+   "retrieved": [
+    "c233 p41 text",
+    "c224 p40 text",
+    "c205 p38 text",
+    "c211 p38 text",
+    "c226 p41 text",
+    "c223 p40 text",
+    "c209 p38 text",
+    "c210 p38 text",
+    "c212 p39 Figure 8.1.1",
+    "c230 p41 text",
+    "c218 p40 text",
+    "c222 p40 text",
+    "c064 p13 Table 2.3.1",
+    "c229 p41 text",
+    "c225 p41 text"
+   ],
+   "seconds": 1.3
+  },
+  "text-3": {
+   "id": "text-3",
+   "asked": "2026-12-09T16:02:18",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "To reproduce a machine‑learning experiment you must record the data versions, the random seeds, the software versions and every hyperparameter used.",
+   "sources": [
+    {
+     "section": "A.3 Responsible Machine Learning",
+     "page": 48,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "used_ids": [
+    "c267"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "a chunk on page [48] at rank 1 of 15",
+   "retrieved": [
+    "c267 p48 text",
+    "c002 p2 text",
+    "c005 p5 text",
+    "c034 p8 text",
+    "c027 p7 text",
+    "c026 p7 text",
+    "c007 p5 text",
+    "c030 p8 text",
+    "c008 p5 text",
+    "c006 p5 text",
+    "c029 p8 text",
+    "c028 p8 Figure 1.5.1",
+    "c001 p1 text",
+    "c202 p36 text",
+    "c036 p10 text"
+   ],
+   "seconds": 0.9
+  },
+  "text-4": {
+   "id": "text-4",
+   "asked": "2026-12-09T16:02:19",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "The EM algorithm alternates between an expectation step, which estimates how responsible each component is for each example, and a maximisation step, which re‑estimates each component’s centre, spread and proportion using those responsibilities.",
+   "sources": [
+    {
+     "section": "9.2 Gaussian Mixture Models",
+     "page": 44,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "used_ids": [
+    "c249"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "a chunk on page [44] at rank 1 of 15",
+   "retrieved": [
+    "c249 p44 text",
+    "c003 p2 text",
+    "c261 p46 text",
+    "c260 p46 Table 9.3.1",
+    "c061 p13 Figure 2.3.1",
+    "c063 p13 text",
+    "c008 p5 text",
+    "c022 p7 text",
+    "c002 p2 text",
+    "c060 p13 text",
+    "c034 p8 text",
+    "c065 p14 text",
+    "c268 p48 text",
+    "c257 p45 text",
+    "c005 p5 text"
+   ],
+   "seconds": 13.3
+  },
+  "text-5": {
+   "id": "text-5",
+   "asked": "2026-12-09T16:02:32",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "You should first build a trivial baseline model – for example, always predict the average target value for regression or the most common class for classification. This simple model gives you a reference point so you can tell whether any more sophisticated approach actually improves performance.",
+   "sources": [
+    {
+     "section": "A.2 Project Checklist",
+     "page": 47,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "A.2 Project Checklist",
+     "page": 48,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "used_ids": [
+    "c264"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "a chunk on page [47] at rank 1 of 15",
+   "retrieved": [
+    "c264 p47 text",
+    "c205 p38 text",
+    "c001 p1 text",
+    "c026 p7 text",
+    "c033 p8 text",
+    "c142 p26 text",
+    "c064 p13 Table 2.3.1",
+    "c007 p5 text",
+    "c027 p7 text",
+    "c003 p2 text",
+    "c257 p45 text",
+    "c034 p8 text",
+    "c119 p24 text",
+    "c002 p2 text",
+    "c114 p22 text"
+   ],
+   "seconds": 17.2
+  },
+  "table-1": {
+   "id": "table-1",
+   "asked": "2026-12-09T16:02:50",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "According to the algorithm selection guide, k‑nearest neighbours and Kernel SVM are marked as scaling slowly to big data.",
+   "sources": [
+    {
+     "section": "A.1 Algorithm Selection Guide",
+     "page": 47,
+     "type": "table",
+     "label": "Table A.1.1"
+    }
+   ],
+   "used_ids": [
+    "c263"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "Table A.1.1 at rank 1 of 15",
+   "retrieved": [
+    "c263 p47 Table A.1.1",
+    "c215 p39 text",
+    "c261 p46 text",
+    "c002 p2 text",
+    "c160 p30 text",
+    "c001 p1 text",
+    "c124 p24 text",
+    "c174 p33 text",
+    "c188 p34 text",
+    "c021 p7 Table 1.3.1",
+    "c060 p13 text",
+    "c042 p10 text",
+    "c065 p14 text",
+    "c202 p36 text",
+    "c163 p30 text"
+   ],
+   "seconds": 17.2
+  },
+  "table-2": {
+   "id": "table-2",
+   "asked": "2026-12-09T16:03:07",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "The book calls the Adam optimiser a robust default, and it is typically used for most deep‑learning applications.",
+   "sources": [
+    {
+     "section": "2.3 Optimisation",
+     "page": 13,
+     "type": "table",
+     "label": "Table 2.3.1"
+    }
+   ],
+   "used_ids": [
+    "c064"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "Table 2.3.1 at rank 1 of 15",
+   "retrieved": [
+    "c064 p13 Table 2.3.1",
+    "c036 p10 text",
+    "c062 p13 text",
+    "c003 p2 text",
+    "c145 p27 text",
+    "c059 p13 Equation 2.3.1",
+    "c002 p2 text",
+    "c263 p47 Table A.1.1",
+    "c067 p15 text",
+    "c065 p14 text",
+    "c264 p47 text",
+    "c188 p34 text",
+    "c056 p12 text",
+    "c108 p21 text",
+    "c063 p13 text"
+   ],
+   "seconds": 5.9
+  },
+  "table-3": {
+   "id": "table-3",
+   "asked": "2026-12-09T16:03:13",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "With little data, generative classifiers often perform better than discriminative classifiers.",
+   "sources": [
+    {
+     "section": "4.4 Generative and Discriminative Approaches",
+     "page": 22,
+     "type": "table",
+     "label": "Table 4.4.1"
+    }
+   ],
+   "used_ids": [
+    "c115"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "Table 4.4.1 at rank 1 of 15",
+   "retrieved": [
+    "c115 p22 Table 4.4.1",
+    "c114 p22 text",
+    "c113 p22 text",
+    "c116 p22 text",
+    "c164 p30 text",
+    "c098 p20 text",
+    "c174 p33 text",
+    "c107 p21 text",
+    "c117 p23 text",
+    "c013 p6 text",
+    "c194 p35 text",
+    "c105 p21 text",
+    "c106 p21 text",
+    "c188 p34 text",
+    "c102 p20 text"
+   ],
+   "seconds": 12.1
+  },
+  "table-4": {
+   "id": "table-4",
+   "asked": "2026-12-09T16:03:25",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "The tanh activation function outputs values in the range −1 to 1 and is commonly used in recurrent neural networks because it is centred on zero.",
+   "sources": [
+    {
+     "section": "8.2 Activation Functions",
+     "page": 40,
+     "type": "table",
+     "label": "Table 8.2.1"
+    },
+    {
+     "section": "8.2 Activation Functions",
+     "page": 39,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "used_ids": [
+    "c217",
+    "c215"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "Table 8.2.1 at rank 2 of 15",
+   "retrieved": [
+    "c215 p39 text",
+    "c217 p40 Table 8.2.1",
+    "c159 p30 Table 6.1.1",
+    "c183 p34 Figure 7.1.2",
+    "c216 p39 Figure 8.2.1",
+    "c144 p27 Figure 5.3.1",
+    "c260 p46 Table 9.3.1",
+    "c138 p26 Table 5.3.2",
+    "c053 p12 Figure 2.2.1",
+    "c121 p24 text",
+    "c207 p38 text",
+    "c011 p5 text",
+    "c061 p13 Figure 2.3.1",
+    "c214 p39 text",
+    "c110 p22 text"
+   ],
+   "seconds": 32.8
+  },
+  "table-5": {
+   "id": "table-5",
+   "asked": "2026-12-09T16:03:58",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "The book says that reinforcement learning is the paradigm trained from rewards for its actions, and it lists Q‑learning and policy‑gradient methods as example algorithms.",
+   "sources": [
+    {
+     "section": "1.3 Types of Learning",
+     "page": 6,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "1.3 Types of Learning",
+     "page": 7,
+     "type": "table",
+     "label": "Table 1.3.1"
+    }
+   ],
+   "used_ids": [
+    "c019",
+    "c021"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "Table 1.3.1 at rank 2 of 15",
+   "retrieved": [
+    "c019 p6 text",
+    "c021 p7 Table 1.3.1",
+    "c018 p6 text",
+    "c015 p6 text",
+    "c034 p8 text",
+    "c002 p2 text",
+    "c008 p5 text",
+    "c006 p5 text",
+    "c001 p1 text",
+    "c016 p6 text",
+    "c154 p29 text",
+    "c003 p2 text",
+    "c191 p35 text",
+    "c065 p14 text",
+    "c221 p40 text"
+   ],
+   "seconds": 13.5
+  }
+ }
+}
