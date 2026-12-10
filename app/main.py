@@ -32,6 +32,7 @@ from pydantic import BaseModel, Field, field_validator
 from app import answer as answering
 from app import llm
 from app.retrieval import IndexNotReady, Retriever
+from app.web import add_web_page
 
 # The longest question in our test sets is under 200 characters. 1,000 leaves
 # plenty of room while keeping a pasted essay from filling the prompt.
@@ -145,6 +146,7 @@ def create_app(retriever=None, generate: Callable[..., str] = llm.generate,
                  result.status, result.used_ids, result.note)
         return result.response()
 
+    add_web_page(app)  # GET / (a simple page), GET /item, GET /figures/...: see app/web.py
     return app
 
 

@@ -127,16 +127,16 @@
 ### Stage 8: Documents
 **Model: Sonnet 5.5**
 
-- [ ] `ARCHITECTURE.md`: PDF to chunks, question to answer
-- [ ] **Me:** write `README.md` in my own words (run steps, tables, figures, maths, weak points)
-- [ ] **Me:** write `TEST_REPORT.md` in my own words
-- [ ] **Me:** write `AI_USAGE.md` from the log: tools and uses, who wrote what, one rejected AI idea, one AI mistake
+- [x] `ARCHITECTURE.md`: PDF to chunks, question to answer
+- [x] `README.md` (drafted by Claude Code at the owner's request; **Me:** read it)
+- [x] `TEST_REPORT.md` (Structure drafted by Claude Code at the owner's request; **Me:** read it, edited it where corrections needed to be made)
+- [x] `AI_USAGE.md` (structure drafted by Claude Code from the log; **Me:** check every claim is true for me, edited it wherever necessary)
 
 ### Stage 9: Final check and submit
 **Model: Sonnet 5.5**
 
-- [ ] Fresh clone, follow only the README, confirm it runs
-- [ ] No keys in any file or in git history. Also: Groq's organisation id is in git history (`notes/stage5-reruns/answer-run2.txt`, since `264d954`); decide whether to rewrite history before the first push
+- [x] Fresh clone, follow only the README, confirm it runs (10 December, Python 3.13)
+- [x] No keys in any file or in git history (checked 10 December). Also: Groq's organisation id is in git history (`notes/stage5-reruns/answer-run2.txt`, since `264d954`); decide whether to rewrite history before the first push
 - [ ] **Me:** record a 3 to 5 minute video: run it, explain choices, show one table, one figure, one calculation question
 - [ ] **Me:** make the repo public; open both links in a private window
 - [ ] **Me:** email info@nidusjob.com, subject `AI_Intern_Assessment_Jawad Adit Chowdhury`, with both links
@@ -147,4 +147,4 @@
 **Model: Sonnet 5.5**
 
 - [ ] Docker
-- [ ] Simple web page that shows the matching table or figure beside the answer
+- [x] Simple web page that shows the matching table or figure beside the answer (`app/web.py`, `app/static/index.html`)

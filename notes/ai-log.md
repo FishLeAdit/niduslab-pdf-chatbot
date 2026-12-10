@@ -332,3 +332,36 @@ What Claude Code wrote, for the owner's three chosen fixes:
 Run 2 (12 questions of the test set) and `fixcheck1` (3 new), about 60,000 tokens: figure-4, calc-5 and premise-4 fixed; the 6 regression questions still pass; the 3 new false-premise questions corrected. The "because" rule did not work: table-4 gave the same sentence, and fresh-premise-3 made a new unsupported "because" link. Kept, since the other results were measured with it; recorded as a known weak point. premise-1 and premise-2 unchanged in substance (partly correct).
 
 Mistakes by Claude Code: the "because" rule, proposed as the fix for mistake 1, did not change the answer at all. Found by run 2.
+
+## Stage 8: documents (Thursday evening, 10 December, Claude Code, Opus 5.5)
+
+The owner decided to submit tonight and asked Claude Code to write `README.md`, `TEST_REPORT.md` and `AI_USAGE.md` as well as `ARCHITECTURE.md`. `CLAUDE.md` and the task's tips ask for the README and test report in the owner's own words; Claude Code pointed this out, and `AI_USAGE.md` says plainly that Claude Code drafted all four.
+
+What Claude Code wrote:
+- `ARCHITECTURE.md`: the two paths (PDF to chunks, question to answer) as text diagrams, and the error replies.
+- `README.md`: run steps, settings, the choices for tables, figures, maths, chunks, search and refusing, and the weak points from the notes and the test runs.
+- `TEST_REPORT.md`: run 1 by kind with the owner's judgements (25 correct, 2 partly correct, 1 invented link, 1 wrong, 2 no answer), every question with its expected answer and result (generated from the saved runs), Mr. X's four, the four mistakes with causes and fixes, run 2.
+- `AI_USAGE.md`, from this log, in the owner's voice.
+- `.env.example`: removed `PDF_PATH`, which no code reads (the extractor uses `data/Machine_Learning_Essentials.pdf` or `--pdf`).
+
+Mistakes by Claude Code:
+- Told the owner earlier that run 1 had "26 fully correct". It was 25: the 26 automatic passes include table-4, which the owner counted as a mistake. Found while building the report's table; corrected in the report and told to the owner.
+- The first `AI_USAGE.md` draft said the owner wrote five input-rule questions (the log says four), and illustrated the rejected idea with a question that has numbers, which the proposed rule did not cover. Found by checking the draft against this log; both fixed.
+
+Stage 9 checks done: no API keys in any file or in git history; `.env` never committed.
+
+Stage 9, fresh clone (Thursday evening): cloned the repo into a temporary folder, added the uncommitted documents, and followed only the README on Python 3.13: install about 5 minutes; extract, chunk and index 35 seconds in all (283 blocks, 268 chunks, 274 vectors; `chunks.json` identical to the working copy); 269 tests pass; the server answered "Which algorithms are slow to scale to big data?" with Table A.1.1, page 47, and refused an empty question with 422. Not exercised: the first-time download of the embedding model (already in this machine's cache). README now says Python 3.13 (only version tried) and gives the install time.
+
+Mistake by Claude Code: the first command to stop the test server included `taskkill /IM python.exe`, which would have killed every Python process on the owner's machine. Blocked by Claude Code's permission check before it ran; redone with the server as its own background task, stopped on its own.
+
+## Bonus: web page (Thursday evening, 10 December, Claude Code, Opus 5.5)
+
+The owner asked for the simple web page before the video; Claude Code advised skipping Docker (large image, book must be mounted, engine may not be running), and the owner did not ask for it.
+
+What Claude Code wrote:
+- `app/web.py`: `GET /` (the page), `GET /item?label=...` (a table as rows and columns, or a figure's caption and image link, looked up in the chunks), and `GET /figures/...` (the crops from `data/figures/`). `POST /ask` unchanged.
+- `app/static/index.html`: plain HTML and JavaScript; shows the answer, its sources, and each table or figure used beside it. All book and LLM text is inserted as text, never as HTML. No example questions on the page (`CLAUDE.md`: no test questions in the app).
+- `tests/test_web.py`: 10 tests (the parser on three table layouts, the page, table and figure items, a missing crop, unknown labels, path traversal blocked, `/ask` unchanged). 279 tests pass.
+- Checked the table parser on all 15 real tables: no ragged rows or empty cells.
+
+Live check (real index, Groq): the page loads; the loan-tree and big-data questions answered correctly; `/item` returned Figure 7.1.1 with its PNG (25 KB) and Table A.1.1 as rows and columns. The page's look was not checked by Claude Code (no browser); left running for the owner to view.
