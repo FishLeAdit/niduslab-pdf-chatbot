@@ -308,3 +308,27 @@ Possible overreach, for the owner to judge: table-4 says tanh is used in recurre
 
 Owner's own work (Wednesday evening): checked the 31 expected answers in `tests/test_set.json` against the PDF and changed none. This keeps the borderline expectations as Claude Code wrote them: calc-4 (F1 from "harmonic mean") and calc-5 (Bayes with the medical example's steps) must be computed; none-2 (AdaBoost) and none-4 (GRU gates) must be refused; premise-1 (ridge) may be "answered" or "false premise".
 The owner decided table-4 counts as a mistake (now mistake 1 in `notes/test-runs/mistakes.md`, written before any fix), and chose to run the remaining 21 questions on Thursday morning rather than overnight.
+
+## Stage 7: run 1 finished (Thursday, 10 December, Claude Code, Opus 5.5)
+
+Asked the remaining 21 questions (the owner said to go ahead). Run 1 overall: 26 of 31 pass the runner's checks; 2 failed with LLM errors (figure-4, calc-5) and 3 failed checks (premise-1, premise-2, premise-4). Mr. X's four: table, figure and calculation correct; the ridge answer is correct but does not mention lasso. All 5 "not in the book" questions refused, all 6 figure questions that reached the LLM correct. Every failure is written up in `notes/test-runs/mistakes.md` before any fix: premise-4 accepted a false premise against Table 3.5.1; figure-4's prompt (11 figure chunks) exceeded Groq's 8,000 tokens-per-minute cap for one request (HTTP 413); calc-5's reply wrapped one value in an extra object, reproduced with one more call. Read Groq's structured-outputs docs: strict schema mode is supported for `openai/gpt-oss-120b`.
+
+Mistakes by Claude Code:
+- The runner saved Groq's raw error text, which names the account's organisation id, into `run1.json` and `run1.md` (not committed). `app/main.py` already keeps that text from users; the runner did not. Found while reading the run's output. Now removed from saved errors (`redact()`, with a test) and from both files.
+- The same id had been in `notes/stage5-reruns/answer-run2.txt` since commit `264d954` (Stage 5). Redacted in the working copy; it is still in git history. The repo has no remote yet, so nothing was published.
+- Predicted calc-4 (F1) would be refused for its untraced 2; it passed, because "the two" in Table 5.3.2 counts as 2.
+
+Owner's decisions (Thursday morning, 10 December): try all three proposed fixes (strict schema mode for mistake 4, a size limit on excerpts for mistake 3, one prompt change for mistakes 2 and 1). premise-1 and premise-2 count as partly correct: a separate category in the report, not among the mistakes and not passes. The owner asked how they could count as mistakes before deciding.
+
+## Stage 7: fixes and run 2 (Thursday, 10 December, Claude Code, Opus 5.5)
+
+What Claude Code wrote, for the owner's three chosen fixes:
+- `app/llm.py`: strict schema mode on Groq for `openai/gpt-oss-20b` and `-120b` (`_strict_schema()` turns the Gemini-style schema into strict JSON Schema: every field required, no extra fields, "nullable" as "or null"); other Groq models keep JSON mode. A new `PromptTooLarge` error for HTTP 413, not retried.
+- `app/main.py`: a too-large prompt gives 502 "Please ask a narrower question", not "try again".
+- `app/answer.py`: `fit_limit()`, a 16,000-character limit on excerpts (chosen by measuring all 92 questions in `tests/`, about 4 characters a token); rule 1 (no "because"/"so"/"therefore" unless the book gives the reason) and rule 3 (check the question's claims against every excerpt, table cells included).
+- 7 new tests (strict schema, 413, size limit, API message). 269 tests pass.
+- `tests/fix_check.json`: 3 new false-premise questions, written before the run, to check the prompt fix is not tuned to premise-4.
+
+Run 2 (12 questions of the test set) and `fixcheck1` (3 new), about 60,000 tokens: figure-4, calc-5 and premise-4 fixed; the 6 regression questions still pass; the 3 new false-premise questions corrected. The "because" rule did not work: table-4 gave the same sentence, and fresh-premise-3 made a new unsupported "because" link. Kept, since the other results were measured with it; recorded as a known weak point. premise-1 and premise-2 unchanged in substance (partly correct).
+
+Mistakes by Claude Code: the "because" rule, proposed as the fix for mistake 1, did not change the answer at all. Found by run 2.

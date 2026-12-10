@@ -32,6 +32,10 @@ MAX_TOKENS = 8192  # also covers the model's hidden "thinking", so keep it gener
 # but not exactly). Gemini is left at its default of 1.0: Google's Gemini 3 guide
 # warns that a lower temperature can cause looping or worse reasoning.
 GROQ_TEMPERATURE = 0
+# Groq models that support strict structured outputs (constrained decoding): the reply
+# cannot break the schema. Listed in Groq's structured-outputs docs (read 10 December
+# 2026). Other Groq models fall back to JSON mode, which only promises valid JSON.
+GROQ_STRICT_MODELS = ("openai/gpt-oss-20b", "openai/gpt-oss-120b")
 
 
 class LLMError(Exception):
@@ -45,6 +49,10 @@ class RateLimited(LLMError):
     def __init__(self, message: str, retry_after: float | None = None):
         super().__init__(message)
         self.retry_after = retry_after
+
+
+class PromptTooLarge(LLMError):
+    """The provider refused the prompt as too large (HTTP 413). Asking again cannot help."""
 
 
 @dataclass
@@ -95,15 +103,37 @@ def _standard_schema(schema):
     return schema
 
 
+def _strict_schema(schema: dict) -> dict:
+    """Gemini's schema style as the JSON Schema that strict mode needs: every object
+    lists all its properties as required and allows no others, and a "nullable" field
+    becomes "this or null"."""
+    schema = dict(schema)
+    nullable = schema.pop("nullable", False)
+    if isinstance(schema.get("type"), str):
+        schema["type"] = schema["type"].lower()
+    if "properties" in schema:
+        schema["properties"] = {k: _strict_schema(v) for k, v in schema["properties"].items()}
+        schema["required"] = list(schema["properties"])
+        schema["additionalProperties"] = False
+    if "items" in schema:
+        schema["items"] = _strict_schema(schema["items"])
+    return {"anyOf": [schema, {"type": "null"}]} if nullable else schema
+
+
 def _groq_request(settings: Settings, prompt: str, image_png: bytes | None,
                   json_schema: dict | None) -> tuple[str, dict, dict]:
     if image_png is not None:
         raise LLMError("Images are only sent to Gemini. Set LLM_PROVIDER=gemini to describe figures.")
     body: dict = {"model": settings.model, "max_completion_tokens": MAX_TOKENS,
                   "temperature": GROQ_TEMPERATURE}
-    if json_schema is not None:
-        # JSON mode works on every Groq model (the stricter schema mode only on some),
-        # so the shape is stated in the prompt and the caller checks the reply.
+    if json_schema is not None and settings.model in GROQ_STRICT_MODELS:
+        # Groq constrains the reply to the schema, so it is not repeated in the prompt.
+        # The caller still checks the reply.
+        body["response_format"] = {"type": "json_schema", "json_schema": {
+            "name": "reply", "strict": True, "schema": _strict_schema(json_schema)}}
+    elif json_schema is not None:
+        # JSON mode works on every Groq model but only promises valid JSON, so the
+        # shape is stated in the prompt and the caller checks the reply.
         prompt += ("\n\nReply with one JSON object that follows this JSON Schema:\n"
                    + json.dumps(_standard_schema(json_schema)))
         body["response_format"] = {"type": "json_object"}
@@ -206,6 +236,8 @@ def generate(prompt: str, image_png: bytes | None = None, *, json_schema: dict |
         message = f"{settings.provider} {settings.model}: {failure}"
         if resp is not None and resp.status_code == 429:
             raise RateLimited(message, asked)
+        if resp is not None and resp.status_code == 413:
+            raise PromptTooLarge(message)
         raise LLMError(message)
     finally:
         if own_client:

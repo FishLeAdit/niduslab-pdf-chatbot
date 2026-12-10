@@ -129,6 +129,31 @@ def test_fifteen_chunks_are_requested_and_all_appear_in_the_prompt():
     assert prompt.rstrip().endswith("Is ridge sparse?\n\nReply with JSON only.")
 
 
+def long_chunk(id_, chars):
+    return chunk(id_, "figure", f"Figure {id_}", text="x" * chars)
+
+
+def test_chunks_over_the_size_limit_are_dropped_from_the_bottom():
+    chunks = [long_chunk(f"c{i:03}", 4000) for i in range(1, 7)]  # about 24,000 characters
+    kept = A.fit_limit(chunks)
+    assert [c["id"] for c in kept] == ["c001", "c002", "c003"]
+    assert sum(len(A._excerpt(c)) + 2 for c in kept) <= A.MAX_EXCERPT_CHARS
+
+
+def test_the_size_limit_keeps_the_best_chunk_and_the_added_section_formulas():
+    best = [long_chunk("c001", 20_000), long_chunk("c002", 100)]
+    formula = chunk("c047", "formula", "Equation 2.2.1", 11)  # added after the k best
+    assert [c["id"] for c in A.fit_limit(best + [formula], k=2)] == ["c001", "c047"]
+
+
+def test_chunks_within_the_limit_are_all_sent_and_the_prompt_shows_only_those():
+    assert A.fit_limit(CHUNKS) == CHUNKS
+    retriever, llm = FakeRetriever([long_chunk(f"c{i:03}", 6000) for i in range(1, 5)]), fake_llm()
+    A.answer("q", retriever, llm)
+    prompt = llm.calls[0]["prompt"]
+    assert "[c002]" in prompt and "[c003]" not in prompt
+
+
 def test_json_mode_is_sent_to_gemini():
     class Client:
         def post(self, url, headers, json):

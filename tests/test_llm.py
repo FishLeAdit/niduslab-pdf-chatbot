@@ -31,7 +31,38 @@ def groq_reply(text, reason="stop"):
                                                   "message": {"content": text}}]})
 
 
+def test_groq_strict_models_get_the_schema_enforced_not_written_in_the_prompt():
+    strict = Settings("q-key", "openai/gpt-oss-120b", "groq")
+    _, sent, _ = run(strict, [groq_reply('{"status": "a"}')], json_schema=SCHEMA)
+    body = json.loads(sent[0].content)
+    assert body["response_format"] == {"type": "json_schema", "json_schema": {
+        "name": "reply", "strict": True, "schema": {
+            "type": "object", "properties": {"status": {"type": "string", "enum": ["a", "b"]}},
+            "required": ["status"], "additionalProperties": False}}}
+    assert body["messages"] == [{"role": "user", "content": "hi"}]
+
+
+def test_strict_schema_requires_every_field_and_turns_nullable_into_or_null():
+    from app.answer import REPLY_SCHEMA
+    schema = llm._strict_schema(REPLY_SCHEMA)
+    assert schema["required"] == ["status", "answer", "used_chunk_ids", "calculation"]
+    calc, null = schema["properties"]["calculation"]["anyOf"]
+    assert null == {"type": "null"} and calc["additionalProperties"] is False
+    value = calc["properties"]["values"]["items"]
+    assert value["required"] == ["name", "meaning", "role", "value"]
+    assert value["additionalProperties"] is False
+    assert value["properties"]["value"] == {"anyOf": [{"type": "number"}, {"type": "null"}]}
+    assert "nullable" not in json.dumps(schema) and '"OBJECT"' not in json.dumps(schema)
+
+
+def test_a_prompt_refused_as_too_large_is_not_retried():
+    too_big = httpx.Response(413, json={"error": {"message": "Request too large"}})
+    with pytest.raises(llm.PromptTooLarge, match="HTTP 413"):
+        _, sent, waits = run(GROQ, [too_big])
+
+
 def test_groq_request_uses_json_mode_and_states_the_schema():
+    # Models without strict structured outputs (here "q-model") fall back to JSON mode.
     text, sent, _ = run(GROQ, [groq_reply('{"status": "a"}')], json_schema=SCHEMA)
     assert text == '{"status": "a"}'
     request = sent[0]

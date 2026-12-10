@@ -117,10 +117,12 @@
 - [x] At least 20 questions with correct answers, at least 4 each: text, tables, figures, calculations, not in the book
 - [x] Add some false-premise and reworded questions
 - [x] **Me:** verify every expected answer in the PDF
-- [ ] **Thursday morning, first:** finish run 1 with `python -m tests.run_test_set --name run1` (21 of 31 questions left, about 86,000 Groq tokens; add `--wait` to wait out the limit)
-- [ ] Run Mr. X's four questions (page 1 of the task) (1 of 4 done: the table question)
+- [x] Finish run 1: 26 of 31 pass the automatic checks (`notes/test-runs/run1.md`)
+- [x] Run Mr. X's four questions (page 1 of the task): table, figure, calculation right; ridge right but does not mention lasso
 - [x] Script that records answers, sources and pass or fail (`tests/run_test_set.py`)
-- [ ] Record at least 3 real mistakes and why each happened (note them before fixing): 1 so far, in `notes/test-runs/mistakes.md`
+- [x] Record at least 3 real mistakes and why each happened (note them before fixing): 4, in `notes/test-runs/mistakes.md`
+- [x] **Me:** decide which mistakes to fix (all three), and whether premise-1 and premise-2 count as mistakes (partly correct)
+- [x] Fix, then rerun only the failed questions: 3 of 4 mistakes fixed in run 2 (`notes/test-runs/run2.md`, `fixcheck1.md`); the "because" link (table-4) is not
 
 ### Stage 8: Documents
 **Model: Sonnet 5.5**
@@ -134,7 +136,7 @@
 **Model: Sonnet 5.5**
 
 - [ ] Fresh clone, follow only the README, confirm it runs
-- [ ] No keys in any file or in git history
+- [ ] No keys in any file or in git history. Also: Groq's organisation id is in git history (`notes/stage5-reruns/answer-run2.txt`, since `264d954`); decide whether to rewrite history before the first push
 - [ ] **Me:** record a 3 to 5 minute video: run it, explain choices, show one table, one figure, one calculation question
 - [ ] **Me:** make the repo public; open both links in a private window
 - [ ] **Me:** email info@nidusjob.com, subject `AI_Intern_Assessment_Jawad Adit Chowdhury`, with both links

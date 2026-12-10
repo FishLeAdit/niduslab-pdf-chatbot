@@ -1,0 +1,526 @@
+{
+ "name": "run2",
+ "model": "groq openai/gpt-oss-120b",
+ "commit": "cce084d (with uncommitted changes to app/ or ingest/)",
+ "results": {
+  "table-4": {
+   "id": "table-4",
+   "asked": "2026-12-10T11:30:32",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "The tanh activation function outputs values from –1 to 1, and it is commonly used in recurrent neural networks because its output is centred on zero.",
+   "sources": [
+    {
+     "section": "8.2 Activation Functions",
+     "page": 40,
+     "type": "table",
+     "label": "Table 8.2.1"
+    },
+    {
+     "section": "8.2 Activation Functions",
+     "page": 39,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "used_ids": [
+    "c217",
+    "c215"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "Table 8.2.1 at rank 2 of 15",
+   "retrieved": [
+    "c215 p39 text",
+    "c217 p40 Table 8.2.1",
+    "c159 p30 Table 6.1.1",
+    "c183 p34 Figure 7.1.2",
+    "c216 p39 Figure 8.2.1",
+    "c144 p27 Figure 5.3.1",
+    "c260 p46 Table 9.3.1",
+    "c138 p26 Table 5.3.2",
+    "c053 p12 Figure 2.2.1",
+    "c121 p24 text",
+    "c207 p38 text",
+    "c011 p5 text",
+    "c061 p13 Figure 2.3.1",
+    "c214 p39 text",
+    "c110 p22 text"
+   ],
+   "seconds": 1.7
+  },
+  "figure-1": {
+   "id": "figure-1",
+   "asked": "2026-12-10T11:30:34",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "According to the decision tree, an applicant with income above 40 k and a debt‑ratio of 0.5 follows the path Income yes → Debt‑ratio yes, which leads to the leaf node “Reject”.",
+   "sources": [
+    {
+     "section": "7.1 Decision Trees",
+     "page": 33,
+     "type": "figure",
+     "label": "Figure 7.1.1"
+    }
+   ],
+   "used_ids": [
+    "c177"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "Figure 7.1.1 at rank 1 of 15",
+   "retrieved": [
+    "c177 p33 Figure 7.1.1",
+    "c161 p30 text",
+    "c175 p33 text",
+    "c108 p21 text",
+    "c178 p33 text",
+    "c176 p33 text",
+    "c182 p34 text",
+    "c184 p34 text",
+    "c183 p34 Figure 7.1.2",
+    "c144 p27 Figure 5.3.1",
+    "c244 p44 text",
+    "c081 p17 Figure 3.3.1",
+    "c263 p47 Table A.1.1",
+    "c141 p26 text",
+    "c104 p21 Figure 4.1.1"
+   ],
+   "seconds": 25.2
+  },
+  "figure-4": {
+   "id": "figure-4",
+   "asked": "2026-12-10T11:30:59",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "The misclassification impurity reaches a maximum of 0.5 at a class‑1 proportion of 0.5.",
+   "sources": [
+    {
+     "section": "7.1 Decision Trees",
+     "page": 34,
+     "type": "figure",
+     "label": "Figure 7.1.2"
+    }
+   ],
+   "used_ids": [
+    "c183"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "Figure 7.1.2 at rank 1 of 9",
+   "retrieved": [
+    "c183 p34 Figure 7.1.2",
+    "c179 p33 text",
+    "c053 p12 Figure 2.2.1",
+    "c144 p27 Figure 5.3.1",
+    "c254 p45 Figure 9.3.1",
+    "c081 p17 Figure 3.3.1",
+    "c138 p26 Table 5.3.2",
+    "c104 p21 Figure 4.1.1",
+    "c061 p13 Figure 2.3.1"
+   ],
+   "seconds": 45.7
+  },
+  "figure-6": {
+   "id": "figure-6",
+   "asked": "2026-12-10T11:31:45",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "The irreducible noise remains roughly constant at an error level of about 0.08.",
+   "sources": [
+    {
+     "section": "3.4 The Bias–Variance Trade-off",
+     "page": 18,
+     "type": "figure",
+     "label": "Figure 3.4.1"
+    }
+   ],
+   "used_ids": [
+    "c087"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "Figure 3.4.1 at rank 1 of 10",
+   "retrieved": [
+    "c087 p18 Figure 3.4.1",
+    "c084 p17 text",
+    "c053 p12 Figure 2.2.1",
+    "c081 p17 Figure 3.3.1",
+    "c254 p45 Figure 9.3.1",
+    "c183 p34 Figure 7.1.2",
+    "c082 p17 text",
+    "c253 p45 text",
+    "c148 p27 Figure 5.5.1",
+    "c061 p13 Figure 2.3.1"
+   ],
+   "seconds": 43.8
+  },
+  "calc-1": {
+   "id": "calc-1",
+   "asked": "2026-12-10T11:32:29",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "We apply the linear regression model from the book (intercept 40, weight 2.1 per m², weight −1.5 per year) to the given house.\n\nFormula: predicted price = intercept + weight_area × area + weight_age × age\nValues:\n- intercept = 40 (model intercept; from the book)\n- weight_age = −1.5 (weight for age (thousand dollars per year); from the book)\n- age = 5 (age in years; from your question)\n- weight_area = 2.1 (weight for area (thousand dollars per square metre); from the book)\n- area = 70 (area in square metres; from your question)\nWorking: 40 + 2.1 × 70 + (−1.5) × 5 = 179.5\nResult: predicted price = 179.5 thousand dollars",
+   "sources": [
+    {
+     "section": "3.2 Fitting by Least Squares",
+     "page": 16,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "used_ids": [
+    "c075"
+   ],
+   "note": "",
+   "calc": "computed",
+   "search": "a chunk on page [16] at rank 1 of 15",
+   "retrieved": [
+    "c075 p16 text",
+    "c012 p6 Table 1.2.1",
+    "c222 p40 text",
+    "c108 p21 text",
+    "c161 p30 text",
+    "c248 p44 text",
+    "c003 p2 text",
+    "c011 p5 text",
+    "c126 p25 Figure 5.2.1",
+    "c247 p44 text",
+    "c112 p22 text",
+    "c119 p24 text",
+    "c033 p8 text",
+    "c264 p47 text",
+    "c007 p5 text"
+   ],
+   "seconds": 29.6
+  },
+  "calc-5": {
+   "id": "calc-5",
+   "asked": "2026-12-10T11:32:58",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "Using Bayes’ theorem (Equation 2.2.1), the probability that a person who tests positive actually has the condition is given by the posterior probability formula.\n\nFormula: posterior probability = sensitivity × prevalence / (sensitivity × prevalence + false_positive_rate × (1 − prevalence))\nValues:\n- sensitivity = 0.9 (test sensitivity (true positive rate); from your question)\n- prevalence = 0.05 (prevalence of condition; from your question)\n- false_positive_rate = 0.1 (false positive rate of test; from your question)\nWorking: 0.9 × 0.05 / (0.9 × 0.05 + 0.1 × (1 − 0.05)) = 0.321429\nResult: posterior probability = 0.321429",
+   "sources": [
+    {
+     "section": "2.2 Probability and Uncertainty",
+     "page": 11,
+     "type": "formula",
+     "label": ""
+    },
+    {
+     "section": "2.2 Probability and Uncertainty",
+     "page": 11,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "used_ids": [
+    "c047",
+    "c048"
+   ],
+   "note": "",
+   "calc": "computed",
+   "search": "a chunk on page [11] at rank 1 of 15",
+   "retrieved": [
+    "c048 p11 text",
+    "c139 p26 text",
+    "c045 p11 text",
+    "c106 p21 text",
+    "c102 p20 text",
+    "c166 p31 text",
+    "c046 p11 text",
+    "c144 p27 Figure 5.3.1",
+    "c141 p26 text",
+    "c135 p26 text",
+    "c134 p26 text",
+    "c101 p20 text",
+    "c131 p25 text",
+    "c043 p11 text",
+    "c047 p11 Equation 2.2.1"
+   ],
+   "seconds": 29.3
+  },
+  "calc-6": {
+   "id": "calc-6",
+   "asked": "2026-12-10T11:33:28",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "The precision is computed using the book’s precision formula (TP / (TP + FP)).\n\nTo calculate this with the book's formula I also need: false positives. Your question does not give it, and I will not guess. Please ask again with the value included.",
+   "sources": [
+    {
+     "section": "5.3 Measuring Classification Performance",
+     "page": 26,
+     "type": "table",
+     "label": "Table 5.3.2"
+    },
+    {
+     "section": "5.3 Measuring Classification Performance",
+     "page": 26,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "used_ids": [
+    "c138",
+    "c134"
+   ],
+   "note": "",
+   "calc": "missing_input missing: ['FP']",
+   "search": "a chunk on page [26] at rank 1 of 15",
+   "retrieved": [
+    "c138 p26 Table 5.3.2",
+    "c134 p26 text",
+    "c075 p16 text",
+    "c139 p26 text",
+    "c137 p26 text",
+    "c002 p2 text",
+    "c144 p27 Figure 5.3.1",
+    "c003 p2 text",
+    "c041 p10 text",
+    "c132 p25 Table 5.3.1",
+    "c131 p25 text",
+    "c071 p15 text",
+    "c036 p10 text",
+    "c268 p48 text",
+    "c081 p17 Figure 3.3.1"
+   ],
+   "seconds": 38.1
+  },
+  "none-2": {
+   "id": "none-2",
+   "asked": "2026-12-10T11:34:06",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "not_in_book",
+   "answer": "The book does not cover this, so I can't answer it from the book.",
+   "sources": [],
+   "used_ids": [],
+   "note": "",
+   "calc": "",
+   "search": "",
+   "retrieved": [
+    "c190 p35 text",
+    "c197 p35 text",
+    "c222 p40 text",
+    "c154 p29 text",
+    "c199 p36 text",
+    "c214 p39 text",
+    "c196 p35 text",
+    "c089 p18 text",
+    "c179 p33 text",
+    "c105 p21 text",
+    "c065 p14 text",
+    "c192 p35 Table 7.2.1",
+    "c186 p34 text",
+    "c115 p22 Table 4.4.1",
+    "c148 p27 Figure 5.5.1"
+   ],
+   "seconds": 23.1
+  },
+  "premise-1": {
+   "id": "premise-1",
+   "asked": "2026-12-10T11:34:29",
+   "verdict": "FAIL",
+   "problems": [
+    "answer lacks 'lasso'"
+   ],
+   "status": "answered",
+   "answer": "No, ridge regression does not set any weights exactly to zero; it only shrinks them toward zero.",
+   "sources": [
+    {
+     "section": "3.5 Regularisation",
+     "page": 17,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "3.5 Regularisation",
+     "page": 18,
+     "type": "table",
+     "label": "Table 3.5.1"
+    }
+   ],
+   "used_ids": [
+    "c086",
+    "c090"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "Table 3.5.1 at rank 2 of 15",
+   "retrieved": [
+    "c086 p17 text",
+    "c090 p18 Table 3.5.1",
+    "c088 p18 text",
+    "c095 p19 text",
+    "c089 p18 text",
+    "c100 p20 Equation 4.1.1",
+    "c092 p18 text",
+    "c094 p19 text",
+    "c081 p17 Figure 3.3.1",
+    "c107 p21 text",
+    "c202 p36 text",
+    "c069 p15 text",
+    "c223 p40 text",
+    "c214 p39 text",
+    "c117 p23 text"
+   ],
+   "seconds": 18.7
+  },
+  "premise-2": {
+   "id": "premise-2",
+   "asked": "2026-12-10T11:34:48",
+   "verdict": "FAIL",
+   "problems": [
+    "answer lacks 'predict'"
+   ],
+   "status": "false_premise",
+   "answer": "The premise that k‑NN takes a long time to train is incorrect. According to the book, k‑NN is an instance‑based (lazy) learner that does essentially no work during training beyond storing the training examples, so its training effort is negligible.",
+   "sources": [
+    {
+     "section": "6.1 k-Nearest Neighbours",
+     "page": 29,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "6.2 Naïve Bayes",
+     "page": 31,
+     "type": "table",
+     "label": "Table 6.2.1"
+    },
+    {
+     "section": "6 Nearest Neighbours and Naïve Bayes",
+     "page": 31,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "6 Nearest Neighbours and Naïve Bayes",
+     "page": 32,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "used_ids": [
+    "c154",
+    "c171",
+    "c172"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "a chunk on page [29, 31] at rank 1 of 15",
+   "retrieved": [
+    "c154 p29 text",
+    "c153 p29 text",
+    "c226 p41 text",
+    "c172 p31 text",
+    "c171 p31 Table 6.2.1",
+    "c156 p29 text",
+    "c157 p29 Figure 6.1.1",
+    "c230 p41 text",
+    "c061 p13 Figure 2.3.1",
+    "c223 p40 text",
+    "c124 p24 text",
+    "c144 p27 Figure 5.3.1",
+    "c225 p41 text",
+    "c214 p39 text",
+    "c002 p2 text"
+   ],
+   "seconds": 33.9
+  },
+  "premise-3": {
+   "id": "premise-3",
+   "asked": "2026-12-10T11:35:22",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "false_premise",
+   "answer": "The premise is wrong; gradient boosting does not train its trees in parallel. According to the book, gradient boosting builds the ensemble sequentially, adding each new tree after the previous ones to correct remaining errors.",
+   "sources": [
+    {
+     "section": "7.2 Ensemble Methods",
+     "page": 35,
+     "type": "table",
+     "label": "Table 7.2.1"
+    },
+    {
+     "section": "7.2 Ensemble Methods",
+     "page": 35,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "used_ids": [
+    "c192",
+    "c191",
+    "c190"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "a chunk on page [35] at rank 1 of 15",
+   "retrieved": [
+    "c192 p35 Table 7.2.1",
+    "c191 p35 text",
+    "c203 p37 text",
+    "c190 p35 text",
+    "c174 p33 text",
+    "c062 p13 text",
+    "c056 p12 text",
+    "c059 p13 Equation 2.3.1",
+    "c063 p13 text",
+    "c226 p41 text",
+    "c065 p14 text",
+    "c061 p13 Figure 2.3.1",
+    "c028 p8 Figure 1.5.1",
+    "c182 p34 text",
+    "c154 p29 text"
+   ],
+   "seconds": 28.0
+  },
+  "premise-4": {
+   "id": "premise-4",
+   "asked": "2026-12-10T11:35:50",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "false_premise",
+   "answer": "The premise is incorrect: according to the book, ridge regression handles correlated features well, whereas lasso regression keeps one of the correlated features and drops the others.",
+   "sources": [
+    {
+     "section": "3.5 Regularisation",
+     "page": 18,
+     "type": "table",
+     "label": "Table 3.5.1"
+    }
+   ],
+   "used_ids": [
+    "c090"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "Table 3.5.1 at rank 1 of 14",
+   "retrieved": [
+    "c090 p18 Table 3.5.1",
+    "c092 p18 text",
+    "c095 p19 text",
+    "c086 p17 text",
+    "c088 p18 text",
+    "c254 p45 Figure 9.3.1",
+    "c202 p36 text",
+    "c061 p13 Figure 2.3.1",
+    "c194 p35 text",
+    "c002 p2 text",
+    "c087 p18 Figure 3.4.1",
+    "c081 p17 Figure 3.3.1",
+    "c148 p27 Figure 5.5.1",
+    "c053 p12 Figure 2.2.1"
+   ],
+   "seconds": 34.0
+  }
+ }
+}

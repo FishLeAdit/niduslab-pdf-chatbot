@@ -11,7 +11,8 @@ from fastapi.testclient import TestClient
 
 from app import answer as A
 from app import llm
-from app.main import LLM_FAILED_MESSAGE, MAX_QUESTION_CHARS, NOT_READY_MESSAGE, create_app
+from app.main import (LLM_FAILED_MESSAGE, MAX_QUESTION_CHARS, NOT_READY_MESSAGE,
+                      TOO_LARGE_MESSAGE, create_app)
 from app.retrieval import IndexNotReady, Retriever
 from tests.test_answer import FakeRetriever, chunk, fake_llm
 
@@ -101,6 +102,14 @@ def test_an_llm_error_is_a_502_without_the_providers_text():
     assert resp.status_code == 502
     assert resp.json() == {"detail": LLM_FAILED_MESSAGE}
     assert "org_123" not in resp.text
+
+
+def test_a_prompt_too_large_is_a_502_that_does_not_say_try_again():
+    too_big = llm.PromptTooLarge("groq m: HTTP 413: Request too large in org_123")
+    resp = ask(client_for(generate=raising(too_big)), {"question": "What is ridge?"})
+    assert resp.status_code == 502
+    assert resp.json() == {"detail": TOO_LARGE_MESSAGE}
+    assert "try again" not in resp.text and "org_123" not in resp.text
 
 
 def test_a_malformed_llm_reply_is_a_502():

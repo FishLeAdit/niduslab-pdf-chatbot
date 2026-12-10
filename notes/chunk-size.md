@@ -55,3 +55,7 @@ each source would cover several ideas.
 
 Other chunk sizes were not built or compared. The choice rests on the book's
 structure and the token limit, not on a measured comparison.
+
+## Update (Stage 7, 10 December): a size limit on top of the 15 chunks
+
+The ~1,700-token estimate holds for text chunks, not for figures: a figure chunk carries its full description (330 to 590 tokens). A question that pulled in 11 figures made a prompt Groq's free tier refused (over 8,000 tokens a minute; mistake 3 in `notes/test-runs/mistakes.md`). `app/answer.py` now drops the lowest-ranked chunks once the excerpts pass 16,000 characters (about 4,000 tokens at this book's ~4 characters a token). Over the 92 questions in `tests/`, the median is 8,800 characters; 7 questions are trimmed, each keeping at least 9 chunks.

@@ -9,7 +9,7 @@ HTTP errors. Every error body is {"detail": "a sentence for the user"}:
 
   422  the question is missing, not text, empty or too long
   429  the LLM provider's rate limit was hit (with a Retry-After header when known)
-  502  the LLM failed or replied in the wrong shape
+  502  the LLM failed or replied in the wrong shape, or refused the prompt as too large
   503  the chunks or the search index are missing or unreadable
 
 The provider's own error text goes to the server log, not to the user: Groq's
@@ -42,6 +42,8 @@ NOT_READY_MESSAGE = ("The book's search index is missing or unreadable, so no qu
                      "can be answered. Run python -m ingest.chunk and python -m ingest.index, "
                      "then restart the server.")
 LLM_FAILED_MESSAGE = "The language model failed to give a usable answer. Please try again."
+TOO_LARGE_MESSAGE = ("This question matched more of the book than the language model accepts "
+                     "in one request. Please ask a narrower question.")
 
 log = logging.getLogger("uvicorn.error")  # uvicorn prints this logger to the console
 
@@ -133,6 +135,9 @@ def create_app(retriever=None, generate: Callable[..., str] = llm.generate,
             log.warning("Rate limited: %s", exc)
             headers = {"Retry-After": str(math.ceil(exc.retry_after))} if exc.retry_after else None
             raise HTTPException(429, _rate_limit_message(exc.retry_after), headers=headers)
+        except llm.PromptTooLarge as exc:  # asking again would fail the same way
+            log.error("Prompt too large: %s", exc)
+            raise HTTPException(502, TOO_LARGE_MESSAGE)
         except llm.LLMError as exc:
             log.error("LLM error: %s", exc)
             raise HTTPException(502, LLM_FAILED_MESSAGE)

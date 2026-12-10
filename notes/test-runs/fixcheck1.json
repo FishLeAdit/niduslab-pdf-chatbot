@@ -1,0 +1,147 @@
+{
+ "name": "fixcheck1",
+ "model": "groq openai/gpt-oss-120b",
+ "commit": "cce084d (with uncommitted changes to app/ or ingest/)",
+ "results": {
+  "fresh-premise-1": {
+   "id": "fresh-premise-1",
+   "asked": "2026-12-10T11:36:34",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "false_premise",
+   "answer": "The premise is incorrect: the book states that random forests do not require feature scaling. Table A.1.1 lists “Needs scaling = no” for random forests, and the definition describes them as robust and needing little tuning.",
+   "sources": [
+    {
+     "section": "7.2 Ensemble Methods",
+     "page": 34,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "7.2 Ensemble Methods",
+     "page": 35,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "A.1 Algorithm Selection Guide",
+     "page": 47,
+     "type": "table",
+     "label": "Table A.1.1"
+    }
+   ],
+   "used_ids": [
+    "c188",
+    "c263"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "Table A.1.1 at rank 5 of 15",
+   "retrieved": [
+    "c188 p34 text",
+    "c203 p37 text",
+    "c174 p33 text",
+    "c160 p30 text",
+    "c263 p47 Table A.1.1",
+    "c172 p31 text",
+    "c192 p35 Table 7.2.1",
+    "c171 p31 Table 6.2.1",
+    "c002 p2 text",
+    "c143 p26 text",
+    "c189 p35 text",
+    "c095 p19 text",
+    "c124 p24 text",
+    "c224 p40 text",
+    "c184 p34 text"
+   ],
+   "seconds": 16.0
+  },
+  "fresh-premise-2": {
+   "id": "fresh-premise-2",
+   "asked": "2026-12-10T11:36:50",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "false_premise",
+   "answer": "The book states that bagging reduces variance, not bias, so the premise that it mainly reduces bias is incorrect.",
+   "sources": [
+    {
+     "section": "7.2 Ensemble Methods",
+     "page": 35,
+     "type": "table",
+     "label": "Table 7.2.1"
+    },
+    {
+     "section": "7.2 Ensemble Methods",
+     "page": 34,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "used_ids": [
+    "c192",
+    "c187"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "a chunk on page [34, 35] at rank 1 of 15",
+   "retrieved": [
+    "c192 p35 Table 7.2.1",
+    "c187 p34 text",
+    "c190 p35 text",
+    "c082 p17 text",
+    "c084 p17 text",
+    "c095 p19 text",
+    "c232 p41 text",
+    "c087 p18 Figure 3.4.1",
+    "c203 p37 text",
+    "c265 p48 text",
+    "c070 p15 Equation 3.1.1",
+    "c083 p17 text",
+    "c081 p17 Figure 3.3.1",
+    "c056 p12 text",
+    "c248 p44 text"
+   ],
+   "seconds": 28.5
+  },
+  "fresh-premise-3": {
+   "id": "fresh-premise-3",
+   "asked": "2026-12-10T11:37:19",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "false_premise",
+   "answer": "The premise is incorrect; the book states that a generative classifier can create new examples because it models how each class produces data.",
+   "sources": [
+    {
+     "section": "4.4 Generative and Discriminative Approaches",
+     "page": 22,
+     "type": "table",
+     "label": "Table 4.4.1"
+    }
+   ],
+   "used_ids": [
+    "c115"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "Table 4.4.1 at rank 1 of 15",
+   "retrieved": [
+    "c115 p22 Table 4.4.1",
+    "c114 p22 text",
+    "c190 p35 text",
+    "c107 p21 text",
+    "c202 p36 text",
+    "c186 p34 text",
+    "c164 p30 text",
+    "c113 p22 text",
+    "c029 p8 text",
+    "c154 p29 text",
+    "c002 p2 text",
+    "c097 p20 text",
+    "c116 p22 text",
+    "c016 p6 text",
+    "c257 p45 text"
+   ],
+   "seconds": 14.5
+  }
+ }
+}

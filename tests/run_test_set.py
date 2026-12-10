@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 import time
@@ -104,6 +105,15 @@ def search_found(q: dict, retrieved: list[dict]) -> str:
             else f"no chunk on page {q['pages']} among the {len(retrieved)} sent")
 
 
+# Groq's error messages name the account's organisation ("org_01..."); the saved
+# results are committed, so that id is removed, as app/main.py keeps it from users.
+ORG_ID_RE = re.compile(r"\borg_\w+")
+
+
+def redact(message: str) -> str:
+    return ORG_ID_RE.sub("org_[removed]", message)
+
+
 def ask(q: dict, retriever) -> dict:
     """Ask one question and return its record for the JSON file."""
     started = time.perf_counter()
@@ -113,7 +123,7 @@ def ask(q: dict, retriever) -> dict:
     except llm.RateLimited:
         raise  # the caller stops the run: later questions would fail the same way
     except llm.LLMError as exc:
-        return record | {"verdict": "ERROR", "problems": [f"LLM error: {exc}"],
+        return record | {"verdict": "ERROR", "problems": [f"LLM error: {redact(str(exc))}"],
                          "seconds": round(time.perf_counter() - started, 1)}
     retrieved = [retriever.chunks[i] for i in result.retrieved_ids if i in retriever.chunks]
     problems = check(q, result)

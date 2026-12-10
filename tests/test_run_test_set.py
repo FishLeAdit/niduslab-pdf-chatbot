@@ -4,7 +4,8 @@ from collections import Counter
 
 from app.answer import Result
 from app.calc import Outcome
-from tests.run_test_set import GROUPS, check, load_questions, recheck, report, search_found
+from tests.run_test_set import (GROUPS, check, load_questions, recheck, redact, report,
+                                search_found)
 
 SOURCE = {"section": "3.5 Regularisation", "page": 18, "type": "table", "label": "Table 3.5.1"}
 
@@ -65,6 +66,11 @@ def test_recheck_uses_the_saved_answer():
         "calculation computed, expected missing_input"]
     error = {"id": "x", "verdict": "ERROR", "problems": ["LLM error"]}
     assert recheck(q, error) == error
+
+
+def test_groq_organisation_id_is_removed_from_saved_errors():
+    message = "HTTP 413: Request too large in organization `org_01abcXYZ` service tier"
+    assert redact(message) == "HTTP 413: Request too large in organization `org_[removed]` service tier"
 
 
 def test_a_refusal_with_sources_fails():

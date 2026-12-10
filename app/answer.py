@@ -2,7 +2,8 @@
 
 Run:  python -m app.answer "Does ridge regression set weights to exactly zero?"
 
-1. Search returns the 15 best chunks (app/retrieval.py).
+1. Search returns the 15 best chunks (app/retrieval.py). If together they are too
+   long for the LLM provider's limit, the lowest-ranked are left out.
 2. The prompt shows them to the LLM as numbered excerpts, each under its chunk
    id, with rules: use only these, say when the book has no answer, correct a
    false assumption.
@@ -28,6 +29,15 @@ from app import llm
 
 TOP_K = 15  # chunks sent to the LLM; usually about 1,700 tokens (notes/chunk-size.md).
 # Search may add a worked example's section formula after these (app/retrieval.py).
+
+# Groq's free tier refuses a request over 8,000 tokens a minute. A question that pulls
+# in many figures (each with a long description) went over it: mistake 3 in
+# notes/test-runs/mistakes.md. The book runs about 4 characters a token, so 16,000
+# characters of excerpts is about 4,000 tokens; with the rules (about 1,000) a prompt
+# stays near 5,000, leaving room for the model's reasoning and reply. Over the 92
+# questions in tests/, the median is 8,800 characters; the limit trims 7 questions,
+# each keeping at least 9 chunks.
+MAX_EXCERPT_CHARS = 16_000
 
 ANSWERED, FALSE_PREMISE, NOT_IN_BOOK = "answered", "false_premise", "not_in_book"
 STATUSES = (ANSWERED, FALSE_PREMISE, NOT_IN_BOOK)
@@ -72,7 +82,9 @@ excerpts from it given below. They are your only source of knowledge.
 
 Rules:
 1. Use only facts stated in the excerpts. Add nothing from your own knowledge, even
-   if you are sure it is true and it would make the answer better.
+   if you are sure it is true and it would make the answer better. That includes
+   reasons: do not join two facts with "because", "so" or "therefore" unless an
+   excerpt gives that reason.
 2. If the excerpts do not answer the question, set status to "not_in_book". An
    excerpt on a nearby topic is not an answer: if the question asks about a method,
    term, setting or number that the excerpts never mention, it is not in the book.
@@ -80,9 +92,12 @@ Rules:
    have the formula, model or worked example to compute it, even though the book
    never states the result for the question's numbers, and even if a value it
    needs is missing. Handle it with rule 7.
-3. If the question assumes something that the excerpts contradict, set status to
-   "false_premise". Say plainly that the assumption is wrong, then say what the
-   book says instead.
+3. Before answering, find what the question claims or takes for granted (for
+   example, "why is A better than B at C?" takes for granted that A is better at C).
+   Check it against every excerpt, table cells included. If an excerpt says
+   otherwise, set status to "false_premise": say plainly that the assumption is
+   wrong, then say what the book says instead. Do not stretch an excerpt to fit the
+   question's claim.
 4. Otherwise set status to "answered". If the excerpts answer only part of the
    question, answer that part and say which part the book does not cover.
 5. Tables are written one row per line as "column = value". Take each value from
@@ -157,13 +172,25 @@ def _pages(chunk: dict) -> str:
     return f"page {pages[0]}" if len(pages) == 1 else f"pages {pages[0]}-{pages[-1]}"
 
 
+def _excerpt(c: dict) -> str:
+    head = " | ".join(x for x in (c["section"], _pages(c), c["type"], c["label"]) if x)
+    return f"[{c['id']}] {head}\n{c['text']}"
+
+
 def build_prompt(question: str, chunks: list[dict]) -> str:
-    excerpts = []
-    for c in chunks:
-        head = " | ".join(x for x in (c["section"], _pages(c), c["type"], c["label"]) if x)
-        excerpts.append(f"[{c['id']}] {head}\n{c['text']}")
-    return (f"{RULES}\n\nEXCERPTS\n\n" + "\n\n".join(excerpts)
+    return (f"{RULES}\n\nEXCERPTS\n\n" + "\n\n".join(_excerpt(c) for c in chunks)
             + f"\n\nQUESTION\n{question}\n\nReply with JSON only.")
+
+
+def fit_limit(chunks: list[dict], k: int = TOP_K, limit: int = MAX_EXCERPT_CHARS) -> list[dict]:
+    """Drop the lowest-ranked of the k best chunks until the excerpts fit in `limit`
+    characters. The best chunk always stays, and so do the section formulas search
+    added after the k best: a worked example cannot be computed without its formula."""
+    best, extra = list(chunks[:k]), list(chunks[k:])
+    size = lambda cs: sum(len(_excerpt(c)) + 2 for c in cs)  # +2: the blank line between
+    while len(best) > 1 and size(best + extra) > limit:
+        best.pop()
+    return best + extra
 
 
 def _is_number(x) -> bool:
@@ -224,7 +251,7 @@ def answer(question: str, retriever, generate: Callable[..., str] = llm.generate
            k: int = TOP_K) -> Result:
     """Answer from the book only. Raises ValueError for an empty question,
     llm.LLMError if the LLM fails or replies in the wrong shape."""
-    chunks = retriever.search(question, k=k)
+    chunks = fit_limit(retriever.search(question, k=k), k)
     shown = {c["id"]: c for c in chunks}
     retrieved = list(shown)
     reply = parse_reply(generate(build_prompt(question.strip(), chunks), json_schema=REPLY_SCHEMA))

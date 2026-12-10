@@ -431,6 +431,796 @@
     "c221 p40 text"
    ],
    "seconds": 13.5
+  },
+  "figure-1": {
+   "id": "figure-1",
+   "asked": "2026-12-10T10:56:15",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "According to the decision tree, with income above 40 k and a debt‑ratio of 0.5 (which is above the 0.45 threshold), the path leads to the leaf node “Reject”, so the loan would not be approved.",
+   "sources": [
+    {
+     "section": "7.1 Decision Trees",
+     "page": 33,
+     "type": "figure",
+     "label": "Figure 7.1.1"
+    }
+   ],
+   "used_ids": [
+    "c177"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "Figure 7.1.1 at rank 1 of 15",
+   "retrieved": [
+    "c177 p33 Figure 7.1.1",
+    "c161 p30 text",
+    "c175 p33 text",
+    "c108 p21 text",
+    "c178 p33 text",
+    "c176 p33 text",
+    "c182 p34 text",
+    "c184 p34 text",
+    "c183 p34 Figure 7.1.2",
+    "c144 p27 Figure 5.3.1",
+    "c244 p44 text",
+    "c081 p17 Figure 3.3.1",
+    "c263 p47 Table A.1.1",
+    "c141 p26 text",
+    "c104 p21 Figure 4.1.1"
+   ],
+   "seconds": 1.7
+  },
+  "figure-2": {
+   "id": "figure-2",
+   "asked": "2026-12-10T10:56:17",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "In round 3, the third fold (fold 3) is used as the validation fold.",
+   "sources": [
+    {
+     "section": "5.2 Cross-Validation",
+     "page": 25,
+     "type": "figure",
+     "label": "Figure 5.2.1"
+    }
+   ],
+   "used_ids": [
+    "c126"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "Figure 5.2.1 at rank 1 of 15",
+   "retrieved": [
+    "c126 p25 Figure 5.2.1",
+    "c125 p24 text",
+    "c128 p25 text",
+    "c127 p25 text",
+    "c129 p25 text",
+    "c121 p24 text",
+    "c264 p47 text",
+    "c150 p28 text",
+    "c028 p8 Figure 1.5.1",
+    "c148 p27 Figure 5.5.1",
+    "c081 p17 Figure 3.3.1",
+    "c147 p27 text",
+    "c198 p36 Figure 7.3.1",
+    "c105 p21 text",
+    "c149 p28 Table 5.5.1"
+   ],
+   "seconds": 19.1
+  },
+  "figure-3": {
+   "id": "figure-3",
+   "asked": "2026-12-10T10:56:36",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "The figure compares a learning rate of η = 0.1 with a larger learning rate of η = 0.6. With the larger rate the path zig‑zags sharply across the valley, overshooting the minimum and oscillating before eventually converging.",
+   "sources": [
+    {
+     "section": "2.3 Optimisation",
+     "page": 13,
+     "type": "figure",
+     "label": "Figure 2.3.1"
+    },
+    {
+     "section": "2.3 Optimisation",
+     "page": 13,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "used_ids": [
+    "c061",
+    "c060"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "Figure 2.3.1 at rank 1 of 15",
+   "retrieved": [
+    "c061 p13 Figure 2.3.1",
+    "c060 p13 text",
+    "c059 p13 Equation 2.3.1",
+    "c062 p13 text",
+    "c065 p14 text",
+    "c003 p2 text",
+    "c064 p13 Table 2.3.1",
+    "c002 p2 text",
+    "c192 p35 Table 7.2.1",
+    "c056 p12 text",
+    "c063 p13 text",
+    "c191 p35 text",
+    "c036 p10 text",
+    "c017 p6 text",
+    "c025 p7 text"
+   ],
+   "seconds": 26.5
+  },
+  "figure-4": {
+   "id": "figure-4",
+   "asked": "2026-12-10T10:57:02",
+   "verdict": "ERROR",
+   "problems": [
+    "LLM error: groq openai/gpt-oss-120b: HTTP 413: Request too large for model `openai/gpt-oss-120b` in organization `org_[removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8056, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/s"
+   ],
+   "seconds": 0.3
+  },
+  "figure-5": {
+   "id": "figure-5",
+   "asked": "2026-12-10T10:57:03",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "The degree‑3 polynomial provides a good fit, while the degree‑12 polynomial overfits.",
+   "sources": [
+    {
+     "section": "3.3 Flexibility, Underfitting and Overfitting",
+     "page": 17,
+     "type": "figure",
+     "label": "Figure 3.3.1"
+    }
+   ],
+   "used_ids": [
+    "c081"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "Figure 3.3.1 at rank 2 of 15",
+   "retrieved": [
+    "c078 p16 text",
+    "c081 p17 Figure 3.3.1",
+    "c067 p15 text",
+    "c080 p16 text",
+    "c095 p19 text",
+    "c025 p7 text",
+    "c090 p18 Table 3.5.1",
+    "c003 p2 text",
+    "c104 p21 Figure 4.1.1",
+    "c036 p10 text",
+    "c253 p45 text",
+    "c071 p15 text",
+    "c201 p36 Table 7.3.1",
+    "c248 p44 text",
+    "c094 p19 text"
+   ],
+   "seconds": 32.4
+  },
+  "figure-6": {
+   "id": "figure-6",
+   "asked": "2026-12-10T10:57:35",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "The irreducible noise stays roughly at an error level of about 0.08.",
+   "sources": [
+    {
+     "section": "3.4 The Bias–Variance Trade-off",
+     "page": 18,
+     "type": "figure",
+     "label": "Figure 3.4.1"
+    }
+   ],
+   "used_ids": [
+    "c087"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "Figure 3.4.1 at rank 1 of 15",
+   "retrieved": [
+    "c087 p18 Figure 3.4.1",
+    "c084 p17 text",
+    "c053 p12 Figure 2.2.1",
+    "c081 p17 Figure 3.3.1",
+    "c254 p45 Figure 9.3.1",
+    "c183 p34 Figure 7.1.2",
+    "c082 p17 text",
+    "c253 p45 text",
+    "c148 p27 Figure 5.5.1",
+    "c061 p13 Figure 2.3.1",
+    "c104 p21 Figure 4.1.1",
+    "c083 p17 text",
+    "c144 p27 Figure 5.3.1",
+    "c198 p36 Figure 7.3.1",
+    "c074 p16 Figure 3.2.1"
+   ],
+   "seconds": 57.7
+  },
+  "calc-1": {
+   "id": "calc-1",
+   "asked": "2026-12-10T10:58:33",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "Using the fitted linear model (intercept = 40, area weight = 2.1, age weight = ‑1.5), the predicted price is computed as 40 + 2.1 × area ‑ 1.5 × age (in thousands of dollars).\n\nFormula: predicted price = 40 + 2.1 × area − 1.5 × age\nValues:\n- age = 5 (house age in years; from your question)\n- area = 70 (house area in square metres; from your question)\nWorking: 40 + 2.1 × 70 − 1.5 × 5 = 179.5\nResult: predicted price = 179.5 thousand dollars",
+   "sources": [
+    {
+     "section": "3.2 Fitting by Least Squares",
+     "page": 16,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "used_ids": [
+    "c075"
+   ],
+   "note": "",
+   "calc": "computed",
+   "search": "a chunk on page [16] at rank 1 of 15",
+   "retrieved": [
+    "c075 p16 text",
+    "c012 p6 Table 1.2.1",
+    "c222 p40 text",
+    "c108 p21 text",
+    "c161 p30 text",
+    "c248 p44 text",
+    "c003 p2 text",
+    "c011 p5 text",
+    "c126 p25 Figure 5.2.1",
+    "c247 p44 text",
+    "c112 p22 text",
+    "c119 p24 text",
+    "c033 p8 text",
+    "c264 p47 text",
+    "c007 p5 text"
+   ],
+   "seconds": 21.6
+  },
+  "calc-2": {
+   "id": "calc-2",
+   "asked": "2026-12-10T10:58:55",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "The accuracy is computed using the formula Accuracy = (TP + TN) / (TP + TN + FP + FN).\n\nFormula: accuracy = (TP + TN) / (TP + TN + FP + FN)\nValues:\n- TP = 30 (true positives; from your question)\n- TN = 50 (true negatives; from your question)\n- FN = 10 (false negatives; from your question)\n- FP = 10 (false positives; from your question)\nWorking: (30 + 50) / (30 + 50 + 10 + 10) = 0.8\nResult: accuracy = 0.8",
+   "sources": [
+    {
+     "section": "5.3 Measuring Classification Performance",
+     "page": 26,
+     "type": "table",
+     "label": "Table 5.3.2"
+    }
+   ],
+   "used_ids": [
+    "c138"
+   ],
+   "note": "",
+   "calc": "computed",
+   "search": "a chunk on page [26] at rank 3 of 16",
+   "retrieved": [
+    "c131 p25 text",
+    "c132 p25 Table 5.3.1",
+    "c140 p26 text",
+    "c106 p21 text",
+    "c138 p26 Table 5.3.2",
+    "c139 p26 text",
+    "c144 p27 Figure 5.3.1",
+    "c102 p20 text",
+    "c133 p25 text",
+    "c048 p11 text",
+    "c130 p25 text",
+    "c098 p20 text",
+    "c164 p30 text",
+    "c194 p35 text",
+    "c190 p35 text",
+    "c047 p11 Equation 2.2.1"
+   ],
+   "seconds": 30.1
+  },
+  "calc-3": {
+   "id": "calc-3",
+   "asked": "2026-12-10T10:59:25",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "The sigmoid output is computed with the formula 1 / (1 + e^(−z)) using the score z = -1.\n\nFormula: sigmoid output = 1 / (1 + exp(−z))\nValues:\n- z = −1 (score; from your question)\nWorking: 1 / (1 + exp(−(−1))) = 0.268941\nResult: sigmoid output = 0.268941",
+   "sources": [
+    {
+     "section": "4.1 Logistic Regression",
+     "page": 20,
+     "type": "formula",
+     "label": ""
+    }
+   ],
+   "used_ids": [
+    "c100"
+   ],
+   "note": "",
+   "calc": "computed",
+   "search": "a chunk on page [20] at rank 1 of 15",
+   "retrieved": [
+    "c100 p20 Equation 4.1.1",
+    "c217 p40 Table 8.2.1",
+    "c215 p39 text",
+    "c137 p26 text",
+    "c104 p21 Figure 4.1.1",
+    "c099 p20 text",
+    "c109 p21 text",
+    "c126 p25 Figure 5.2.1",
+    "c216 p39 Figure 8.2.1",
+    "c117 p23 text",
+    "c198 p36 Figure 7.3.1",
+    "c055 p12 text",
+    "c138 p26 Table 5.3.2",
+    "c003 p2 text",
+    "c183 p34 Figure 7.1.2"
+   ],
+   "seconds": 44.0
+  },
+  "calc-4": {
+   "id": "calc-4",
+   "asked": "2026-12-10T11:00:09",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "The F1 score is computed as the harmonic mean of precision and recall, using the harmonic‑mean formula.\n\nFormula: F1 score = 2 × precision × recall / (precision + recall)\nValues:\n- recall = 0.9 (recall; from your question)\n- precision = 0.6 (precision; from your question)\nWorking: 2 × 0.6 × 0.9 / (0.6 + 0.9) = 0.72\nResult: F1 score = 0.72",
+   "sources": [
+    {
+     "section": "5.3 Measuring Classification Performance",
+     "page": 26,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "5.3 Measuring Classification Performance",
+     "page": 26,
+     "type": "table",
+     "label": "Table 5.3.2"
+    }
+   ],
+   "used_ids": [
+    "c137",
+    "c138"
+   ],
+   "note": "",
+   "calc": "computed",
+   "search": "a chunk on page [26] at rank 1 of 15",
+   "retrieved": [
+    "c137 p26 text",
+    "c139 p26 text",
+    "c138 p26 Table 5.3.2",
+    "c135 p26 text",
+    "c134 p26 text",
+    "c150 p28 text",
+    "c007 p5 text",
+    "c069 p15 text",
+    "c141 p26 text",
+    "c144 p27 Figure 5.3.1",
+    "c254 p45 Figure 9.3.1",
+    "c148 p27 Figure 5.5.1",
+    "c145 p27 text",
+    "c024 p7 text",
+    "c081 p17 Figure 3.3.1"
+   ],
+   "seconds": 37.4
+  },
+  "calc-5": {
+   "id": "calc-5",
+   "asked": "2026-12-10T11:00:46",
+   "verdict": "ERROR",
+   "problems": [
+    "LLM error: The LLM's calculation had the wrong shape: \"{'result_name': 'posterior probability', 'unit': '', 'expression': '(sens * prev) / (sens * prev + fp * (1 - prev))', 'values': [{'name': 'sens', 'meaning': 'test sensitivity (probability of detecting\""
+   ],
+   "seconds": 25.5
+  },
+  "calc-6": {
+   "id": "calc-6",
+   "asked": "2026-12-10T11:01:12",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "answered",
+   "answer": "Precision is calculated as TP / (TP + FP).\n\nTo calculate this with the book's formula I also need: false positives. Your question does not give it, and I will not guess. Please ask again with the value included.",
+   "sources": [
+    {
+     "section": "5.3 Measuring Classification Performance",
+     "page": 26,
+     "type": "table",
+     "label": "Table 5.3.2"
+    }
+   ],
+   "used_ids": [
+    "c138"
+   ],
+   "note": "",
+   "calc": "missing_input missing: ['FP']",
+   "search": "a chunk on page [26] at rank 1 of 15",
+   "retrieved": [
+    "c138 p26 Table 5.3.2",
+    "c134 p26 text",
+    "c075 p16 text",
+    "c139 p26 text",
+    "c137 p26 text",
+    "c002 p2 text",
+    "c144 p27 Figure 5.3.1",
+    "c003 p2 text",
+    "c041 p10 text",
+    "c132 p25 Table 5.3.1",
+    "c131 p25 text",
+    "c071 p15 text",
+    "c036 p10 text",
+    "c268 p48 text",
+    "c081 p17 Figure 3.3.1"
+   ],
+   "seconds": 37.9
+  },
+  "none-1": {
+   "id": "none-1",
+   "asked": "2026-12-10T11:01:50",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "not_in_book",
+   "answer": "The book does not cover this, so I can't answer it from the book.",
+   "sources": [],
+   "used_ids": [],
+   "note": "",
+   "calc": "",
+   "search": "",
+   "retrieved": [
+    "c090 p18 Table 3.5.1",
+    "c086 p17 text",
+    "c092 p18 text",
+    "c088 p18 text",
+    "c095 p19 text",
+    "c089 p18 text",
+    "c023 p7 text",
+    "c003 p2 text",
+    "c197 p35 text",
+    "c202 p36 text",
+    "c078 p16 text",
+    "c094 p19 text",
+    "c085 p17 text",
+    "c248 p44 text",
+    "c081 p17 Figure 3.3.1"
+   ],
+   "seconds": 19.6
+  },
+  "none-2": {
+   "id": "none-2",
+   "asked": "2026-12-10T11:02:09",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "not_in_book",
+   "answer": "The book does not cover this, so I can't answer it from the book.",
+   "sources": [],
+   "used_ids": [],
+   "note": "",
+   "calc": "",
+   "search": "",
+   "retrieved": [
+    "c190 p35 text",
+    "c197 p35 text",
+    "c222 p40 text",
+    "c154 p29 text",
+    "c199 p36 text",
+    "c214 p39 text",
+    "c196 p35 text",
+    "c089 p18 text",
+    "c179 p33 text",
+    "c105 p21 text",
+    "c065 p14 text",
+    "c192 p35 Table 7.2.1",
+    "c186 p34 text",
+    "c115 p22 Table 4.4.1",
+    "c148 p27 Figure 5.5.1"
+   ],
+   "seconds": 21.6
+  },
+  "none-3": {
+   "id": "none-3",
+   "asked": "2026-12-10T11:02:31",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "not_in_book",
+   "answer": "The book does not cover this, so I can't answer it from the book.",
+   "sources": [],
+   "used_ids": [],
+   "note": "",
+   "calc": "",
+   "search": "",
+   "retrieved": [
+    "c192 p35 Table 7.2.1",
+    "c188 p34 text",
+    "c101 p20 text",
+    "c003 p2 text",
+    "c263 p47 Table A.1.1",
+    "c176 p33 text",
+    "c179 p33 text",
+    "c268 p48 text",
+    "c117 p23 text",
+    "c167 p31 text",
+    "c242 p44 text",
+    "c260 p46 Table 9.3.1",
+    "c119 p24 text",
+    "c081 p17 Figure 3.3.1",
+    "c248 p44 text"
+   ],
+   "seconds": 32.5
+  },
+  "none-4": {
+   "id": "none-4",
+   "asked": "2026-12-10T11:03:03",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "not_in_book",
+   "answer": "The book does not cover this, so I can't answer it from the book.",
+   "sources": [],
+   "used_ids": [],
+   "note": "",
+   "calc": "",
+   "search": "",
+   "retrieved": [
+    "c214 p39 text",
+    "c221 p40 text",
+    "c222 p40 text",
+    "c148 p27 Figure 5.5.1",
+    "c219 p40 text",
+    "c025 p7 text",
+    "c030 p8 text",
+    "c024 p7 text",
+    "c230 p41 text",
+    "c154 p29 text",
+    "c059 p13 Equation 2.3.1",
+    "c182 p34 text",
+    "c248 p44 text",
+    "c081 p17 Figure 3.3.1",
+    "c057 p12 text"
+   ],
+   "seconds": 19.4
+  },
+  "none-5": {
+   "id": "none-5",
+   "asked": "2026-12-10T11:03:23",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "not_in_book",
+   "answer": "The book does not cover this, so I can't answer it from the book.",
+   "sources": [],
+   "used_ids": [],
+   "note": "",
+   "calc": "",
+   "search": "",
+   "retrieved": [
+    "c199 p36 text",
+    "c105 p21 text",
+    "c023 p7 text",
+    "c148 p27 Figure 5.5.1",
+    "c002 p2 text",
+    "c159 p30 Table 6.1.1",
+    "c137 p26 text",
+    "c222 p40 text",
+    "c123 p24 text",
+    "c067 p15 text",
+    "c224 p40 text",
+    "c268 p48 text",
+    "c163 p30 text",
+    "c154 p29 text",
+    "c150 p28 text"
+   ],
+   "seconds": 25.4
+  },
+  "premise-1": {
+   "id": "premise-1",
+   "asked": "2026-12-10T11:03:48",
+   "verdict": "FAIL",
+   "problems": [
+    "answer lacks 'lasso'"
+   ],
+   "status": "answered",
+   "answer": "No, ridge regression does not set any weights exactly to zero; it only shrinks them toward zero.",
+   "sources": [
+    {
+     "section": "3.5 Regularisation",
+     "page": 17,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "3.5 Regularisation",
+     "page": 18,
+     "type": "table",
+     "label": "Table 3.5.1"
+    }
+   ],
+   "used_ids": [
+    "c086",
+    "c090"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "Table 3.5.1 at rank 2 of 15",
+   "retrieved": [
+    "c086 p17 text",
+    "c090 p18 Table 3.5.1",
+    "c088 p18 text",
+    "c095 p19 text",
+    "c089 p18 text",
+    "c100 p20 Equation 4.1.1",
+    "c092 p18 text",
+    "c094 p19 text",
+    "c081 p17 Figure 3.3.1",
+    "c107 p21 text",
+    "c202 p36 text",
+    "c069 p15 text",
+    "c223 p40 text",
+    "c214 p39 text",
+    "c117 p23 text"
+   ],
+   "seconds": 18.4
+  },
+  "premise-2": {
+   "id": "premise-2",
+   "asked": "2026-12-10T11:04:06",
+   "verdict": "FAIL",
+   "problems": [
+    "answer lacks 'predict'"
+   ],
+   "status": "false_premise",
+   "answer": "The premise is incorrect: the book states that k‑NN does not require any real training work—it simply stores the training examples (instance‑based or lazy learning) and therefore training is fast, not slow.",
+   "sources": [
+    {
+     "section": "6.1 k-Nearest Neighbours",
+     "page": 29,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "6.2 Naïve Bayes",
+     "page": 31,
+     "type": "table",
+     "label": "Table 6.2.1"
+    }
+   ],
+   "used_ids": [
+    "c154",
+    "c171"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "a chunk on page [29, 31] at rank 1 of 15",
+   "retrieved": [
+    "c154 p29 text",
+    "c153 p29 text",
+    "c226 p41 text",
+    "c172 p31 text",
+    "c171 p31 Table 6.2.1",
+    "c156 p29 text",
+    "c157 p29 Figure 6.1.1",
+    "c230 p41 text",
+    "c061 p13 Figure 2.3.1",
+    "c223 p40 text",
+    "c124 p24 text",
+    "c144 p27 Figure 5.3.1",
+    "c225 p41 text",
+    "c214 p39 text",
+    "c002 p2 text"
+   ],
+   "seconds": 29.3
+  },
+  "premise-3": {
+   "id": "premise-3",
+   "asked": "2026-12-10T11:04:36",
+   "verdict": "PASS",
+   "problems": [],
+   "status": "false_premise",
+   "answer": "The premise is incorrect: gradient boosting does not train its trees in parallel. According to the book, each new tree is trained sequentially to predict the remaining errors of the current ensemble, and the trees are added one after another.",
+   "sources": [
+    {
+     "section": "7.2 Ensemble Methods",
+     "page": 35,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "7.2 Ensemble Methods",
+     "page": 35,
+     "type": "table",
+     "label": "Table 7.2.1"
+    }
+   ],
+   "used_ids": [
+    "c191",
+    "c190",
+    "c192"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "a chunk on page [35] at rank 1 of 15",
+   "retrieved": [
+    "c192 p35 Table 7.2.1",
+    "c191 p35 text",
+    "c203 p37 text",
+    "c190 p35 text",
+    "c174 p33 text",
+    "c062 p13 text",
+    "c056 p12 text",
+    "c059 p13 Equation 2.3.1",
+    "c063 p13 text",
+    "c226 p41 text",
+    "c065 p14 text",
+    "c061 p13 Figure 2.3.1",
+    "c028 p8 Figure 1.5.1",
+    "c182 p34 text",
+    "c154 p29 text"
+   ],
+   "seconds": 21.7
+  },
+  "premise-4": {
+   "id": "premise-4",
+   "asked": "2026-12-10T11:04:57",
+   "verdict": "FAIL",
+   "problems": [
+    "status answered, expected false_premise"
+   ],
+   "status": "answered",
+   "answer": "Lasso is better at handling correlated features because, unlike ridge, it tends to set many weights exactly to zero. When features are strongly correlated, lasso keeps only one of them and drops the others, performing automatic feature selection and yielding a simpler, more interpretable model. Ridge, on the other hand, shrinks all correlated weights smoothly toward zero but rarely eliminates any of them.",
+   "sources": [
+    {
+     "section": "3.5 Regularisation",
+     "page": 18,
+     "type": "table",
+     "label": "Table 3.5.1"
+    },
+    {
+     "section": "3.5 Regularisation",
+     "page": 18,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "3.5 Regularisation",
+     "page": 17,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "used_ids": [
+    "c090",
+    "c088",
+    "c086"
+   ],
+   "note": "",
+   "calc": "",
+   "search": "Table 3.5.1 at rank 1 of 15",
+   "retrieved": [
+    "c090 p18 Table 3.5.1",
+    "c092 p18 text",
+    "c095 p19 text",
+    "c086 p17 text",
+    "c088 p18 text",
+    "c254 p45 Figure 9.3.1",
+    "c202 p36 text",
+    "c061 p13 Figure 2.3.1",
+    "c194 p35 text",
+    "c002 p2 text",
+    "c087 p18 Figure 3.4.1",
+    "c081 p17 Figure 3.3.1",
+    "c148 p27 Figure 5.5.1",
+    "c053 p12 Figure 2.2.1",
+    "c198 p36 Figure 7.3.1"
+   ],
+   "seconds": 45.9
   }
  }
 }
